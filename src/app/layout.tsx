@@ -5,6 +5,8 @@ import { Source_Sans_3, Manrope } from "next/font/google";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CtaTracker from "@/components/CtaTracker";
+import StickyCta from "@/components/StickyCta";
 import { siteDetails } from '@/data/siteDetails';
 import { generateOrganizationSchema } from '@/lib/schema';
 
@@ -71,6 +73,8 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <StickyCta />
+        <CtaTracker />
         <CookieConsent gaId={siteDetails.googleAnalyticsId || undefined} />
         {/* Cookieless page counts (no consent needed): the only reliable count of
             search and AI-referred visits, since Google Analytics loads only after

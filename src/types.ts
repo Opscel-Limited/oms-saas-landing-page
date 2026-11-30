@@ -33,10 +33,17 @@ export interface IFAQ {
 }
 
 export interface ITestimonial {
+    /** The customer's real name, as they approved it. */
     name: string;
+    /** Their role, e.g. "Owner" or "Operations manager". */
     role: string;
+    company: string;
+    /** e.g. "BAFE SP203-1" or "NICEIC Approved Contractor". Optional. */
+    accreditation?: string;
+    /** Their words, approved by them. No edits beyond trimming. */
     message: string;
-    avatar: string;
+    /** Path under /images (.webp). Initials are shown when there's no photo. */
+    avatar?: string;
 }
 
 export interface IStats {

@@ -615,7 +615,7 @@ export const digitalFireLogbookGuide: IDocGuide = {
             id: 'billing',
             title: 'Billing',
             // Owner confirmed 2026-11-23: £1.50 per logbook per month, first 30 days free from activation, once per site.
-            // "+ VAT" follows the site's price convention (PricingColumn). Logbook billing is not switched on yet.
+            // "+ VAT" follows the site's price convention (PricingPlans). Logbook billing is not switched on yet.
             content: `<p class="mb-4">Each logbook is billed per site, monthly, on your Opscel bill.</p>`,
             subsections: [
                 {

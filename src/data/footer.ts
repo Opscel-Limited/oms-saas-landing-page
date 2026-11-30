@@ -1,4 +1,5 @@
 import { IMenuItem, ISocials } from "@/types";
+import { testimonials } from "@/data/testimonials";
 
 export const footerDetails: {
     subheading: string;
@@ -22,10 +23,8 @@ export const footerDetails: {
             text: "Pricing",
             url: "/#pricing"
         },
-        {
-            text: "Testimonials",
-            url: "/#testimonials"
-        },
+        // The homepage proof band only exists once there are real quotes.
+        ...(testimonials.length > 0 ? [{ text: "Testimonials", url: "/#testimonials" }] : []),
         {
             text: "FAQs",
             url: "/#faq"

@@ -80,10 +80,8 @@ const FeatureDetailPage: React.FC<FeatureDetailPageProps> = ({ params }) => {
           { label: feature.ctaText, href: feature.ctaUrl, variant: 'primary' },
           {
             label: 'Book a Demo',
-            href: 'https://calendar.app.google/Tp8Hwzbf6tVMGDkW6',
+            href: '/demo',
             variant: 'outline',
-            target: '_blank',
-            rel: 'noopener',
           },
         ]}
       />

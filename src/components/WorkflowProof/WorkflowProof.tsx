@@ -28,7 +28,7 @@ const stepClassFor = (step: number) =>
     Array.from({ length: step }, (_, i) => `wf-s${i + 1}`).join(' ');
 
 const SIGN_UP_URL = 'https://app.opscel.com/handler/sign-up';
-const DEMO_URL = 'https://calendar.app.google/Tp8Hwzbf6tVMGDkW6';
+const DEMO_URL = '/demo';
 
 /**
  * "See a job go from quote to paid" — the homepage proof section.
@@ -257,7 +257,7 @@ const WorkflowProof: React.FC = () => {
 
 const CtaButtons: React.FC = () => (
     <>
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2.5" data-cta-placement="workflow">
             <a
                 href={SIGN_UP_URL}
                 onClick={() => sendGAEvent('event', 'workflow_cta', { cta: 'trial' })}
@@ -268,8 +268,6 @@ const CtaButtons: React.FC = () => (
             </a>
             <a
                 href={DEMO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
                 onClick={() => sendGAEvent('event', 'workflow_cta', { cta: 'demo' })}
                 className="border border-white/30 hover:border-white/60 text-white px-6 py-3 [@media(min-width:1024px)_and_(max-height:620px)]:py-2 rounded-full font-medium transition-colors"
             >

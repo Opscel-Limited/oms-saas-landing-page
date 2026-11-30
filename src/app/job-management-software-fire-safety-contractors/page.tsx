@@ -348,9 +348,7 @@ const FireSafetyContractorsPage: React.FC = () => {
                 Start 30-Day Free Trial
               </Link>
               <Link
-                href="https://calendar.app.google/Tp8Hwzbf6tVMGDkW6"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/demo"
                 className="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-white text-secondary font-heading font-bold text-lg hover:bg-gray-50 transition-colors"
               >
                 Book a Demo
