@@ -2,6 +2,8 @@ import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Container from '@/components/Container';
+import SitePhoto from '@/components/SitePhoto';
+import { CtaPair } from '@/components/CtaButtons';
 import { generateFAQSchema } from '@/lib/schema';
 
 // Single source of truth for the FAQ section rendered further down the page
@@ -61,13 +63,23 @@ const ElectricalContractorsPage: React.FC = () => {
       {/* Hero Section */}
       <section className="bg-hero-background border-b border-border pt-32 md:pt-40 pb-16">
         <Container>
-          <div className="max-w-4xl">
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <div>
             <h1 className="font-heading font-extrabold text-4xl md:text-5xl lg:text-6xl text-foreground mb-6 leading-[1.1]">
               Best Job Management Software For UK Electrical Contractors
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
               Streamline BS 7671 compliance, scheduling, invoicing, and customer management to boost productivity and profitability for your electrical contracting business.
             </p>
+            <CtaPair placement="landing_hero" className="mt-8" />
+          </div>
+          <SitePhoto
+            src="/images/electrician-tablet-riser-cupboard.webp"
+            alt="An electrician kneeling at an open distribution board in a corridor riser, holding a multifunction tester and a tablet"
+            status={{ title: 'DB-2 · Circuit 7 tested', meta: 'EICR schedule updated' }}
+            priority
+            className="mb-5"
+          />
           </div>
         </Container>
       </section>

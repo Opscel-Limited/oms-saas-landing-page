@@ -4,6 +4,7 @@ import { FiMapPin, FiShield, FiWifiOff, FiCheck } from 'react-icons/fi';
 import Container from '@/components/Container';
 import DemoStage from '@/components/demo/DemoStage';
 import DemoBooking from '@/components/demo/DemoBooking';
+import SitePhoto from '@/components/SitePhoto';
 import { TrialButton } from '@/components/CtaButtons';
 import { companyDetails } from '@/data/companyDetails';
 import { trialReassurance } from '@/data/cta';
@@ -57,6 +58,12 @@ const DemoPage: React.FC = () => (
             <Container>
                 <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 items-start">
                     <div>
+                        <SitePhoto
+                            src="/images/fire-alarm-engineer-control-panel.webp"
+                            alt="A fire alarm engineer in a plant room checking a fire alarm control panel while holding a tablet"
+                            status={{ title: 'Panel check logged', meta: 'Synced to the office' }}
+                            className="mb-14"
+                        />
                         <h2 className="text-foreground">What you&apos;ll leave with</h2>
                         <ul className="mt-8 flex flex-col gap-5">
                             {LEAVE_WITH.map((t) => (
