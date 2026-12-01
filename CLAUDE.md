@@ -236,12 +236,19 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 1. Add entry to `src/data/benefits.tsx` following `IBenefit` interface
 2. Add corresponding mockup image to `public/images/`
 
+### Trial and demo buttons (conversion rules)
+- Use `TrialButton` / `DemoButton` / `CtaPair` from `src/components/CtaButtons.tsx`. Rule: **"Start free trial" is always yellow and first; "Book a demo" is always an outline and second**, with `trialReassurance` (`src/data/cta.ts`) under them.
+- All links come from `ctaLinks` in `src/data/cta.ts`. Demo buttons go to **`/demo`** (our page with the embedded Google scheduler), never straight to Google Calendar.
+- Every trial/demo click is tracked automatically as `cta_click { cta, placement, page }` by `CtaTracker` (Vercel Analytics + GA when consented). Name a new placement with `data-cta="…"` on the link or `data-cta-placement="…"` on a wrapper.
+- `StickyCta` (phones only) hides whenever any `main [data-cta]` / `[data-cta-placement]` is on screen; pages listed in its `HIDDEN_ON` never show it.
+- Customer quotes: `src/data/testimonials.ts`, real and approved only. The homepage proof band and the footer link appear once it has an entry.
+
 ### Modifying Navigation
 - Edit `src/data/menuItems.ts` for nav items (supports submenus via `subMenu` array)
 - Edit `src/components/Header.tsx` for CTA buttons
 
 ### Updating Pricing
-- Edit `src/data/pricing.ts` (follows `IPricing` interface)
+- Edit `src/data/pricing.ts` (follows `IPricing` interface; `EXTRA_USER_GBP` and `PROMO_DISCOUNT` drive the team-size calculator in `PricingPlans.tsx`)
 
 ### Adding Testimonials
 - Edit `src/data/testimonials.ts` (follows `ITestimonial` interface)
@@ -278,7 +285,7 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 
 1. **Content changes**: Most copy/text changes should be made in `src/data/` files
 2. **Multi-page site**: Homepage plus features, docs, legal, about, contact, support pages
-3. **No backend**: Static marketing site - forms link to external app at `app.opscel.com`
+3. **Almost no backend**: Static marketing site, except `src/app/api/contact/route.ts` (contact form → email via Resend; needs `RESEND_API_KEY`, optional `CONTACT_FROM_EMAIL` / `CONTACT_TO_EMAIL` on Vercel; without the key the form offers a direct email link instead). Signup lives at `app.opscel.com`
 4. **Images**: Use `.webp` format, place in `public/images/`
 5. **Responsive design**: Always test with mobile breakpoints in mind
 6. **Brand colors**: Use semantic tokens, never hardcode hex values

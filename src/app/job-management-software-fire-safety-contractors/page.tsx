@@ -2,6 +2,8 @@ import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Container from '@/components/Container';
+import SitePhoto from '@/components/SitePhoto';
+import { CtaPair } from '@/components/CtaButtons';
 import { generateFAQSchema } from '@/lib/schema';
 
 // Single source of truth for the FAQ section rendered further down the page
@@ -61,13 +63,23 @@ const FireSafetyContractorsPage: React.FC = () => {
       {/* Hero Section */}
       <section className="bg-hero-background border-b border-border pt-32 md:pt-40 pb-16">
         <Container>
-          <div className="max-w-4xl">
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <div>
             <h1 className="font-heading font-extrabold text-4xl md:text-5xl lg:text-6xl text-foreground mb-6 leading-[1.1]">
               Best Job Management Software For UK Fire Safety Contractors
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
               Streamline BS 5839 compliance, scheduling, invoicing, and customer management to boost productivity and profitability for your fire safety business.
             </p>
+            <CtaPair placement="landing_hero" className="mt-8" />
+          </div>
+          <SitePhoto
+            src="/images/fire-alarm-engineer-detector-test.webp"
+            alt="A fire alarm engineer in a hi-vis vest testing a ceiling smoke detector with a smoke test pole in an office corridor"
+            status={{ title: 'Smoke detector · Corridor 2F', meta: 'Tested · Pass · saved offline' }}
+            priority
+            className="mb-5"
+          />
           </div>
         </Container>
       </section>
@@ -348,9 +360,7 @@ const FireSafetyContractorsPage: React.FC = () => {
                 Start 30-Day Free Trial
               </Link>
               <Link
-                href="https://calendar.app.google/Tp8Hwzbf6tVMGDkW6"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/demo"
                 className="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-white text-secondary font-heading font-bold text-lg hover:bg-gray-50 transition-colors"
               >
                 Book a Demo

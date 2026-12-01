@@ -1,35 +1,12 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
 import { FiMail, FiPhone, FiClock, FiMessageCircle, FiHelpCircle, FiCalendar, FiArrowRight } from 'react-icons/fi';
 
 import PageHero from '@/components/PageHero';
 import { companyDetails } from '@/data/companyDetails';
+import ContactForm from '@/components/ContactForm';
+import { ctaLinks } from '@/data/cta';
 
 const ContactPage: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    phone: '',
-    subject: 'general',
-    message: '',
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`[${formData.subject}] Contact from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company}\nPhone: ${formData.phone}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:${companyDetails.contact.generalEmail}?subject=${subject}&body=${body}`;
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
   return (
     <>
       <PageHero
@@ -80,10 +57,9 @@ const ContactPage: React.FC = () => {
                   Pick a time that suits you. We&apos;ll walk through a real certificate workflow, answer your questions, and show you exactly how it fits your business.
                 </p>
               </div>
-              <a
-                href="https://calendar.app.google/Tp8Hwzbf6tVMGDkW6"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={ctaLinks.demo}
+                data-cta="contact_demo_card"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-heading font-semibold text-base transition-all duration-150 whitespace-nowrap"
                 style={{
                   background: 'var(--secondary)',
@@ -93,7 +69,7 @@ const ContactPage: React.FC = () => {
               >
                 Book a demo
                 <FiArrowRight size={18} />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -223,123 +199,7 @@ const ContactPage: React.FC = () => {
               <h2 className="font-heading font-bold text-foreground text-xl mb-6">
                 Send us a message
               </h2>
-              <form onSubmit={handleSubmit} className="flex flex-col">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="name" className="text-sm font-semibold text-foreground">
-                      Full Name <span style={{ color: 'var(--error)' }}>*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="px-3.5 py-3 rounded-[0.625rem] border-[1.5px] border-border text-[0.9375rem] focus:border-[color:var(--secondary)] focus:ring-2 focus:ring-[color:var(--secondary)]/10 outline-none transition-colors"
-                      placeholder="John Smith"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="email" className="text-sm font-semibold text-foreground">
-                      Email Address <span style={{ color: 'var(--error)' }}>*</span>
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="px-3.5 py-3 rounded-[0.625rem] border-[1.5px] border-border text-[0.9375rem] focus:border-[color:var(--secondary)] focus:ring-2 focus:ring-[color:var(--secondary)]/10 outline-none transition-colors"
-                      placeholder="john@company.co.uk"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="company" className="text-sm font-semibold text-foreground">
-                      Company Name
-                    </label>
-                    <input
-                      type="text"
-                      id="company"
-                      name="company"
-                      value={formData.company}
-                      onChange={handleChange}
-                      className="px-3.5 py-3 rounded-[0.625rem] border-[1.5px] border-border text-[0.9375rem] focus:border-[color:var(--secondary)] focus:ring-2 focus:ring-[color:var(--secondary)]/10 outline-none transition-colors"
-                      placeholder="ABC Fire Safety Ltd"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="phone" className="text-sm font-semibold text-foreground">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="px-3.5 py-3 rounded-[0.625rem] border-[1.5px] border-border text-[0.9375rem] focus:border-[color:var(--secondary)] focus:ring-2 focus:ring-[color:var(--secondary)]/10 outline-none transition-colors"
-                      placeholder="+44 7123 456789"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1.5 mb-5">
-                  <label htmlFor="subject" className="text-sm font-semibold text-foreground">
-                    What can we help with? <span style={{ color: 'var(--error)' }}>*</span>
-                  </label>
-                  <select
-                    id="subject"
-                    name="subject"
-                    required
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className="px-3.5 py-3 rounded-[0.625rem] border-[1.5px] border-border text-[0.9375rem] focus:border-[color:var(--secondary)] focus:ring-2 focus:ring-[color:var(--secondary)]/10 outline-none transition-colors bg-white"
-                  >
-                    <option value="general">General Enquiry</option>
-                    <option value="demo">Request a Demo</option>
-                    <option value="pricing">Pricing Question</option>
-                    <option value="support">Technical Support</option>
-                    <option value="partnership">Partnership Opportunity</option>
-                  </select>
-                </div>
-
-                <div className="flex flex-col gap-1.5 mb-6">
-                  <label htmlFor="message" className="text-sm font-semibold text-foreground">
-                    Your Message <span style={{ color: 'var(--error)' }}>*</span>
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="px-3.5 py-3 rounded-[0.625rem] border-[1.5px] border-border text-[0.9375rem] focus:border-[color:var(--secondary)] focus:ring-2 focus:ring-[color:var(--secondary)]/10 outline-none transition-colors resize-y min-h-[9rem]"
-                    placeholder="Tell us how we can help..."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center px-8 py-3 rounded-[0.625rem] font-heading font-semibold text-base transition-all duration-150"
-                  style={{
-                    background: 'var(--primary)',
-                    color: 'var(--primary-foreground)',
-                    border: '1.5px solid var(--primary)',
-                  }}
-                >
-                  Send Message
-                </button>
-
-                <p className="text-[0.8125rem] text-muted-foreground text-center mt-3.5">
-                  We typically respond within 24 hours during business days.
-                </p>
-              </form>
+              <ContactForm />
             </div>
           </div>
         </div>

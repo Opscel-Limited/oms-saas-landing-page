@@ -1,12 +1,15 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 import { Transition } from '@headlessui/react';
 import { HiOutlineXMark, HiBars3, HiChevronDown } from 'react-icons/hi2';
 
 import Container from './Container';
+import { TrialButton } from './CtaButtons';
+import { ctaLinks } from '@/data/cta';
 import { menuItems } from '@/data/menuItems';
 
 const Header: React.FC = () => {
@@ -23,6 +26,9 @@ const Header: React.FC = () => {
     };
 
     const [scrolled, setScrolled] = useState(false);
+    // Pages whose hero is dark: keep the header solid so the nav stays readable.
+    const pathname = usePathname();
+    const solid = scrolled || /^\/demo(\/|$)/.test(pathname ?? '');
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -30,7 +36,7 @@ const Header: React.FC = () => {
     }, []);
 
     return (
-        <header className={`fixed top-0 left-0 right-0 z-50 mx-auto w-full transition-all duration-300 ${scrolled ? 'bg-white/90 backdrop-blur-md shadow-sm' : 'bg-transparent'}`}>
+        <header className={`fixed top-0 left-0 right-0 z-50 mx-auto w-full transition-all duration-300 ${solid ? 'bg-white/90 backdrop-blur-md shadow-sm' : 'bg-transparent'}`}>
             <Container className="!px-0">
                 <nav className="mx-auto flex justify-between items-center py-2 px-5 md:py-4">
                     {/* Logo */}
@@ -40,7 +46,7 @@ const Header: React.FC = () => {
                             alt="Opscel"
                             width={300}
                             height={90}
-                            className="h-14 w-auto"
+                            className="h-11 md:h-14 w-auto"
                             priority
                         />
                     </Link>
@@ -94,21 +100,23 @@ const Header: React.FC = () => {
                             </a>
                         </li>
                         <li>
-                            <a
-                                href="https://app.opscel.com/handler/sign-up"
-                                className="bg-secondary text-white hover:bg-secondary/90 px-8 py-3 rounded-full transition-all duration-mechanical ease-mechanical"
-                            >
-                                Get Started
-                            </a>
+                            <TrialButton size="md" placement="header" />
                         </li>
                     </ul>
 
                     {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center">
+                    <div className="md:hidden flex items-center gap-2">
+                        <a
+                            href={ctaLinks.trial}
+                            data-cta="header_mobile"
+                            className="inline-flex h-11 items-center rounded-full bg-primary px-4 font-heading text-sm font-bold text-primary-foreground transition-colors duration-mechanical ease-mechanical hover:bg-primary-accent"
+                        >
+                            Start trial
+                        </a>
                         <button
                             onClick={toggleMenu}
                             type="button"
-                            className="bg-primary text-black focus:outline-none rounded-full w-10 h-10 flex items-center justify-center"
+                            className="bg-white border border-border text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-full w-11 h-11 flex items-center justify-center"
                             aria-controls="mobile-menu"
                             aria-expanded={isOpen}
                         >
@@ -198,11 +206,12 @@ const Header: React.FC = () => {
                         </li>
                         <li className="pt-2">
                             <a
-                                href="https://app.opscel.com/handler/sign-up"
-                                className="bg-secondary text-white hover:bg-secondary/90 px-5 py-2 rounded-full block w-fit transition-all duration-mechanical ease-mechanical"
+                                href={ctaLinks.trial}
+                                data-cta="mobile_menu"
+                                className="flex h-12 items-center justify-center rounded-full bg-primary font-heading font-bold text-primary-foreground transition-colors duration-mechanical ease-mechanical hover:bg-primary-accent"
                                 onClick={toggleMenu}
                             >
-                                Get Started
+                                Start free trial
                             </a>
                         </li>
                     </ul>

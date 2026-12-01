@@ -217,11 +217,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                                         15-minute walkthrough of how Opscel handles this.
                                     </p>
                                     <BlogCtaLink
-                                        href="https://calendar.app.google/Tp8Hwzbf6tVMGDkW6"
+                                        href="/demo"
                                         post={meta.slug}
                                         cta="demo"
                                         placement="sidebar"
-                                        className="block text-center bg-secondary text-white hover:bg-secondary/90 px-4 py-2.5 rounded-full text-sm font-medium transition-colors"
+                                        className="block text-center border-[1.5px] border-foreground/80 text-foreground hover:bg-foreground hover:text-background px-4 py-2.5 rounded-full text-sm font-bold transition-colors"
                                     >
                                         Book a demo
                                     </BlogCtaLink>
@@ -240,22 +240,22 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                         </p>
                         <div className="flex flex-wrap gap-4">
                             <BlogCtaLink
-                                href="https://calendar.app.google/Tp8Hwzbf6tVMGDkW6"
-                                post={meta.slug}
-                                cta="demo"
-                                placement="bottom"
-                                className="bg-secondary text-white hover:bg-secondary/90 px-6 py-3 rounded-full font-medium transition-colors"
-                            >
-                                Book a demo
-                            </BlogCtaLink>
-                            <BlogCtaLink
                                 href="https://app.opscel.com/handler/sign-up"
                                 post={meta.slug}
                                 cta="trial"
                                 placement="bottom"
-                                className="bg-primary text-black hover:bg-primary-accent px-6 py-3 rounded-full font-medium transition-colors"
+                                className="bg-primary text-black hover:bg-primary-accent px-6 py-3 rounded-full font-bold transition-colors"
                             >
                                 Start free trial
+                            </BlogCtaLink>
+                            <BlogCtaLink
+                                href="/demo"
+                                post={meta.slug}
+                                cta="demo"
+                                placement="bottom"
+                                className="border-[1.5px] border-foreground/80 text-foreground hover:bg-foreground hover:text-background px-6 py-3 rounded-full font-bold transition-colors"
+                            >
+                                Book a demo
                             </BlogCtaLink>
                         </div>
                         {meta.cta && (

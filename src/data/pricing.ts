@@ -6,7 +6,12 @@ import { IPricing } from "@/types";
 // 2026-09-23): Team adds Good-Better-Best, accounting sync, service
 // contracts, purchase orders and customer notification emails; Business adds
 // assets, remote monitoring, RAMS and the self-service portal. Everything else is
-// on every plan. The trial terms render once per card (PricingColumn), not here.
+// on every plan. The trial terms render once per card (PricingPlans), not here.
+// Price of each user beyond a plan's usersIncluded (not discounted by the promo).
+export const EXTRA_USER_GBP = 29;
+// The launch promo's discount on the base price for the first 3 months.
+export const PROMO_DISCOUNT = 0.5;
+
 export const tiers: IPricing[] = [
     {
         name: 'Starter',

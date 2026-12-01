@@ -1,6 +1,5 @@
-import PricingColumn from "./PricingColumn";
+import PricingPlans from "./PricingPlans";
 
-import { tiers } from "@/data/pricing";
 import { generateSoftwareApplicationSchema } from "@/lib/schema";
 
 const Pricing: React.FC = () => {
@@ -13,12 +12,8 @@ const Pricing: React.FC = () => {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSoftwareApplicationSchema()) }}
             />
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {tiers.map((tier, index) => (
-                    <PricingColumn key={tier.name} tier={tier} highlight={index === 1} />
-                ))}
-            </div>
-            <p className="text-center text-muted-foreground mt-8">
+            <PricingPlans />
+            <p className="text-center text-foreground/70 mt-10">
                 Growing fast? <a href="/contact" className="text-secondary hover:underline">Get in touch for volume pricing</a>.
             </p>
         </div>

@@ -4,6 +4,7 @@ import { FiMapPin, FiShield, FiWifiOff } from 'react-icons/fi';
 
 import { heroDetails } from '@/data/hero';
 import { companyDetails } from '@/data/companyDetails';
+import { CtaPair } from '@/components/CtaButtons';
 
 const Hero: React.FC = () => {
     return (
@@ -27,26 +28,7 @@ const Hero: React.FC = () => {
                         <p className="mt-6 text-xl md:text-2xl text-foreground/80 leading-relaxed">
                             {heroDetails.subheading}
                         </p>
-                        <div className="mt-8 flex flex-col sm:flex-row items-start gap-4">
-                            <a
-                                href="https://calendar.app.google/Tp8Hwzbf6tVMGDkW6"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="bg-primary text-black hover:bg-primary-accent px-8 py-3 rounded-full font-medium transition-colors inline-block"
-                            >
-                                Book a demo
-                            </a>
-                            <a
-                                href="https://app.opscel.com/handler/sign-up"
-                                className="bg-secondary text-white hover:bg-secondary/90 px-8 py-3 rounded-full font-medium transition-colors inline-flex items-center gap-2"
-                            >
-                                Start free trial
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                            </a>
-                        </div>
-                        <p className="mt-3 text-sm text-muted-foreground">
-                            {heroDetails.ctaMicrocopy}
-                        </p>
+                        <CtaPair placement="hero" note={heroDetails.ctaMicrocopy} className="mt-8" />
                         {/* verifiable facts only — no invented logos, avatars or counts */}
                         <ul className="mt-8 pt-6 border-t border-border flex flex-wrap gap-x-6 gap-y-2 text-sm text-foreground/70">
                             <li className="flex items-center gap-2"><FiMapPin aria-hidden="true" className="text-secondary" />Data hosted in the UK</li>

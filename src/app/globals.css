@@ -244,3 +244,41 @@ a[role="button"]:active,
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* ActivityFeed: newest notification drops in from above */
+@keyframes feed-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* PricingPlans team-size slider: filled track up to the thumb */
+.pricing-range { -webkit-appearance: none; appearance: none; background: transparent; }
+.pricing-range::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 999px;
+  background: linear-gradient(to right, var(--foreground) var(--fill, 0%), var(--border) var(--fill, 0%));
+}
+.pricing-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--border); }
+.pricing-range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--foreground); }
+.pricing-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; margin-top: -10px;
+  width: 28px; height: 28px; border-radius: 999px; background: var(--primary);
+  border: 3px solid var(--foreground); box-shadow: 0 4px 10px -2px rgba(0,0,0,0.3);
+  transition: transform 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.pricing-range::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 999px; background: var(--primary);
+  border: 3px solid var(--foreground);
+}
+.pricing-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.pricing-range:focus-visible { outline: 2px solid var(--secondary); outline-offset: 4px; border-radius: 999px; }
+
+/* ContactForm sent state: the tick draws itself */
+.contact-check circle { stroke-dasharray: 208; stroke-dashoffset: 208; animation: contact-draw 0.6s 0.05s cubic-bezier(0.2,0.8,0.2,1) forwards; }
+.contact-check path { stroke-dasharray: 48; stroke-dashoffset: 48; animation: contact-draw 0.4s 0.45s cubic-bezier(0.2,0.8,0.2,1) forwards; }
+@keyframes contact-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .contact-check circle, .contact-check path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* DemoBooking: scheduler preview shimmer */
+@keyframes ds-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
