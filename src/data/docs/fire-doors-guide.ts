@@ -1,4 +1,5 @@
 import { IDocGuide } from '@/types';
+import { clip } from '@/data/videos';
 
 export const fireDoorsGuide: IDocGuide = {
     slug: 'fire-doors',
@@ -16,6 +17,7 @@ export const fireDoorsGuide: IDocGuide = {
                 {
                     title: 'Availability',
                     content: `<p>Fire door inspections are part of the <strong>Business</strong> plan, because the door register and floor plans are part of the asset register. Office staff who can edit assets set up doors and plans. Engineers and site managers can place and move pins from the phone; taking a pin off a plan stays in the office.</p>`,
+                    video: clip('fire-door-inspection-end-to-end'),
                 },
                 {
                     title: 'What this guide covers',
@@ -55,6 +57,7 @@ export const fireDoorsGuide: IDocGuide = {
                 {
                     title: '3. The floor plans',
                     content: `<p class="mb-4">Open the site's <strong>Assets</strong> tab and switch to the <strong>Plans</strong> view. Add a floor from an image (PNG or JPEG) or from a PDF: tick each page that is a floor plan and they are added in one go, one floor per page. Then place each door: drag it from <strong>Not on any plan yet</strong> onto the plan, or use its <strong>Place</strong> button. Pins are numbered for you. Try it on the mockup:</p>`,
+                    video: clip('fire-door-inspection-end-to-end', 'Put the doors on a floor plan'),
                 },
                 {
                     title: 'The Plans view',
@@ -76,6 +79,11 @@ export const fireDoorsGuide: IDocGuide = {
             title: 'Book the Inspection',
             content: `<p class="mb-4">Create the job with the <strong>Fire Door Inspection</strong> service type, or run it from a <a href="/docs/service-contracts" class="text-secondary hover:underline">service contract</a> for repeat visits. The worksheet is attached automatically and filled from the site's door register: every active door at the site arrives as a row, ready to inspect. The visit date comes from the booking and can be changed on the sheet.</p>
 <p class="mb-4">Added a door to the register after the sheet was created? Use <strong>Load site register</strong> in the job's worksheets section to bring it in.</p>`,
+            subsections: [
+                {
+                    video: clip('fire-door-inspection-end-to-end', 'Book the inspection'),
+                },
+            ],
         },
         {
             id: 'on-the-phone',
@@ -88,6 +96,7 @@ export const fireDoorsGuide: IDocGuide = {
                 },
                 {
                     title: 'For each door',
+                    video: clip('fire-door-inspection-end-to-end', 'Inspect the doors on site'),
                     steps: [
                         'Choose the <strong>action</strong>: inspect a door on the register, record a new door found on site, <strong>No access</strong>, or <strong>Door not found</strong>.',
                         'Answer the <strong>checklist</strong>: Pass, Fail, Advisory or N/A for the door, frame and wall, letterbox, glazing, hinges and ironmongery, gaps, strips and seals, the self-closer, alterations, whether it is wedged or held open, signage and other damage.',
@@ -111,6 +120,7 @@ export const fireDoorsGuide: IDocGuide = {
                 {
                     title: 'Sign-off',
                     content: `<p>The engineer's name is filled in from the job and the engineer can sign on the sheet (optional). Take the customer's name and signature, or record why nobody could sign, then <strong>Mark complete</strong>.</p>`,
+                    video: clip('fire-door-inspection-end-to-end', 'Sign off and complete'),
                 },
             ],
         },
@@ -143,6 +153,7 @@ export const fireDoorsGuide: IDocGuide = {
                 },
                 {
                     title: 'The parts of the report',
+                    video: clip('fire-door-inspection-end-to-end', 'Back in the office'),
                     table: {
                         headers: ['Part', 'What it holds'],
                         rows: [

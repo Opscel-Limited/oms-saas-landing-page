@@ -103,6 +103,18 @@ export const videos = {
         duration: 36,
         chapters: [],
     },
+    'fire-door-inspection-end-to-end': {
+        title: 'Fire door inspection, end to end',
+        youtubeId: '7AeSjKoBlt8',
+        duration: 197,
+        chapters: [
+            { title: 'Put the doors on a floor plan', start: 0 },
+            { title: 'Book the inspection', start: 41 },
+            { title: 'Inspect the doors on site', start: 53 },
+            { title: 'Sign off and complete', start: 119 },
+            { title: 'Back in the office', start: 157 },
+        ],
+    },
 } as const satisfies Record<string, IVideo>;
 
 export type VideoSlug = keyof typeof videos;

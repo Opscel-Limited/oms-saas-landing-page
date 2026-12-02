@@ -89,6 +89,16 @@ const OFFSETS: Record<string, IOffsets> = {
         full: 21.5, // the End shift dialog, the note typed in full, the pointer on Clock out
         chapters: {},
     },
+    'fire-door-inspection-end-to-end': {
+        full: 18, // the Add floors dialog with both PDF pages ticked and named Ground / First
+        chapters: {
+            'Put the doors on a floor plan': 2, // card over the empty Plans view
+            'Book the inspection': 6, // the job's Documents tab with the Fire Door Inspection Worksheet (t=47; the card at t=41 sits over the previous chapter)
+            'Inspect the doors on site': 43.25, // FD-03 remediate: 6 mm hinge gap warning, "Photo added" toast, thumbnail loaded (t=96.25)
+            'Sign off and complete': 8, // the customer's signature drawn on the sign-off step (t=127; the card at t=119 sits over the previous chapter)
+            'Back in the office': 13, // Plans view, pins coloured by result, the failed door's tooltip and details open (t=170; t=157-160 is a page load)
+        },
+    },
 };
 
 const W = 1280;
