@@ -99,6 +99,10 @@ const OFFSETS: Record<string, IOffsets> = {
             'Back in the office': 13, // Plans view, pins coloured by result, the failed door's tooltip and details open (t=170; t=157-160 is a page load)
         },
     },
+    'fire-door-move-a-pin': {
+        full: 42.5, // the phone showing FD-02 Stair A's card with the Move pin button, pointer on it
+        chapters: {},
+    },
 };
 
 const W = 1280;
