@@ -218,6 +218,12 @@ Section ids are from `origin/main` on 2026-10-14.
 | | Circuit and test results | `certificates` › `section-completion` ("General Pattern for Filling Sections") |
 | | Submit for review | `certificates` › `certificate-lifecycle` ("Status Flow") |
 | `field-clock-in-out` (F8) | whole video (no chapters) | `field-service` › `field-settings` ("Clocking In and Out", was "Shift History") |
+| `fire-door-inspection-end-to-end` | Put the doors on a floor plan | `fire-doors` › `set-up-the-block` ("3. The floor plans") |
+| | Book the inspection | `fire-doors` › `book-the-inspection` (a video-only subsection: the section had none) |
+| | Inspect the doors on site | `fire-doors` › `on-the-phone` ("For each door") |
+| | Sign off and complete | `fire-doors` › `on-the-phone` ("Sign-off") |
+| | Back in the office | `fire-doors` › `the-report` ("The parts of the report") |
+| | whole video | `fire-doors` › `overview` ("Availability") |
 
 Wired differently (2026-10-14):
 - F4 "Load the site's devices" sits on `asset-tracking` › `engineer-journey`, not `existing-equipment`
@@ -243,6 +249,14 @@ Wired differently (2026-10-14):
   picker, not the Read-and-understood sign-off card that section describes.
 - "Mark the quote as accepted" sits on `quotations` › `quote-status-workflow`, not
   `customer-acceptance` (that section is the customer's portal flow; the video marks it by hand).
+
+Wired differently (2026-12-02):
+- `fire-door-inspection-end-to-end` "Inspect the doors on site" also shows placing a door that was not
+  on the plan (`fire-doors` › `pins-on-the-phone`), and "Back in the office" also shows the register
+  page and the site's Deficiencies tab (`fire-doors` › `defects`). A subsection holds one video and a
+  clip cannot be cut finer than a chapter, so each chapter sits on the one subsection with most of its steps.
+- Where a subsection already has a `mockup`, the guide uses the sibling subsection without one (the
+  layout renders both, but the page stays calmer).
 
 The demo 3 certificate is a **Fire Alarm Modification** certificate (BS 5839), so in
 `certificates` it shows the fire-alarm path, not BS 7671.
