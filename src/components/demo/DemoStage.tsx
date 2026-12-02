@@ -87,7 +87,7 @@ const DemoStage: React.FC<{ intro?: React.ReactNode }> = ({ intro }) => {
 
             {/* agenda: below the phone on mobile, under the intro on desktop */}
             <div className="max-lg:order-3 lg:col-start-1 lg:row-start-2">
-                <p className="mb-4 font-heading text-sm font-bold uppercase tracking-[0.1em] text-white/70">What we&apos;ll walk through</p>
+                {!intro && <p className="mb-4 font-heading text-sm font-bold uppercase tracking-[0.1em] text-white/70">What we&apos;ll walk through</p>}
                 <ol className="flex flex-col gap-2">
                     {SCENES.map((s, i) => (
                         <li key={s.id}>
