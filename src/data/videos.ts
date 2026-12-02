@@ -115,6 +115,12 @@ export const videos = {
             { title: 'Back in the office', start: 157 },
         ],
     },
+    'fire-door-move-a-pin': {
+        title: "Fix a door's pin from the phone",
+        youtubeId: 'i17g0piL0ls',
+        duration: 65,
+        chapters: [],
+    },
 } as const satisfies Record<string, IVideo>;
 
 export type VideoSlug = keyof typeof videos;

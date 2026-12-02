@@ -131,6 +131,7 @@ export const fireDoorsGuide: IDocGuide = {
             subsections: [
                 {
                     title: 'Two ways to place a door',
+                    video: clip('fire-door-move-a-pin'),
                     bullets: [
                         '<strong>From the sheet:</strong> in the Plan view, a door that is not on a plan has a <strong>Place</strong> button. Pick the floor, tap where the door is, then <strong>Save pin</strong>.',
                         '<strong>From a tag scan:</strong> scan the door\'s tag and tap <strong>Place on plan</strong>, tap where the door is, then <strong>Save pin</strong>. <strong>Scan next door</strong> goes straight back to the camera, so you can work along a corridor. A door that already has a pin offers <strong>Move pin</strong>.',

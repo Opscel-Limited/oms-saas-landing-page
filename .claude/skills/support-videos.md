@@ -224,6 +224,7 @@ Section ids are from `origin/main` on 2026-10-14.
 | | Sign off and complete | `fire-doors` › `on-the-phone` ("Sign-off") |
 | | Back in the office | `fire-doors` › `the-report` ("The parts of the report") |
 | | whole video | `fire-doors` › `overview` ("Availability") |
+| `fire-door-move-a-pin` (no chapters, 1:05) | whole video | `fire-doors` › `pins-on-the-phone` ("Two ways to place a door": the tag-scan way offers Move pin; the other subsection there is about offline) |
 
 Wired differently (2026-10-14):
 - F4 "Load the site's devices" sits on `asset-tracking` › `engineer-journey`, not `existing-equipment`
