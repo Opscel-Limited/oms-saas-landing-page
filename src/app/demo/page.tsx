@@ -5,6 +5,8 @@ import { FiCheck, FiArrowUp } from 'react-icons/fi';
 import Container from '@/components/Container';
 import DemoStage from '@/components/demo/DemoStage';
 import DemoBooking from '@/components/demo/DemoBooking';
+import DemoVideoGate from '@/components/DemoVideoGate';
+import CustomerLogos from '@/components/CustomerLogos';
 import { ctaLinks } from '@/data/cta';
 
 export const metadata: Metadata = {
@@ -48,13 +50,13 @@ const DemoPage: React.FC = () => (
                         <div className="mt-7 flex items-center gap-4 rounded-2xl border border-border bg-card p-4 pr-5">
                             <Image
                                 src="/images/animesh-chowdhury-founder.webp"
-                                alt="Animesh Chowdhury, founder of Opscel"
+                                alt="Ani Chowdhury, founder of Opscel"
                                 width={160}
                                 height={160}
                                 className="h-16 w-16 flex-none rounded-full object-cover ring-2 ring-primary ring-offset-2 ring-offset-card"
                             />
                             <div>
-                                <p className="font-heading font-bold text-foreground">You&apos;ll talk to Animesh Chowdhury, founder</p>
+                                <p className="font-heading font-bold text-foreground">You&apos;ll talk to Ani, our founder</p>
                                 <p className="mt-0.5 text-[0.95rem] leading-snug text-foreground/70">
                                     Spent years setting up systems for fire safety and electrical contractors before building Opscel.
                                 </p>
@@ -78,6 +80,14 @@ const DemoPage: React.FC = () => (
                                 </li>
                             ))}
                         </ul>
+
+                        <div className="mt-8 border-t border-border pt-6">
+                            <p className="font-heading font-bold text-foreground">Not ready for a call?</p>
+                            <p className="mt-1 text-foreground/70">Watch the 2-minute version first.</p>
+                            <DemoVideoGate placement="demo_page" className="mt-4" />
+                        </div>
+
+                        <CustomerLogos tone="light" title="Contractors using Opscel" className="mt-8" />
 
                         <p className="mt-8 border-t border-border pt-6 text-foreground/75" data-cta-placement="demo_trial_link">
                             Rather try it yourself first?{' '}

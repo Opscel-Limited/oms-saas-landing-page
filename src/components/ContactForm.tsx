@@ -135,7 +135,7 @@ const ContactForm: React.FC = () => {
             </div>
 
             {status === 'fallback' && (
-                <div role="alert" className="mb-5 rounded-xl border border-warning/50 bg-warning/10 p-4 text-[0.9375rem] text-foreground">
+                <div role="alert" className="mb-5 rounded-xl border border-[color-mix(in_srgb,var(--warning)_50%,transparent)] bg-[color-mix(in_srgb,var(--warning)_10%,transparent)] p-4 text-[0.9375rem] text-foreground">
                     We couldn&apos;t send that from here. Your message is still in the form.{' '}
                     <a href={mailto()} className="font-semibold underline underline-offset-2">Send it by email instead</a>, or write to{' '}
                     <a href={`mailto:${companyDetails.contact.generalEmail}`} className="font-semibold underline underline-offset-2">{companyDetails.contact.generalEmail}</a>.

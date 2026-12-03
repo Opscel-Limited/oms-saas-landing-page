@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 import { Transition } from '@headlessui/react';
@@ -26,9 +25,9 @@ const Header: React.FC = () => {
     };
 
     const [scrolled, setScrolled] = useState(false);
-    // Pages whose hero is dark: keep the header solid so the nav stays readable.
-    const pathname = usePathname();
-    const solid = scrolled || /^\/demo(\/|$)/.test(pathname ?? '');
+    // Always solid: several pages open on a dark hero (PageHero), where a
+    // transparent header left the dark nav text unreadable. Shadow once scrolled.
+
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -36,7 +35,7 @@ const Header: React.FC = () => {
     }, []);
 
     return (
-        <header className={`fixed top-0 left-0 right-0 z-50 mx-auto w-full transition-all duration-300 ${solid ? 'bg-white/90 backdrop-blur-md shadow-sm' : 'bg-transparent'}`}>
+        <header className={`fixed top-0 left-0 right-0 z-50 mx-auto w-full transition-all duration-300 bg-white/95 backdrop-blur-md ${scrolled ? 'shadow-sm' : 'shadow-[0_1px_0_var(--border)]'}`}>
             <Container className="!px-0">
                 <nav className="mx-auto flex justify-between items-center py-2 px-5 md:py-4">
                     {/* Logo */}

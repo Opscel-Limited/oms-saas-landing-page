@@ -1,13 +1,10 @@
 import { NextResponse } from 'next/server';
 
-import { companyDetails } from '@/data/companyDetails';
+import { sendTeamEmail, isEmail } from '@/lib/sendTeamEmail';
 
-// Contact form → email to the team, via Resend (the same provider the app uses).
-// Needs RESEND_API_KEY on the Vercel project, and a sender on a domain verified
-// in Resend (CONTACT_FROM_EMAIL, default noreply@opscel.com). CONTACT_TO_EMAIL
-// overrides where it goes (default hello@opscel.com). Without the key it answers
-// 503 and the form shows the visitor a direct email link instead, so no message
-// is ever silently lost.
+// Contact form → email to the team (src/lib/sendTeamEmail.ts). Without
+// RESEND_API_KEY it answers 503 and the form shows the visitor a direct email
+// link instead, so no message is ever silently lost.
 
 const SUBJECTS: Record<string, string> = {
     general: 'General enquiry',
@@ -20,7 +17,6 @@ const TEAM_SIZES = ['', 'Just me', '2–5', '6–15', '16+'];
 const MIN_FILL_MS = 2500; // a human takes longer than this to fill the form
 
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 export async function POST(req: Request) {
     let body: Record<string, unknown>;
@@ -44,41 +40,17 @@ export async function POST(req: Request) {
     const teamSize = clean(body.teamSize, 10);
     const message = clean(body.message, 5000);
 
-    if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !SUBJECTS[subjectKey] || !TEAM_SIZES.includes(teamSize)) {
+    if (!name || !message || !isEmail(email) || !SUBJECTS[subjectKey] || !TEAM_SIZES.includes(teamSize)) {
         return NextResponse.json({ error: 'invalid' }, { status: 400 });
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) return NextResponse.json({ error: 'not_configured' }, { status: 503 });
-
-    const rows: [string, string][] = [
-        ['Name', name], ['Email', email], ['Company', company], ['Phone', phone],
-        ['Team size', teamSize], ['Topic', SUBJECTS[subjectKey]],
-    ];
-    const text = `${rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${message}`;
-    const html = `<table cellpadding="4">${rows.filter(([, v]) => v).map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(v)}</td></tr>`).join('')}</table><p style="white-space:pre-wrap">${esc(message)}</p>`;
-
-    try {
-        const res = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                from: process.env.CONTACT_FROM_EMAIL || 'Opscel website <noreply@opscel.com>',
-                to: [process.env.CONTACT_TO_EMAIL || companyDetails.contact.generalEmail],
-                reply_to: email,
-                subject: `[${SUBJECTS[subjectKey]}] ${name}${company ? `, ${company}` : ''}`,
-                text,
-                html,
-            }),
-        });
-        if (!res.ok) {
-            console.error('[contact] Resend refused', res.status, await res.text().catch(() => ''));
-            return NextResponse.json({ error: 'send_failed' }, { status: 502 });
-        }
-    } catch (err) {
-        console.error('[contact] Resend unreachable', err);
-        return NextResponse.json({ error: 'send_failed' }, { status: 502 });
-    }
-
+    const result = await sendTeamEmail({
+        subject: `[${SUBJECTS[subjectKey]}] ${name}${company ? `, ${company}` : ''}`,
+        rows: [['Name', name], ['Email', email], ['Company', company], ['Phone', phone], ['Team size', teamSize], ['Topic', SUBJECTS[subjectKey]]],
+        body: message,
+        replyTo: email,
+    });
+    if (result === 'not_configured') return NextResponse.json({ error: 'not_configured' }, { status: 503 });
+    if (result === 'failed') return NextResponse.json({ error: 'send_failed' }, { status: 502 });
     return NextResponse.json({ ok: true });
 }
