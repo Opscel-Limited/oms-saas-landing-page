@@ -49,7 +49,7 @@ const SupportPage: React.FC = () => {
       iconColor: 'var(--foreground)',
       title: 'Book a Walkthrough',
       description: "Get a live screen-share with our team. We'll set up your account, import your data, and answer every question.",
-      linkLabel: 'Book 15 mins',
+      linkLabel: 'Book 30 mins',
       href: 'https://calendar.app.google/Tp8Hwzbf6tVMGDkW6',
       external: true,
     },

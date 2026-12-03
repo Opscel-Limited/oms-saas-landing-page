@@ -1,22 +1,25 @@
 import type { Metadata } from 'next';
-import { FiMapPin, FiShield, FiWifiOff, FiCheck, FiArrowUp } from 'react-icons/fi';
+import Image from 'next/image';
+import { FiCheck, FiArrowUp } from 'react-icons/fi';
 
 import Container from '@/components/Container';
 import DemoStage from '@/components/demo/DemoStage';
 import DemoBooking from '@/components/demo/DemoBooking';
-import { companyDetails } from '@/data/companyDetails';
 import { ctaLinks } from '@/data/cta';
 
 export const metadata: Metadata = {
-    title: 'Book a 15-minute demo | Opscel',
-    description: 'See a real fire safety or electrical job go from quote to certificate to paid invoice in Opscel. Pick a 15-minute slot that suits you.',
+    title: 'Book a demo | Opscel',
+    description: 'A 30-minute call with Opscel’s founder: see how fire safety and electrical contractors finish certificates on site, invoice the same day and stop doing paperwork at night.',
     alternates: { canonical: '/demo' },
 };
 
-const LEAVE_WITH = [
-    'Your certificates in Opscel: BS 5839, BS 7671 and the rest of the 18 types',
-    'Straight answers on pricing, importing your customers and sites, and how engineers use it',
-    'No obligation. Start the 30-day free trial whenever you’re ready',
+// Outcomes, not features: each line is a promise the site already makes
+// (hero, WorkflowProof, FAQ), said in the contractor's terms.
+const YOU_WILL_SEE = [
+    'Finish certificates on site, signed and emailed before the van leaves',
+    'Get invoices out the same day, straight into Xero or QuickBooks',
+    'Turn defects found on site into quotes for next month’s work',
+    'Know if it fits your business, and what it would cost your team',
 ];
 
 /**
@@ -29,18 +32,34 @@ const DemoPage: React.FC = () => (
         <section id="book" className="scroll-mt-20 bg-hero-background pt-28 pb-16 md:pt-32 md:pb-20">
             <Container>
                 <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8">
-                    {/* heading: first on every screen size */}
+                    {/* heading + who they'll talk to: first on every screen size */}
                     <div className="lg:col-start-1 lg:row-start-1">
                         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1 text-sm font-semibold text-foreground/80">
                             <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-                            15 minutes · free · no obligation
+                            30-minute call · free · no obligation
                         </p>
                         <h1 className="mt-5 text-foreground text-balance" style={{ fontSize: 'clamp(2.25rem, 3vw + 1rem, 3.5rem)' }}>
-                            Book your demo
+                            Get your evenings back.
                         </h1>
-                        <p className="mt-4 text-xl leading-relaxed text-foreground/80">
-                            We&apos;ll walk one real job from quote to paid invoice, answer your questions, and show you exactly how it fits your business.
+                        <p className="mt-4 text-lg md:text-xl leading-relaxed text-foreground/80">
+                            Bring a job you did last week. We&apos;ll show you how Opscel turns it into a signed certificate, an invoice and the follow-on quote, the same day, without typing anything twice.
                         </p>
+
+                        <div className="mt-7 flex items-center gap-4 rounded-2xl border border-border bg-card p-4 pr-5">
+                            <Image
+                                src="/images/animesh-chowdhury-founder.webp"
+                                alt="Animesh Chowdhury, founder of Opscel"
+                                width={160}
+                                height={160}
+                                className="h-16 w-16 flex-none rounded-full object-cover ring-2 ring-primary ring-offset-2 ring-offset-card"
+                            />
+                            <div>
+                                <p className="font-heading font-bold text-foreground">You&apos;ll talk to Animesh Chowdhury, founder</p>
+                                <p className="mt-0.5 text-[0.95rem] leading-snug text-foreground/70">
+                                    Spent years setting up systems for fire safety and electrical contractors before building Opscel.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     {/* calendar: right column on desktop, straight after the heading on phones */}
@@ -50,9 +69,9 @@ const DemoPage: React.FC = () => (
 
                     {/* details: below the calendar on phones */}
                     <div className="lg:col-start-1 lg:row-start-2">
-                        <p className="font-heading text-sm font-bold uppercase tracking-[0.08em] text-foreground/70">You&apos;ll leave with</p>
+                        <p className="font-heading text-sm font-bold uppercase tracking-[0.08em] text-foreground/70">In 30 minutes you&apos;ll see how to</p>
                         <ul className="mt-4 flex flex-col gap-3.5">
-                            {LEAVE_WITH.map((t) => (
+                            {YOU_WILL_SEE.map((t) => (
                                 <li key={t} className="flex gap-3">
                                     <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-primary text-primary-foreground" aria-hidden="true"><FiCheck size={14} /></span>
                                     <span className="text-[1.0625rem] leading-relaxed text-foreground/85">{t}</span>
@@ -60,13 +79,7 @@ const DemoPage: React.FC = () => (
                             ))}
                         </ul>
 
-                        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-6 text-sm text-foreground/70">
-                            <li className="flex items-center gap-2"><FiMapPin aria-hidden="true" className="text-secondary" />Data hosted in the UK</li>
-                            <li className="flex items-center gap-2"><FiShield aria-hidden="true" className="text-secondary" />ICO registered · {companyDetails.compliance.icoRegistrationNumber}</li>
-                            <li className="flex items-center gap-2"><FiWifiOff aria-hidden="true" className="text-secondary" />Works with no signal on site</li>
-                        </ul>
-
-                        <p className="mt-8 text-foreground/75" data-cta-placement="demo_trial_link">
+                        <p className="mt-8 border-t border-border pt-6 text-foreground/75" data-cta-placement="demo_trial_link">
                             Rather try it yourself first?{' '}
                             <a href={ctaLinks.trial} className="font-semibold text-foreground underline underline-offset-4 hover:text-secondary">
                                 Start a 30-day free trial
@@ -77,7 +90,7 @@ const DemoPage: React.FC = () => (
             </Container>
         </section>
 
-        {/* optional context: what the 15 minutes look like */}
+        {/* optional context: the job the call walks through */}
         <section
             aria-labelledby="walkthrough-heading"
             className="py-16 md:py-24 text-white"

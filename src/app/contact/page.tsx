@@ -12,7 +12,7 @@ const ContactPage: React.FC = () => {
       <PageHero
         eyebrow="Contact"
         title="Get in touch"
-        description="Have questions? We'd love to hear from you. Or just book a 15-minute demo and see Opscel in action."
+        description="Have questions? We'd love to hear from you. Or just book a 30-minute demo and see Opscel in action."
       />
 
       <section className="bg-white" style={{ padding: 'clamp(3.5rem, 6vw, 6rem) 0' }}>
@@ -45,7 +45,7 @@ const ContactPage: React.FC = () => {
                   style={{ background: 'rgba(48,79,255,0.1)' }}
                 >
                   <FiCalendar size={12} />
-                  <span>15-minute walkthrough</span>
+                  <span>30-minute walkthrough</span>
                 </div>
                 <h2
                   className="font-heading font-extrabold text-foreground tracking-[-0.02em] mb-2"

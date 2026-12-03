@@ -67,7 +67,7 @@ const ContactForm: React.FC = () => {
                 </p>
                 <div className="mt-8 w-full max-w-sm rounded-2xl border border-border p-5 text-left">
                     <p className="text-sm font-semibold text-foreground">Want to see it sooner?</p>
-                    <p className="mt-1 text-sm text-foreground/70">Pick a 15-minute slot and we&apos;ll walk through a real job.</p>
+                    <p className="mt-1 text-sm text-foreground/70">Pick a 30-minute slot and we&apos;ll walk through a real job.</p>
                     <Link href={ctaLinks.demo} className="mt-4 inline-flex h-11 items-center rounded-full border-[1.5px] border-foreground/80 px-5 font-heading font-bold text-foreground transition-colors duration-mechanical hover:bg-foreground hover:text-background">
                         Book a demo
                     </Link>
