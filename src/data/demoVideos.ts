@@ -28,7 +28,12 @@ export const SECTORS: Record<Sector, { label: string; short: string; video: IDem
     electrical: {
         label: 'Electrical',
         short: 'Electrical',
-        video: null, // electrical cut to come from the owner
+        video: {
+            youtubeId: '4QL462vozks',
+            title: 'Opscel for electricians: job management and EICRs',
+            // YouTube's auto frame at ~25% (maxres1); its default thumbnail is a blank frame
+            poster: '/images/videos/sales-demo-electrical/poster.webp',
+        },
     },
 };
 

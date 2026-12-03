@@ -16,7 +16,7 @@ const DemoVideoSection: React.FC = () => (
                         One job, start to finish: booked, done on site, certificate issued and invoiced. Pick your trade and press play.
                     </p>
                     <ul className="mt-6 flex flex-col gap-3">
-                        {['One real job, start to finish', 'No sales call, no sign-up', 'Takes less time than a brew'].map((t) => (
+                        {['Fire safety and electrical versions', 'No sales call, no sign-up', 'Takes less time than a brew'].map((t) => (
                             <li key={t} className="flex items-center gap-3 text-foreground/85">
                                 <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-primary text-primary-foreground" aria-hidden="true"><FiCheck size={14} /></span>
                                 {t}
