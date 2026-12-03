@@ -4,6 +4,8 @@ import Hero from "@/components/Hero";
 import WorkflowProof from "@/components/WorkflowProof/WorkflowProof";
 import FeatureSets from "@/components/FeatureSets";
 import CustomerProof from "@/components/CustomerProof";
+import CustomerLogos from "@/components/CustomerLogos";
+import DemoVideoSection from "@/components/DemoVideoSection";
 import Pricing from "@/components/Pricing/Pricing";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
@@ -23,14 +25,16 @@ const HomePage: React.FC = () => {
   return (
     <>
       <Hero />
+      <CustomerLogos />
       <WorkflowProof />
       <CustomerProof />
       <FeatureSets />
+      <DemoVideoSection />
 
       <Container>
         <Section
           id="pricing"
-          title="Simple pricing. 50% off your first 3 months."
+          title="Pick your plan. Try it free for 30 days."
           description="30-day free trial, card required. Full access from day one. Cancel anytime."
         >
           <Pricing />

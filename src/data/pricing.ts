@@ -9,8 +9,11 @@ import { IPricing } from "@/types";
 // on every plan. The trial terms render once per card (PricingPlans), not here.
 // Price of each user beyond a plan's usersIncluded (not discounted by the promo).
 export const EXTRA_USER_GBP = 29;
-// The launch promo's discount on the base price for the first 3 months.
+// The launch promo's discount on the base price, and for how many months.
 export const PROMO_DISCOUNT = 0.5;
+export const PROMO_MONTHS = 3;
+// The plan most customers choose (owner's call, 2026-12-03): gets the badge and the emphasis.
+export const MOST_POPULAR_TIER = 'Business';
 
 export const tiers: IPricing[] = [
     {

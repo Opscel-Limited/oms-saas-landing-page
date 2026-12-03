@@ -242,13 +242,15 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 - Every trial/demo click is tracked automatically as `cta_click { cta, placement, page }` by `CtaTracker` (Vercel Analytics + GA when consented). Name a new placement with `data-cta="…"` on the link or `data-cta-placement="…"` on a wrapper.
 - `StickyCta` (phones only) hides whenever any `main [data-cta]` / `[data-cta-placement]` is on screen; pages listed in its `HIDDEN_ON` never show it.
 - Customer quotes: `src/data/testimonials.ts`, real and approved only. The homepage proof band and the footer link appear once it has an entry.
+- Customer logos: `src/data/customers.ts`; make each with `npx tsx scripts/customer-logo.ts <image> <slug>` (flat white + grey versions). The "Trusted by" strip appears once `MIN_LOGOS` have one.
+- The 2-minute sales video sits behind `DemoVideoGate` (sector → email → play). Videos per sector live in `src/data/demoVideos.ts` (not the support registry); leads go to `/api/lead` and are emailed via `src/lib/sendTeamEmail.ts`.
 
 ### Modifying Navigation
 - Edit `src/data/menuItems.ts` for nav items (supports submenus via `subMenu` array)
 - Edit `src/components/Header.tsx` for CTA buttons
 
 ### Updating Pricing
-- Edit `src/data/pricing.ts` (follows `IPricing` interface; `EXTRA_USER_GBP` and `PROMO_DISCOUNT` drive the team-size calculator in `PricingPlans.tsx`)
+- Edit `src/data/pricing.ts` (follows `IPricing` interface; `PROMO_DISCOUNT`, `PROMO_MONTHS` and `MOST_POPULAR_TIER` drive the promo prices, savings and badge in `PricingPlans.tsx`)
 
 ### Adding Testimonials
 - Edit `src/data/testimonials.ts` (follows `ITestimonial` interface)

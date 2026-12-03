@@ -27,8 +27,8 @@ export const menuItems: IMenuItem[] = [
         url: "/about"
     },
     {
-        text: "Blog",
-        url: "/blog"
+        text: "Docs",
+        url: "/docs"
     },
     {
         text: "Contact",
