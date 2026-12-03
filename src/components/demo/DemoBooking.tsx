@@ -46,7 +46,7 @@ const DemoBooking: React.FC = () => {
             {mounted && (
                 <iframe
                     src={ctaLinks.demoScheduler}
-                    title="Book a 15-minute Opscel demo"
+                    title="Book a 30-minute Opscel demo"
                     onLoad={() => setLoaded(true)}
                     className={clsx('block h-[720px] w-full border-0 transition-opacity duration-500', loaded ? 'opacity-100' : 'opacity-0')}
                 />

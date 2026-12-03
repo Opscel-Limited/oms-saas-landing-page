@@ -214,7 +214,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                                         See it in action
                                     </p>
                                     <p className="text-xs text-muted-foreground mb-4">
-                                        15-minute walkthrough of how Opscel handles this.
+                                        30-minute walkthrough of how Opscel handles this.
                                     </p>
                                     <BlogCtaLink
                                         href="/demo"
@@ -236,7 +236,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                             Want to see how Opscel handles this?
                         </h3>
                         <p className="text-muted-foreground mb-6">
-                            Book a 15-minute demo and we&apos;ll walk through it live.
+                            Book a 30-minute demo and we&apos;ll walk through it live.
                         </p>
                         <div className="flex flex-wrap gap-4">
                             <BlogCtaLink
