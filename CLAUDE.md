@@ -228,6 +228,12 @@ npm run lint         # Run ESLint
 ### Adding or Updating a Product Video on a Support Page
 Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (never Private), listed once in `src/data/videos.ts`, and referenced from a doc section by video slug + chapter NAME, never by seconds.
 
+### Blog template and Help centre (design, 2026-12-04)
+- Blog posts get their trade (Fire safety / Electrical / Product news / Running the business) from their existing tags via `src/lib/blogTrade.ts`: it drives the chip colour, the index filter, the sidebar pitch and the mid-article card. No new frontmatter needed.
+- The mid-article "How contractors do this in Opscel" card goes before a post's third H2 and links to the post's own `cta` feature page; posts with fewer than three H2s don't get one. Guides carry no email capture (SEO_CONTENT_STRATEGY.md): their CTA is the product.
+- `/docs` lists every support video automatically from the guides (`src/lib/docsVideos.ts`): add a `clip()` to a guide and it appears in "Watch how it works".
+- Tailwind scans `src/lib` too, so class names kept in lib maps (like `TRADE_CHIP`) are generated.
+
 ### Adding a New Legal Page
 1. Create route at `src/app/<slug>/page.tsx`
 2. Use `LegalPage` wrapper component for consistent layout with `PageHeader`

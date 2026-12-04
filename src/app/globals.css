@@ -258,3 +258,11 @@ a[role="button"]:active,
 @media (prefers-reduced-motion: reduce) {
   .contact-check circle, .contact-check path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* /docs hero: the two floating app cards */
+@keyframes docs-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.docs-float-a { animation: docs-float 6s ease-in-out infinite; }
+.docs-float-b { animation: docs-float 7s ease-in-out infinite 0.8s; }
+@media (prefers-reduced-motion: reduce) { .docs-float-a, .docs-float-b { animation: none; } }
+/* search results sit on the dark hero: give them a card to sit in */
+.docs-search > div > div:last-child:not(:first-child) { background: var(--card); border-radius: 1rem; padding: 0.5rem 1rem 1rem; }

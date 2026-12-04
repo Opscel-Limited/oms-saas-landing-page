@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import { getAllPosts } from '@/lib/blog';
 import { siteDetails } from '@/data/siteDetails';
 import Container from '@/components/Container';
-import PageHeader from '@/components/PageHeader';
-import BlogCard from '@/components/BlogCard';
+import BlogIndex from '@/components/blog/BlogIndex';
+import { CtaPair } from '@/components/CtaButtons';
 import { generateBreadcrumbSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -31,23 +31,22 @@ export default function BlogIndexPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
             />
-            <PageHeader
-                title="Blog"
-                description="Compliance guides, product updates, and practical advice for fire safety and electrical contractors."
-            />
-            <section className="py-16 md:py-24">
+            <section className="pt-28 pb-16 md:pt-36 md:pb-24">
                 <Container>
+                    <header className="mb-10 flex flex-col gap-3">
+                        <p className="font-heading text-sm font-bold uppercase tracking-[0.1em] text-secondary">Guides for fire safety and electrical contractors</p>
+                        <h1 className="text-foreground">Blog</h1>
+                        <p className="max-w-2xl text-lg text-foreground/75">Compliance guides, product updates, and practical advice for fire safety and electrical contractors.</p>
+                    </header>
                     {posts.length === 0 ? (
-                        <p className="text-center text-muted-foreground text-lg">
-                            Posts coming soon. Check back shortly.
-                        </p>
+                        <p className="text-center text-foreground/70 text-lg">Posts coming soon. Check back shortly.</p>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {posts.map(post => (
-                                <BlogCard key={post.slug} post={post} />
-                            ))}
-                        </div>
+                        <BlogIndex posts={posts} />
                     )}
+                    <div className="mt-16 flex flex-col gap-6 rounded-3xl bg-foreground px-6 py-8 text-background md:flex-row md:items-center md:justify-between md:px-10">
+                        <p className="font-heading text-2xl font-extrabold text-white md:text-3xl">Stop doing paperwork at 9pm.</p>
+                        <CtaPair placement="blog_index" tone="dark" className="flex-none" />
+                    </div>
                 </Container>
             </section>
         </>
