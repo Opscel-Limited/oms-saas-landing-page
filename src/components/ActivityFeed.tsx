@@ -5,8 +5,9 @@ import clsx from 'clsx';
 
 // Example data only: the same fictional job WorkflowProof follows
 // (Harbour View Care Home, J-3088, Priya S.).
-type Tone = 'blue' | 'green' | 'amber';
-const EVENTS: { title: string; meta: string; time: string; tone: Tone }[] = [
+export type Tone = 'blue' | 'green' | 'amber';
+export interface IFeedEvent { title: string; meta: string; time: string; tone: Tone }
+const EVENTS: IFeedEvent[] = [
     { title: 'Quote Q-2417 accepted online', meta: 'Harbour View Care Home · £1,284.00', time: '10:42', tone: 'green' },
     { title: 'Job J-3088 scheduled', meta: 'Priya S. · Thu 13:00', time: '10:43', tone: 'blue' },
     { title: '38 devices tested on site', meta: 'BS 5839-1 annual service', time: '14:12', tone: 'blue' },
@@ -40,7 +41,7 @@ const Icon: React.FC<{ tone: Tone }> = ({ tone }) => (
  * A phone-notification style stream of one job moving through Opscel. The newest
  * event slides in on top; older ones step back. Static under reduced motion.
  */
-const ActivityFeed: React.FC<{ className?: string }> = ({ className }) => {
+const ActivityFeed: React.FC<{ className?: string; events?: IFeedEvent[] }> = ({ className, events = EVENTS }) => {
     const [head, setHead] = useState(VISIBLE - 1);
 
     useEffect(() => {
@@ -57,7 +58,7 @@ const ActivityFeed: React.FC<{ className?: string }> = ({ className }) => {
 
     const items = Array.from({ length: VISIBLE }, (_, i) => {
         const n = head - i;
-        return { n, ...EVENTS[((n % EVENTS.length) + EVENTS.length) % EVENTS.length] };
+        return { n, ...events[((n % events.length) + events.length) % events.length] };
     });
 
     return (

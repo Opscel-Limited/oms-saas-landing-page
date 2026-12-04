@@ -1,117 +1,190 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { FiArrowRight, FiPlay } from 'react-icons/fi';
+
 import Container from '@/components/Container';
 import HelpSearch from '@/components/HelpSearch';
+import { CtaPair } from '@/components/CtaButtons';
 import { documentationGuides, documentationCategories as categories } from '@/data/documentationGuides';
 import { docGuides } from '@/data/docs';
 import { buildSearchIndex } from '@/lib/searchIndex';
+import { getDocsVideos } from '@/lib/docsVideos';
 
 export const metadata = {
     alternates: { canonical: '/docs' },
-    title: 'Documentation - Opscel',
-    description: 'Complete guides and documentation for using Opscel. Learn how to set up features, configure integrations, and get the most out of your operations management platform.',
+    title: 'Help centre - Opscel',
+    description: 'Guides and short videos for setting up and using Opscel: jobs, certificates, quotes, invoicing, the field app and integrations.',
 };
+
+const QUICK_LINKS = [
+    { label: 'Issue a certificate', href: '/docs/certificates' },
+    { label: 'Plan your week', href: '/docs/planner' },
+    { label: 'Connect Xero or QuickBooks', href: '/docs/accounting-integration' },
+    { label: 'Work offline', href: '/docs/offline-sync' },
+];
+
+const START_HERE = [
+    { title: 'Set up your account', body: 'Branding, numbering and your team, in the order that matters.', link: 'Onboarding checklist', href: '/docs/onboarding' },
+    { title: 'Learn the engineer’s day', body: 'What your engineers see on site, from first job to sign-off, even offline.', link: 'Field service app', href: '/docs/field-service' },
+    { title: 'Run a job end to end', body: 'From an accepted quote to a job on the planner, done on site and invoiced.', link: 'Quote to invoice', href: '/docs/quote-to-invoice-workflow' },
+];
+
+const anchor = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export default function DocumentationPage() {
     const searchRecords = buildSearchIndex(docGuides);
+    const videos = getDocsVideos();
 
     return (
-        <Container>
-            <div className="py-16 md:py-24">
-                <div className="max-w-6xl mx-auto">
-                    {/* Header */}
-                    <div className="mb-12 text-center">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Documentation
-                        </h1>
-                        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                            Complete guides to help you set up features, configure integrations, and get the most out of Opscel.
+        <>
+            {/* hero: search first */}
+            <section
+                className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20 text-white"
+                style={{
+                    background:
+                        'radial-gradient(800px 420px at 50% 0%, rgba(48,79,255,0.35), transparent 70%), linear-gradient(rgba(169,176,214,0.06) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgba(169,176,214,0.06) 1px, transparent 1px) 0 0 / 32px 32px, #0b1030',
+                }}
+            >
+                {/* decorative: what the guides lead to */}
+                <div aria-hidden="true" className="docs-float-a absolute left-[6%] top-36 hidden xl:flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 text-sm text-[#141619] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.7)]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-success font-bold text-white">✓</span>
+                    <span className="flex flex-col"><b>Certificate issued</b><span className="text-xs text-[#5b6472]">BS 5839-1 · 14:41</span></span>
+                </div>
+                <div aria-hidden="true" className="docs-float-b absolute right-[6%] top-44 hidden xl:flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 text-sm text-[#141619] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.7)]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0280c4] font-bold text-white">J</span>
+                    <span className="flex flex-col"><b>Job J-3088 booked</b><span className="text-xs text-[#5b6472]">Priya S. · Thu 13:00</span></span>
+                </div>
+
+                <Container>
+                    <div className="relative mx-auto max-w-3xl text-center">
+                        <p className="font-heading text-sm font-bold uppercase tracking-[0.12em] text-primary">
+                            Help centre · {documentationGuides.length} guides · {videos.length} videos
                         </p>
+                        <h1 className="mt-4 text-white">How can we help?</h1>
+                        <div className="docs-search mt-8 text-left text-foreground">
+                            <HelpSearch records={searchRecords} />
+                        </div>
+                        <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
+                            {QUICK_LINKS.map((q) => (
+                                <li key={q.href}>
+                                    <Link href={q.href} className="inline-flex h-10 items-center rounded-full border border-white/15 bg-white/10 px-4 text-[0.95rem] text-white/90 transition-colors duration-mechanical hover:border-white/40 hover:bg-white/15">
+                                        {q.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
+                </Container>
+            </section>
 
-                    {/* Search */}
-                    <div className="mb-16">
-                        <HelpSearch records={searchRecords} />
-                    </div>
+            <Container>
+                <div className="py-14 md:py-20 flex flex-col gap-16 md:gap-20">
+                    {/* start here */}
+                    <section aria-labelledby="start-here">
+                        <div className="mb-6 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
+                            <h2 id="start-here" className="text-foreground">New here? Start with these three</h2>
+                            <p className="text-foreground/70">Sign-up to first job scheduled in under 60 minutes</p>
+                        </div>
+                        <ol className="grid gap-4 md:grid-cols-3">
+                            {START_HERE.map((s, i) => (
+                                <li key={s.href}>
+                                    <Link href={s.href} className="group flex h-full flex-col gap-2 rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)]">
+                                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-heading font-extrabold text-primary-foreground">{i + 1}</span>
+                                        <span className="mt-1 font-heading text-xl font-bold text-foreground">{s.title}</span>
+                                        <span className="text-foreground/70 leading-relaxed">{s.body}</span>
+                                        <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-semibold text-secondary">
+                                            {s.link} <FiArrowRight className="transition-transform duration-mechanical group-hover:translate-x-0.5" aria-hidden="true" />
+                                        </span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
 
-                    {/* Documentation Guides by Category */}
-                    {categories.map((category) => (
-                        <section key={category} className="mb-12">
-                            <h2 className="text-2xl font-bold mb-6 text-gray-900">{category}</h2>
-                            <div className="grid md:grid-cols-2 gap-6">
-                                {documentationGuides
-                                    .filter(guide => guide.category === category)
-                                    .map((guide) => (
-                                        <Link
-                                            key={guide.url}
-                                            href={guide.url}
-                                            className="group bg-white border border-gray-200 rounded-lg p-6 hover:border-blue-500 hover:shadow-lg transition-all"
-                                        >
-                                            <div className="flex items-start gap-4">
-                                                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
-                                                    <svg className="w-7 h-7">
-                                                        <use href={`/icons/features-sprite.svg#${guide.icon}`} />
-                                                    </svg>
-                                                </div>
-                                                <div className="flex-1">
-                                                    <h3 className="text-xl font-bold mb-2 text-gray-900 group-hover:text-blue-600 transition-colors">
-                                                        {guide.title}
-                                                    </h3>
-                                                    <p className="text-gray-600 leading-relaxed">
-                                                        {guide.description}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </Link>
-                                    ))}
+                    {/* videos */}
+                    {videos.length > 0 && (
+                        <section aria-labelledby="watch">
+                            <div className="mb-6 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
+                                <h2 id="watch" className="text-foreground">Watch how it works</h2>
+                                <p className="text-foreground/70">Short videos, each inside the guide it belongs to</p>
                             </div>
+                            <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+                                {videos.slice(0, 10).map((v) => (
+                                    <li key={v.video}>
+                                        <Link href={v.href} className="group flex flex-col gap-2.5">
+                                            <span className="relative block aspect-video overflow-hidden rounded-xl bg-[#0b1030]">
+                                                <Image src={v.poster} alt="" fill sizes="(max-width: 768px) 50vw, 20vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                                                <span className="absolute inset-0 flex items-center justify-center">
+                                                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_20px_rgba(254,216,53,0.5)] transition-transform duration-300 group-hover:scale-110">
+                                                        <FiPlay className="ml-0.5" aria-hidden="true" />
+                                                    </span>
+                                                </span>
+                                                <span className="absolute bottom-2 right-2 rounded-md bg-black/70 px-1.5 py-0.5 font-mono text-xs font-bold text-white">{v.length}</span>
+                                            </span>
+                                            <span className="font-heading font-bold leading-snug text-foreground group-hover:text-secondary">{v.title}</span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
                         </section>
-                    ))}
+                    )}
 
-                    {/* Feature Pages Section */}
-                    <section className="mt-16 pt-16 border-t border-gray-200">
-                        <div className="text-center mb-8">
-                            <h2 className="text-2xl font-bold mb-3 text-gray-900">
-                                Looking for Feature Details?
-                            </h2>
-                            <p className="text-gray-600 mb-6">
-                                Explore detailed marketing pages for all Opscel features
-                            </p>
-                            <Link
-                                href="/features"
-                                className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary-accent px-6 py-3 rounded-full font-medium transition-all"
-                            >
-                                View All Features
-                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                </svg>
-                            </Link>
+                    {/* topics */}
+                    <section aria-labelledby="topics">
+                        <h2 id="topics" className="mb-6 text-foreground">Browse by topic</h2>
+                        <nav aria-label="Topics" className="mb-12 flex flex-wrap gap-2">
+                            {categories.map((c) => (
+                                <a key={c} href={`#${anchor(c)}`} className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-[0.95rem] text-foreground transition-colors duration-mechanical hover:border-foreground">
+                                    {c}
+                                    <span className="rounded-full bg-muted px-2 text-xs font-bold text-foreground/70">{documentationGuides.filter((g) => g.category === c).length}</span>
+                                </a>
+                            ))}
+                        </nav>
+
+                        <div className="flex flex-col gap-12">
+                            {categories.map((category) => (
+                                <div key={category} id={anchor(category)} className="scroll-mt-28">
+                                    <h3 className="mb-4 text-xl font-bold text-foreground">{category}</h3>
+                                    <div className="grid gap-4 md:grid-cols-2">
+                                        {documentationGuides
+                                            .filter((guide) => guide.category === category)
+                                            .map((guide) => (
+                                                <Link
+                                                    key={guide.url}
+                                                    href={guide.url}
+                                                    className="group flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-foreground/30 hover:shadow-[0_16px_32px_-24px_rgba(0,0,0,0.35)]"
+                                                >
+                                                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--primary)_22%,transparent)] transition-colors group-hover:bg-primary">
+                                                        <svg className="h-6 w-6" aria-hidden="true">
+                                                            <use href={`/icons/features-sprite.svg#${guide.icon}`} />
+                                                        </svg>
+                                                    </span>
+                                                    <span className="flex-1">
+                                                        <span className="block font-heading text-lg font-bold text-foreground group-hover:text-secondary">{guide.title}</span>
+                                                        <span className="mt-1 block text-[0.975rem] leading-relaxed text-foreground/70">{guide.description}</span>
+                                                    </span>
+                                                </Link>
+                                            ))}
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </section>
 
-                    {/* Help Section */}
-                    <section className="mt-16 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-8 text-center">
-                        <h2 className="text-2xl font-bold mb-4">Need Help?</h2>
-                        <p className="text-gray-700 mb-6 max-w-xl mx-auto">
-                            Can&apos;t find what you&apos;re looking for? Our support team is here to help with setup, training, and any questions you have.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <a
-                                href="mailto:hello@opscel.com"
-                                className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
-                            >
-                                Email Support
-                            </a>
-                            <a
-                                href="https://app.opscel.com/handler/sign-up"
-                                className="bg-white text-blue-600 border-2 border-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition"
-                            >
-                                Start Free Trial
-                            </a>
+                    {/* conversion band */}
+                    <section className="flex flex-col gap-6 rounded-3xl bg-foreground px-6 py-8 text-background md:flex-row md:items-center md:justify-between md:px-10">
+                        <div>
+                            <h2 className="text-2xl md:text-3xl text-white">Reading up before you buy? Everything here works in the trial.</h2>
+                            <p className="mt-2 text-white/70">
+                                Can&apos;t find what you need? Email{' '}
+                                <a href="mailto:support@opscel.com" className="underline underline-offset-2 hover:text-white">support@opscel.com</a>.
+                            </p>
                         </div>
+                        <CtaPair placement="docs_index" tone="dark" className="flex-none" />
                     </section>
                 </div>
-            </div>
-        </Container>
+            </Container>
+        </>
     );
 }
