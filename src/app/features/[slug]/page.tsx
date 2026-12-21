@@ -11,6 +11,7 @@ import FeatureSpotlight from '@/components/FeatureSpotlight';
 import CustomerPortalShowcase from '@/components/showcase/CustomerPortalShowcase';
 import { getFeatureBySlug, getAllFeatureSlugs } from '@/data/featureDetails';
 import { siteDetails } from '@/data/siteDetails';
+import { pageTitle } from '@/lib/pageTitle';
 import { generateFAQSchema, generateBreadcrumbSchema } from '@/lib/schema';
 
 interface FeatureDetailPageProps {
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: FeatureDetailPageProps): Prom
     return {};
   }
 
-  const title = `${feature.title} | ${siteDetails.siteName}`;
+  const title = pageTitle(feature.title);
   const description = feature.heroDescription;
 
   return {
