@@ -357,13 +357,13 @@ const FireSafetyContractorsPage: React.FC = () => {
                 href="https://app.opscel.com/handler/sign-up"
                 className="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-bold text-lg hover:bg-primary-accent transition-colors"
               >
-                Start 30-Day Free Trial
+                Start free trial
               </Link>
               <Link
                 href="/demo"
                 className="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-white text-secondary font-heading font-bold text-lg hover:bg-gray-50 transition-colors"
               >
-                Book a Demo
+                Book a demo
               </Link>
             </div>
           </section>

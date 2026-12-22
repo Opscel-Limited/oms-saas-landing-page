@@ -96,7 +96,7 @@ export default function HelpPage() {
                                     href="https://app.opscel.com/handler/sign-up"
                                     className="bg-white text-secondary border-2 border-secondary px-6 py-3 rounded-full font-semibold hover:bg-muted transition-colors"
                                 >
-                                    Start Free Trial
+                                    Start free trial
                                 </a>
                             </div>
                         </div>
