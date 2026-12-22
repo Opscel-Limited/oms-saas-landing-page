@@ -31,7 +31,7 @@ const CustomerLogos: React.FC<{ tone?: 'dark' | 'light'; title?: string; classNa
             <div className={clsx(dark && 'mx-auto max-w-7xl px-5')}>
                 <div className="flex items-center gap-5">
                     <span className={clsx('hidden h-px flex-1 sm:block', dark ? 'bg-gradient-to-r from-transparent to-white/25' : 'bg-gradient-to-r from-transparent to-border')} aria-hidden="true" />
-                    <h2 className={clsx('text-center font-heading font-bold uppercase sm:whitespace-nowrap', dark ? 'text-xs tracking-[0.16em] text-white/85 sm:text-sm sm:tracking-[0.22em] md:text-base' : 'text-xs tracking-[0.18em] text-foreground/60')}>
+                    <h2 className={clsx('text-center font-heading font-bold uppercase sm:whitespace-nowrap', dark ? 'text-xs tracking-[0.16em] text-white/85 sm:text-sm sm:tracking-[0.22em] md:text-base' : 'text-xs tracking-[0.18em] text-foreground/70')}>
                         {title}
                     </h2>
                     <span className={clsx('hidden h-px flex-1 sm:block', dark ? 'bg-gradient-to-l from-transparent to-white/25' : 'bg-gradient-to-l from-transparent to-border')} aria-hidden="true" />

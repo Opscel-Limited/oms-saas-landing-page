@@ -3,7 +3,8 @@ import type { IVideoClip } from '@/data/videos';
 export interface IMenuItem {
     text: string;
     url: string;
-    submenu?: IMenuItem[];
+    /** Grouped submenu: columns on desktop, headed lists in the mobile drawer. */
+    groups?: { title: string; items: IMenuItem[] }[];
 }
 
 export interface IBenefit {

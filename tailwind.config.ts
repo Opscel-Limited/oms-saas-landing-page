@@ -1,6 +1,11 @@
 import type { Config } from "tailwindcss";
 import typography from "@tailwindcss/typography";
 
+// The tokens are hex values in CSS variables, which Tailwind can't make
+// transparent by itself: without this, classes like border-foreground/80 or
+// bg-secondary/10 silently produce no colour at all.
+const token = (name: string) => `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`;
+
 const config: Config = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -16,27 +21,27 @@ const config: Config = {
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
       },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: token("--background"),
+        foreground: token("--foreground"),
         primary: {
-          DEFAULT: "var(--primary)",
-          foreground: "var(--primary-foreground)",
+          DEFAULT: token("--primary"),
+          foreground: token("--primary-foreground"),
         },
-        secondary: "var(--secondary)",
-        card: "var(--card)",
+        secondary: token("--secondary"),
+        card: token("--card"),
         muted: {
-          DEFAULT: "var(--muted)",
-          foreground: "var(--muted-foreground)",
+          DEFAULT: token("--muted"),
+          foreground: token("--muted-foreground"),
         },
-        border: "var(--border)",
-        success: "var(--success)",
-        warning: "var(--warning)",
-        error: "var(--error)",
-        destructive: "var(--destructive)",
+        border: token("--border"),
+        success: token("--success"),
+        warning: token("--warning"),
+        error: token("--error"),
+        destructive: token("--destructive"),
 
-        "primary-accent": "var(--primary-accent)",
-        "foreground-accent": "var(--foreground-accent)",
-        "hero-background": "var(--hero-background)",
+        "primary-accent": token("--primary-accent"),
+        "foreground-accent": token("--foreground-accent"),
+        "hero-background": token("--hero-background"),
       },
       transitionDuration: {
         mechanical: "150ms",

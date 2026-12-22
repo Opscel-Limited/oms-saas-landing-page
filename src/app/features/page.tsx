@@ -1,12 +1,17 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { FiArrowRight, FiChevronDown, FiPlay } from 'react-icons/fi';
 
-import PageHero from '@/components/PageHero';
-import SectionHeading from '@/components/SectionHeading';
-import CtaBox from '@/components/CtaBox';
+import Container from '@/components/Container';
+import CTA from '@/components/CTA';
+import CustomerLogos from '@/components/CustomerLogos';
+import { CtaPair } from '@/components/CtaButtons';
+import FeatureTour from '@/components/features/FeatureTour';
+import { inkBand } from '@/components/features/FeatureHero';
 import { siteDetails } from '@/data/siteDetails';
 import { featureCategories } from '@/data/featuresPage';
 import { featureDetails } from '@/data/featureDetails';
+import { alsoInOpscel, featureGroups, featureShowcase } from '@/data/featureShowcase';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/features' },
@@ -15,135 +20,116 @@ export const metadata: Metadata = {
     'Discover all the features that make Opscel the complete job management solution for UK trade contractors. Mobile field service, instant certificates, team management, and more.',
 };
 
-const FeaturesPage: React.FC = () => {
-  return (
-    <>
-      <PageHero
-        eyebrow={
-          <>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M13 2 3 14h9l-1 8 10-12h-9z" />
-            </svg>
-            Platform
-          </>
-        }
-        title="Everything You Need to Run Your Business"
-        description="From field service to invoicing, customer management to compliance — Opscel handles it all. One system that works."
-        actions={[
-          { label: 'Start Free Trial', href: 'https://app.opscel.com/handler/sign-up', variant: 'primary' },
-          { label: 'View Pricing', href: '/#pricing', variant: 'outline' },
-        ]}
-      />
+const titleOf = (slug: string) => featureDetails.find((f) => f.slug === slug)?.title ?? '';
 
-      {/* ── ALL FEATURES GRID ── White background */}
-      <section className="bg-white" style={{ padding: 'clamp(3.5rem, 6vw, 6rem) 0' }}>
-        <div className="mx-auto px-5 w-full" style={{ maxWidth: '80rem' }}>
-          <SectionHeading eyebrow="All Features" title="Explore every capability" />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {featureDetails.map((feature) => (
-              <Link
-                key={feature.slug}
-                href={`/features/${feature.slug}`}
-                className="flex items-start gap-4 p-5 bg-white border border-border rounded-[0.75rem] hover:-translate-y-0.5 transition-all duration-200 hover:border-[color:var(--secondary)] hover:shadow-[0_4px_16px_rgba(2,128,196,0.1)]"
-              >
-                <div
-                  className="w-11 h-11 rounded-[0.75rem] flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'rgba(2,128,196,0.1)' }}
-                >
-                  <svg width="22" height="22" viewBox="0 0 200 200">
-                    <use href={`/icons/features-sprite.svg#${feature.iconId}`} />
-                  </svg>
-                </div>
-                <div>
-                  <div className="font-heading font-bold text-[0.9375rem] text-foreground mb-1">
-                    {feature.title}
-                  </div>
-                  <div className="text-[0.8125rem] text-muted-foreground leading-[1.45] line-clamp-2">
-                    {feature.subtitle}
-                  </div>
-                </div>
-              </Link>
-            ))}
+const FeaturesPage: React.FC = () => (
+  <>
+    {/* the tour: product first */}
+    <section className="overflow-hidden pt-28 pb-20 text-white md:pt-36 md:pb-24" style={inkBand}>
+      <Container>
+        <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <h1 className="text-white text-balance">Follow one job from quote to paid.</h1>
+            <p className="mt-5 text-lg leading-relaxed text-white/80 md:text-xl">
+              Six stops, one job, nothing typed twice. Pick a stop to see it happen.
+            </p>
           </div>
+          <CtaPair placement="features_hero" tone="dark" className="flex-none" />
         </div>
-      </section>
+        <FeatureTour />
+      </Container>
+    </section>
 
-      {/* ── CATEGORY SECTIONS ── Light surface background */}
-      <section style={{ padding: '4rem 0 0', background: 'var(--muted)' }}>
-        <div className="mx-auto px-5 w-full" style={{ maxWidth: '80rem' }}>
-          {featureCategories.map((category, categoryIndex) => (
-            <div
-              key={categoryIndex}
-              className="py-16 border-b border-border last:border-b-0"
-            >
-              {/* Category header */}
-              <div className="flex items-start gap-5 mb-10">
-                <div
-                  className="w-14 h-14 rounded-[1rem] flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'rgba(254,216,53,0.2)' }}
-                >
-                  <svg width="28" height="28" viewBox="0 0 200 200">
-                    <use href={`/icons/features-sprite.svg#${category.iconId}`} />
-                  </svg>
-                </div>
-                <div className="flex-1">
-                  <h2 className="font-heading font-bold text-foreground mb-1.5 tracking-[-0.015em] text-2xl">
-                    {category.title}
-                  </h2>
-                  <p className="text-base text-muted-foreground leading-[1.55]">
-                    {category.description}
-                  </p>
-                  {category.detailSlug && (
-                    <Link
-                      href={`/features/${category.detailSlug}`}
-                      className="inline-flex items-center gap-2 text-[color:var(--secondary)] hover:opacity-80 font-medium text-sm mt-3 transition-opacity"
-                    >
-                      Learn more
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </Link>
-                  )}
-                </div>
-              </div>
+    <CustomerLogos />
 
-              {/* Category features grid */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                {category.features.map((feature, featureIndex) => (
-                  <div key={featureIndex}>
-                    <div
-                      className="w-11 h-11 rounded-[0.875rem] flex items-center justify-center mb-3"
-                      style={{ background: 'rgba(2,128,196,0.08)' }}
-                    >
-                      <svg width="22" height="22" viewBox="0 0 200 200">
-                        <use href={`/icons/features-sprite.svg#${feature.iconId}`} />
-                      </svg>
-                    </div>
-                    <h3 className="font-heading font-bold text-[0.9375rem] text-foreground mb-1.5">
-                      {feature.title}
-                    </h3>
-                    <p className="text-[0.8125rem] text-muted-foreground leading-[1.5]">
-                      {feature.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
+    {/* every feature page, grouped by when you need it */}
+    <section className="bg-background py-16 md:py-24">
+      <Container>
+        <h2 className="max-w-2xl text-foreground text-balance">Every feature, by when you need it</h2>
+        <div className="mt-12 flex flex-col gap-14">
+          {featureGroups.map((group) => (
+            <div key={group.title} className="grid gap-5 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10">
+              <h3 className="font-heading text-xl font-bold text-foreground lg:pt-5">{group.title}</h3>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {group.slugs.map((slug) => {
+                  const s = featureShowcase[slug];
+                  return (
+                    <li key={slug}>
+                      <Link href={`/features/${slug}`} className="group flex h-full flex-col gap-2 rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-[0_20px_40px_-28px_rgba(0,0,0,0.4)]">
+                        <span className="flex items-center justify-between gap-3">
+                          <span className="font-heading text-lg font-bold text-foreground transition-colors group-hover:text-secondary">{s.name}</span>
+                          <FiArrowRight aria-hidden="true" className="flex-none text-secondary transition-transform duration-mechanical group-hover:translate-x-0.5" />
+                        </span>
+                        <span className="text-[0.975rem] leading-relaxed text-foreground/75">{titleOf(slug)}</span>
+                        <span className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-sm text-foreground/70">
+                          <span>{s.plan}</span>
+                          {s.videos && <span className="inline-flex items-center gap-1.5"><FiPlay size={13} aria-hidden="true" /> Video</span>}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           ))}
         </div>
-      </section>
+      </Container>
+    </section>
 
-      <CtaBox
-        title="Try every feature free for 30 days"
-        subtitle="No limitations, no trial version. See if Opscel works for your business with zero risk."
-        actions={[
-          { label: 'Start Free Trial', href: 'https://app.opscel.com/handler/sign-up', variant: 'primary' },
-          { label: 'View Pricing', href: '/#pricing', variant: 'outline' },
-        ]}
-      />
-    </>
-  );
-};
+    {/* built, but without a feature page of their own */}
+    <section className="bg-hero-background py-16 md:py-24">
+      <Container>
+        <h2 className="text-foreground">Also in Opscel</h2>
+        <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {alsoInOpscel.map((a) => (
+            <li key={a.href}>
+              <Link href={a.href} className="group flex flex-col gap-1.5">
+                <span className="inline-flex items-center gap-2 font-heading text-lg font-bold text-foreground transition-colors group-hover:text-secondary">
+                  {a.name}
+                  <FiArrowRight aria-hidden="true" className="text-secondary transition-transform duration-mechanical group-hover:translate-x-0.5" />
+                </span>
+                <span className="leading-relaxed text-foreground/75">{a.body}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+
+    {/* the full list, for anyone checking a detail */}
+    <section className="bg-background py-16 md:py-24">
+      <Container>
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-foreground">Check the detail</h2>
+          <div className="mt-8 border-t border-border">
+            {featureCategories.map((category) => (
+              <details key={category.title} className="group border-b border-border">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                  <span>
+                    <h3 className="font-heading text-lg font-bold text-foreground">{category.title}</h3>
+                    <span className="mt-0.5 block text-[0.975rem] text-foreground/70">{category.description}</span>
+                  </span>
+                  <FiChevronDown aria-hidden="true" className="mt-1.5 flex-none transition-transform duration-300 group-open:rotate-180" />
+                </summary>
+                <dl className="grid gap-x-10 gap-y-6 pb-8 pt-2 sm:grid-cols-2">
+                  {category.features.map((f) => (
+                    <div key={f.title}>
+                      <dt className="font-semibold text-foreground">{f.title}</dt>
+                      <dd className="mt-1 text-[0.95rem] leading-relaxed text-foreground/75">{f.description}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <Container>
+      <CTA />
+    </Container>
+  </>
+);
 
 export default FeaturesPage;
