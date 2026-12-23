@@ -14,7 +14,7 @@ const EULAPage: React.FC = () => {
   return (
     <LegalPage
       title="End User License Agreement"
-      lastUpdated="23 November 2026"
+      lastUpdated="23 December 2026"
     >
       {/* Critical Legal Notice */}
       <div className="bg-red-50 border-l-4 border-red-600 p-6 mb-8 rounded-r-lg">
@@ -248,7 +248,7 @@ const EULAPage: React.FC = () => {
           </p>
 
           <p>
-            <strong>5.4 Data Isolation.</strong> The Service employs logical data isolation (including row-level security) to separate Customer Data from other customers&apos; data. <strong>Opscel does not warrant that data isolation is impervious to all possible attacks, vulnerabilities, or breaches.</strong>
+            <strong>5.4 Data Isolation.</strong> The Service employs logical data isolation to separate Customer Data from other customers&apos; data. <strong>Opscel does not warrant that data isolation is impervious to all possible attacks, vulnerabilities, or breaches.</strong>
           </p>
 
           <p>
@@ -803,7 +803,7 @@ const EULAPage: React.FC = () => {
           <li>Customer specifically acknowledges and accepts the limitations of liability in Section 15 and the warranty disclaimers in Section 14.</li>
         </ul>
         <p className="text-blue-800 mt-4 text-sm">
-          <strong>Last updated:</strong> 24 May 2026
+          <strong>Last updated:</strong> 23 December 2026
         </p>
       </div>
     </LegalPage>
