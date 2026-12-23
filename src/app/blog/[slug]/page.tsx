@@ -9,6 +9,7 @@ import { FiArrowLeft, FiArrowRight, FiCalendar, FiClock } from 'react-icons/fi';
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog';
 import { authors } from '@/data/authors';
 import { siteDetails } from '@/data/siteDetails';
+import { pageTitle } from '@/lib/pageTitle';
 import Container from '@/components/Container';
 import BlogCard from '@/components/BlogCard';
 import BlogCtaLink from '@/components/BlogCtaLink';
@@ -68,7 +69,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
     const { meta } = result;
     return {
-        title: `${meta.title} | ${siteDetails.siteName}`,
+        title: pageTitle(meta.title),
         description: meta.description,
         alternates: {
             canonical: `/blog/${params.slug}`,

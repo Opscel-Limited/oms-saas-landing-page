@@ -15,6 +15,7 @@ import CustomerPortalShowcase from '@/components/showcase/CustomerPortalShowcase
 import { getFeatureBySlug, getAllFeatureSlugs } from '@/data/featureDetails';
 import { featureShowcase } from '@/data/featureShowcase';
 import { siteDetails } from '@/data/siteDetails';
+import { pageTitle } from '@/lib/pageTitle';
 import { generateFAQSchema, generateBreadcrumbSchema } from '@/lib/schema';
 
 interface FeatureDetailPageProps {
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: FeatureDetailPageProps): Prom
     return {};
   }
 
-  const title = `${feature.metaTitle ?? feature.title} | ${siteDetails.siteName}`;
+  const title = pageTitle(feature.metaTitle ?? feature.title);
   const description = feature.metaDescription ?? feature.heroDescription;
 
   return {
