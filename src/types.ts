@@ -73,6 +73,8 @@ export interface IFeatureDetailSection {
     imageAlt?: string;
     imageWidth?: number;
     imageHeight?: number;
+    /** A working demo from the support guides, shown instead of an image. */
+    mockup?: DocMockupName;
     bullets?: string[];
     stat?: {
         value: string;
@@ -120,6 +122,9 @@ export interface IFeatureDetail {
     slug: string;
     title: string;
     subtitle: string;
+    /** Search title and description; default to title and heroDescription. */
+    metaTitle?: string;
+    metaDescription?: string;
     heroDescription: string;
     iconId: string;
     screenshotImage?: string;

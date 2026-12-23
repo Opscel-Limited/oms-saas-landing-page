@@ -276,12 +276,55 @@ export const featureShowcase: Record<string, IFeatureShowcase> = {
             toast: { title: 'Applied to every PDF', meta: 'Certificates, quotes, invoices' },
         },
     },
+    'fire-door-inspections': {
+        name: 'Fire door inspections',
+        plan: 'Business plan',
+        mock: {
+            path: 'jobs/J-3104', crumb: 'Marlow House / Level 1', heading: 'Fire Door Inspection', pill: ['4 to do', 'Report ready'],
+            rows: [
+                { label: 'FD-1.01', detail: 'Stair door, communal', status: 'Pass', tone: 'ok' },
+                { label: 'FD-1.02', detail: 'Flat 1 entrance', status: 'Pass', tone: 'ok' },
+                { label: 'FD-1.03', detail: 'Self-closer not latching', status: 'Remediate', tone: 'warn' },
+                { label: 'FD-1.04', detail: 'Flat 3, no answer', status: 'No access', tone: 'info' },
+            ],
+            toast: { title: 'Report ready to send', meta: '1 door to quote' },
+        },
+        videos: [clip('fire-door-inspection-end-to-end')],
+    },
+    'fire-risk-assessments': {
+        name: 'Fire risk assessments',
+        plan: 'Every plan',
+        mock: {
+            path: 'certificates', crumb: 'Certificates / Fire Risk Assessment', heading: 'Harbour View Care Home', pill: ['Draft', 'Issued'],
+            rows: [
+                { label: 'Escape routes', detail: 'Storage in the stairwell', status: 'High Severity', tone: 'warn' },
+                { label: 'Fire doors', detail: 'Bin store door not closing', status: 'Medium Severity', tone: 'info' },
+                { label: 'Action plan', detail: '2 actions, 3 photos', status: 'Dated', tone: 'ok' },
+                { label: 'Assessor', detail: 'Priya S.', status: 'Signed', tone: 'ok' },
+            ],
+            toast: { title: 'Report issued', meta: 'First action due in 7 days' },
+        },
+    },
+    rams: {
+        name: 'RAMS',
+        plan: 'Business plan',
+        mock: {
+            path: 'jobs/J-3088', crumb: 'Job J-3088 / Risk Assessment', heading: 'RAMS, revision 2', pill: ['Sent', 'Approved'],
+            rows: [
+                { label: 'Site RAMS', detail: 'Harbour View Care Home', status: 'Loaded', tone: 'info' },
+                { label: 'Priya S.', detail: 'Read and understood', status: '08:12', tone: 'ok' },
+                { label: 'Tom R.', detail: 'Read and understood', status: '08:15', tone: 'ok' },
+                { label: 'Client approval', detail: 'M. Okafor', status: 'Approved', tone: 'ok' },
+            ],
+            toast: { title: 'RAMS approved', meta: 'M. Okafor, by email link' },
+        },
+    },
 };
 
 /** How features are grouped in the menu and on /features. Every slug appears once. */
 export const featureGroups: { title: string; slugs: string[] }[] = [
-    { title: 'Win and plan', slugs: ['quotations', 'jobs', 'service-contracts', 'customers'] },
-    { title: 'On site', slugs: ['field-service', 'certificates', 'defects', 'assets'] },
+    { title: 'Win and plan', slugs: ['quotations', 'jobs', 'service-contracts', 'customers', 'rams'] },
+    { title: 'On site', slugs: ['field-service', 'certificates', 'defects', 'assets', 'fire-door-inspections', 'fire-risk-assessments'] },
     { title: 'Get paid', slugs: ['invoicing', 'purchase-orders', 'accounting-integration', 'customer-portal'] },
     { title: 'Run the office', slugs: ['dashboard', 'remote-monitoring', 'team', 'templates', 'data-import'] },
 ];
@@ -298,10 +341,7 @@ export const tourStops: { slug: string; line: string }[] = [
 
 /** In the product, without a feature page yet: linked to what does explain them. */
 export const alsoInOpscel: { name: string; body: string; href: string }[] = [
-    { name: 'Fire door inspections', body: 'A door register per block, floor plans with a pin per door, and a report with gap readings and photos.', href: '/blog/fire-door-inspections' },
-    { name: 'Fire risk assessments', body: 'Your own question templates with suggested answers, photos, and an action plan.', href: '/blog/fire-risk-assessment-templates' },
     { name: 'The Planner', body: 'Every engineer’s week on one board. Book work by dragging it into place.', href: '/blog/introducing-the-planner' },
-    { name: 'RAMS', body: 'Numbered revisions that never change, each engineer’s read-and-understood, and client approval by link.', href: '/docs/rams' },
     { name: 'Job profitability', body: 'Estimated against actual on every job, with the labour rates behind it.', href: '/docs/job-profitability' },
     { name: 'Reports', body: 'Jobs and quotations reports with date ranges and export.', href: '/docs/reports' },
 ];

@@ -11,7 +11,7 @@ export const fireDoorsGuide: IDocGuide = {
             id: 'overview',
             title: 'The 30-Second Version',
             content: `<p class="mb-4">Each fire door at a site is one asset on the site's <strong>door register</strong>, with its reference, location, function and rating. Add a floor plan for each level and place every door on it as a <strong>numbered pin</strong>.</p>
-<p class="mb-4">Book a job with the <strong>Fire Door Inspection</strong> service type and the worksheet arrives on the engineer's phone with every door at the site already listed. The engineer works through the doors from the list or from the plan: a short checklist, gap readings, the self-closer, a result, a priority and up to three photos per door. It all works without signal.</p>
+<p class="mb-4">Book a job with the <strong>Fire Door Inspection</strong> service type and the worksheet arrives on the engineer's phone with every door at the site already listed. The engineer works through the doors from the list or from the plan: a short checklist, gap readings, the self-closer, a result, a priority and up to 10 photos per door. It all works without signal.</p>
 <p class="mb-4">When the sheet is completed, every failed door becomes a <strong>defect</strong> for the office, and the sheet's PDF is the <strong>Fire Door Inspection Report</strong>: a door schedule, findings with photos, an action plan, a no-access log, signatures and a floor plan page per level.</p>`,
             subsections: [
                 {
@@ -102,7 +102,7 @@ export const fireDoorsGuide: IDocGuide = {
                         'Answer the <strong>checklist</strong>: Pass, Fail, Advisory or N/A for the door, frame and wall, letterbox, glazing, hinges and ironmongery, gaps, strips and seals, the self-closer, alterations, whether it is wedged or held open, signage and other damage.',
                         'Record the <strong>gap readings</strong> in millimetres: hinge side, lock side, head, meeting stiles and threshold.',
                         'Set the <strong>outcome</strong> (Pass, Remediate, Replace leaf, Replace doorset or Not inspected) and, for a door that needs work, the <strong>priority</strong> (Immediate, Within 1 month, Within 3 months or Advisory) and remedial notes.',
-                        'Add up to <strong>three photos</strong> to the door with <strong>Take photo</strong> or <strong>From gallery</strong>. Photos can be added until the sheet is completed.',
+                        'Add up to <strong>10 photos</strong> to the door with <strong>Take photo</strong> or <strong>From gallery</strong>. Photos can be added until the sheet is completed.',
                     ],
                 },
                 {

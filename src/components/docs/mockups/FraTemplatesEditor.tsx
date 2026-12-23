@@ -212,7 +212,7 @@ const FraTemplatesEditor: React.FC = () => {
                 <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
                   <Field label="Finding" value="Storage in the stairwell blocks the escape route" />
                   <Field label="Recommendation" value="Remove all items and agree a no-storage policy with residents" multiline />
-                  <Field label="Severity" value="Serious" select />
+                  <Field label="Severity" value="High Severity" select />
                   <Field label="Timescale" value="Immediate (7 days)" select />
                 </div>
               </div>

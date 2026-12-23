@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: FeatureDetailPageProps): Prom
     return {};
   }
 
-  const title = `${feature.title} | ${siteDetails.siteName}`;
-  const description = feature.heroDescription;
+  const title = `${feature.metaTitle ?? feature.title} | ${siteDetails.siteName}`;
+  const description = feature.metaDescription ?? feature.heroDescription;
 
   return {
     title,

@@ -149,13 +149,13 @@ export const fireRiskAssessmentsGuide: IDocGuide = {
                 },
                 {
                     title: 'The built-in severities and timescales',
-                    content: `<p class="mb-4">Severity and timescale are chosen separately for each action, so a Minor action can be due immediately and a Serious one can be given a longer plan if the assessor judges it so. The built-in choices are:</p>`,
+                    content: `<p class="mb-4">Severity and timescale are chosen separately for each action, so a Medium Severity action can be due immediately and a High Severity one can be given a longer plan if the assessor judges it so. The built-in choices are:</p>`,
                     table: {
                         headers: ['Severity', 'Timescale', 'Due date'],
                         rows: [
-                            ['<strong>Serious</strong>', 'Immediate (7 days)', '7 days after the date of assessment'],
-                            ['<strong>Minor</strong>', 'Short term (3 months)', '3 months after the date of assessment'],
-                            ['<strong>Best practice</strong>', 'Medium term (6 months)', '6 months after the date of assessment'],
+                            ['<strong>High Severity</strong>', 'Immediate (7 days)', '7 days after the date of assessment'],
+                            ['<strong>Medium Severity</strong>', 'Short term (3 months)', '3 months after the date of assessment'],
+                            ['<strong>Low Severity</strong>', 'Medium term (6 months)', '6 months after the date of assessment'],
                             ['', 'Long term (12 months)', '12 months after the date of assessment'],
                         ],
                     },
