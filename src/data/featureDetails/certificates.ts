@@ -2,7 +2,7 @@ import { IFeatureDetail } from '@/types';
 
 export const certificatesDetail: IFeatureDetail = {
     slug: 'certificates',
-    title: 'The Only System That Knows BS 7671 Table 41.4 by Heart',
+    title: 'Certificates Filled In on Site and Checked Before They Go',
     subtitle: 'Opscel Compliance Certificate System',
     metaTitle: 'Fire Alarm and Electrical Certificate Software',
     metaDescription: 'Fill in BS 5839-1 fire alarm, BS 5266-1 emergency lighting and BS 7671 electrical certificates on site, checked before they are issued. Try it free for 30 days.',
@@ -31,7 +31,7 @@ export const certificatesDetail: IFeatureDetail = {
         {
             iconId: 'icon-compliance-shield',
             title: 'BS 7671 Zs Auto-Lookup & Validation',
-            description: 'Engineer enters Zs = 1.2Ω for B32 MCB? System auto-looks up BS 7671 Table 41.4 limit (1.44Ω), applies temperature correction (×0.8 = 1.152Ω), shows status: ⚠️ WARNING (compliant but close to limit). Margin: -0.048Ω. No manual table lookups, no calculator needed.'
+            description: 'Engineer enters a Zs reading for a circuit. Opscel looks up the maximum Zs for that protective device, applies the temperature correction and shows how the reading compares. No manual table lookups, no calculator needed.'
         },
         {
             iconId: 'icon-deficiency-log',
@@ -94,7 +94,7 @@ export const certificatesDetail: IFeatureDetail = {
         {
             stepNumber: 2,
             title: 'Enter Test Results with Auto-Validation',
-            description: 'Add circuits with Zs, IR, RCD trip times. System auto-looks up BS 7671 Table 41.4 limits, applies temperature correction, shows pass/fail status with margins. Fire certs validate zone counts and device tests. Solar PV checks Voc/Isc within ±10% of expected values.'
+            description: 'Add circuits with Zs, IR, RCD trip times. System auto-looks up the maximum Zs, applies temperature correction, shows pass/fail status with margins. Fire certs validate zone counts and device tests. Solar PV checks Voc/Isc within ±10% of expected values.'
         },
         {
             stepNumber: 3,
@@ -139,8 +139,8 @@ export const certificatesDetail: IFeatureDetail = {
         {
             persona: 'Field Engineers',
             benefits: [
-                'Auto-lookups—no more flipping through BS 7671 Table 41.4, system knows Zs limits by MCB type/rating',
-                'Pass/fail guidance—enter Zs = 1.2Ω, system shows limit 1.44Ω, corrected 1.152Ω, status: ⚠️ WARNING with margin',
+                'Auto-lookups—no more flipping through the BS 7671 tables, maximum Zs is looked up by device type and rating',
+                'Pass/fail guidance—enter a Zs reading and see it against the corrected limit for that device',
                 'Mobile-first—complete certificates on-site from tablet/phone, no evening paperwork',
                 'Draft mode—save partial work, complete later, no lost data if signal drops',
                 'GPS signatures—sign on-site, GPS proves you were there, dispute-proof documentation',
@@ -166,7 +166,7 @@ export const certificatesDetail: IFeatureDetail = {
 
     comparison: [
         {
-            feature: 'BS 7671 Zs auto-lookup (Table 41.4 + temp correction)',
+            feature: 'BS 7671 maximum Zs lookup with temperature correction',
             opscel: true,
             others: 'No'
         },
@@ -219,7 +219,7 @@ export const certificatesDetail: IFeatureDetail = {
         },
         {
             question: 'How does BS 7671 Zs auto-lookup work?',
-            answer: 'When you enter a Zs reading for a circuit, Opscel automatically looks up the maximum permitted value from BS 7671 Table 41.4 based on protective device type (MCB/RCBO/Fuse) and rating (6A, 10A, 16A, etc.). It then applies temperature correction factor (×0.8 for 70°C conductors) and shows pass/fail status with margin. Example: B32 MCB has 1.44Ω limit, corrected to 1.152Ω. Your reading of 1.2Ω shows ⚠️ WARNING (compliant but close). No manual table lookups or calculator needed.'
+            answer: 'When you enter a Zs reading for a circuit, Opscel looks up the maximum permitted value for the protective device (MCB, RCBO or fuse) and its rating. It then applies the temperature correction and shows how your reading compares. You still decide the result: always check it against your copy of BS 7671.'
         },
         {
             question: 'What prevents engineers from issuing non-compliant certificates?',

@@ -237,6 +237,10 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 - `/docs` lists every support video automatically from the guides (`src/lib/docsVideos.ts`): add a `clip()` to a guide and it appears in "Watch how it works".
 - Tailwind scans `src/lib` too, so class names kept in lib maps (like `TRADE_CHIP`) are generated.
 
+### Free templates and software landing pages
+- `/templates/<slug>`: add the entry to `src/data/templates.ts` and the PDF to `scripts/build-templates.py` (own layouts only, never a copy of a BSI model form), then run the script. Ungated.
+- Software pages (`/fire-alarm-certificate-software` and the two `/job-management-software-*` pages) share `SoftwarePage.tsx`; their copy is in `src/data/softwarePages.ts`. Product claims must already be true on a feature page, and no unsourced figures.
+
 ### Adding a New Legal Page
 1. Create route at `src/app/<slug>/page.tsx`
 2. Use `LegalPage` wrapper component for consistent layout with `PageHeader`
