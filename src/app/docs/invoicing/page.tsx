@@ -1,9 +1,10 @@
 import React from 'react';
 import Container from '@/components/Container';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/invoicing' },
-    title: 'Invoicing Guide - Opscel Documentation',
+    title: docTitle('Invoicing Guide'),
     description: 'Complete guide to creating, managing, and sending invoices in Opscel. Learn how to use job-to-invoice workflow, deposits, and accounting integration.',
 };
 

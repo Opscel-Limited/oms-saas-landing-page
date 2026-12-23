@@ -11,3 +11,9 @@ export function pageTitle(title: string): string {
     const withBrand = `${title} | ${siteDetails.siteName}`;
     return withBrand.length <= MAX_TITLE_LENGTH ? withBrand : title;
 }
+
+/** Help pages: "- Opscel Documentation" when it fits, then "| Opscel", then the title alone. */
+export function docTitle(title: string): string {
+    const withDocs = `${title} - ${siteDetails.siteName} Documentation`;
+    return withDocs.length <= MAX_TITLE_LENGTH ? withDocs : pageTitle(title);
+}

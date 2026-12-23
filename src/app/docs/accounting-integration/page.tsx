@@ -1,9 +1,10 @@
 import React from 'react';
 import Container from '@/components/Container';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/accounting-integration' },
-    title: 'Accounting Integration Guide - Opscel Documentation',
+    title: docTitle('Accounting Integration Guide'),
     description: 'Learn how to connect Opscel to Xero or QuickBooks for automated invoice posting and payment tracking.',
 };
 

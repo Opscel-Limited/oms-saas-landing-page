@@ -1,9 +1,10 @@
 import DocPageLayout from '@/components/DocPageLayout';
 import { fireSafetyFeaturesGuide } from '@/data/docs/fire-safety-features-guide';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/fire-safety-features' },
-    title: `${fireSafetyFeaturesGuide.title} - Opscel Documentation`,
+    title: docTitle(fireSafetyFeaturesGuide.title),
     description: fireSafetyFeaturesGuide.description,
 };
 

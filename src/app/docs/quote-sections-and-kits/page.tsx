@@ -1,9 +1,10 @@
 import DocPageLayout from '@/components/DocPageLayout';
 import { quoteSectionsAndKitsGuide } from '@/data/docs/quote-sections-and-kits-guide';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/quote-sections-and-kits' },
-    title: `${quoteSectionsAndKitsGuide.title} - Opscel Documentation`,
+    title: docTitle(quoteSectionsAndKitsGuide.title),
     description: quoteSectionsAndKitsGuide.description,
 };
 

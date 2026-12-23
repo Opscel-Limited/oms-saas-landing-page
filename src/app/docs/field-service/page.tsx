@@ -1,9 +1,10 @@
 import DocPageLayout from '@/components/DocPageLayout';
 import { fieldServiceGuide } from '@/data/docs/field-service-guide';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/field-service' },
-    title: `${fieldServiceGuide.title} - Opscel Documentation`,
+    title: docTitle(fieldServiceGuide.title),
     description: fieldServiceGuide.description,
 };
 

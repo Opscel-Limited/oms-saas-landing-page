@@ -1,9 +1,10 @@
 import DocPageLayout from '@/components/DocPageLayout';
 import { documentNumberingGuide } from '@/data/docs/document-numbering-guide';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/document-numbering' },
-    title: `${documentNumberingGuide.title} - Opscel Documentation`,
+    title: docTitle(documentNumberingGuide.title),
     description: documentNumberingGuide.description,
 };
 
