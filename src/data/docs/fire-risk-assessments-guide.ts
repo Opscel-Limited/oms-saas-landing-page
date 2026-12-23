@@ -1,10 +1,11 @@
 import { IDocGuide } from '@/types';
+import { clip } from '@/data/videos';
 
 export const fireRiskAssessmentsGuide: IDocGuide = {
     slug: 'fire-risk-assessments',
     title: 'Fire Risk Assessments - Support Guide',
     description: 'Fire risk assessment reports in Opscel: your own question templates with suggested answers, photos on actions, severity and timescales, and the action plan. Included on every plan.',
-    lastUpdated: '2026-11-16',
+    lastUpdated: '2026-12-23',
     sections: [
         {
             id: 'overview',
@@ -24,6 +25,7 @@ export const fireRiskAssessmentsGuide: IDocGuide = {
                         '<a href="#matching" class="text-primary hover:underline">Which template a new report uses</a>',
                         '<a href="#assessors" class="text-primary hover:underline">Suggested answers for the assessor</a>',
                         '<a href="#action-plan" class="text-primary hover:underline">The action plan, severity and timescales</a>',
+                        '<a href="#fire-doors" class="text-primary hover:underline">Adding a fire door survey to the same job</a>',
                         '<a href="#editing-safely" class="text-primary hover:underline">Editing and archiving templates safely</a>',
                         '<a href="#not-rams" class="text-primary hover:underline">Fire risk assessment or RAMS?</a>',
                     ],
@@ -52,7 +54,7 @@ export const fireRiskAssessmentsGuide: IDocGuide = {
                 },
                 {
                     title: 'Raising one',
-                    content: `<p>Add a <strong>Fire Risk Assessment</strong> certificate from the job's Certificates section. To have it created with the job, map it to the service type in <strong>Settings → Certificate Templates</strong>. See the <a href="/docs/certificates" class="text-secondary hover:underline">Certificates guide</a> for how certificates are numbered, signed and issued.</p>`,
+                    content: `<p>Add a <strong>Fire Risk Assessment</strong> certificate from the job's Certificates section. To have it created with the job, map it to the service type in <strong>Settings → Forms &amp; certificates → Certificate templates</strong>. See the <a href="/docs/certificates" class="text-secondary hover:underline">Certificates guide</a> for how certificates are numbered, signed and issued.</p>`,
                 },
                 {
                     title: 'Photos',
@@ -167,6 +169,51 @@ export const fireRiskAssessmentsGuide: IDocGuide = {
                 {
                     title: 'Reports you issued before',
                     content: `<p>A report issued before this layout keeps the layout it was issued with. Nothing about an old report changes.</p>`,
+                },
+            ],
+        },
+        {
+            id: 'fire-doors',
+            title: 'Adding a Fire Door Survey to the Same Job',
+            content: `<p class="mb-4">Surveying the fire doors while you are there? Put the <strong>Fire Door Inspection</strong> sheet on the same job. The assessment and the door survey stay two documents, each with its own PDF report.</p>
+<p>The fire door sheet can be used on every plan. Keeping doors on a register for the next visit, and floor plans, are part of the <strong>Business</strong> plan.</p>`,
+            subsections: [
+                {
+                    title: 'Watch it done',
+                    video: clip('fra-with-fire-doors'),
+                },
+                {
+                    title: 'Set it up once',
+                    video: clip('fra-with-fire-doors', 'Set it up once'),
+                    steps: [
+                        'No service type for fire risk assessments yet? Go to <strong>Settings → Job Configuration → Service Types</strong>, choose Fire Safety, and add one.',
+                        'Go to <strong>Settings → Forms &amp; certificates → Certificate templates</strong>. On Fire Risk Assessment choose <strong>Set up auto-create</strong>, pick your service type and save.',
+                        'Open the <strong>By service type</strong> tab. Beside the same service type choose <strong>Change sheet</strong>, pick <strong>Fire Door Inspection</strong> and confirm.',
+                        'New jobs booked with that service type start with both. If only some of your assessments include doors, skip step 3 and add the sheet when you need it.',
+                    ],
+                },
+                {
+                    title: 'Add doors to a job you already have',
+                    video: clip('fra-with-fire-doors', 'Add doors to a booked job'),
+                    bullets: [
+                        '<strong>In the office:</strong> open the job\'s Documents tab. Under Job Sheets choose <strong>Assign</strong>, then Fire Door Inspection Worksheet.',
+                        '<strong>On the phone:</strong> open the job, then Job Sheets, and tap <strong>Attach job sheet</strong>. Attaching a sheet needs signal; filling it in does not.',
+                    ],
+                },
+                {
+                    title: 'Survey each door',
+                    video: clip('fra-with-fire-doors', 'Survey a door on site'),
+                    steps: [
+                        'Tap <strong>Add door</strong> and enter its reference and location.',
+                        'Work through the checks and gap readings. When a check fails, tap <strong>Photo of this fault</strong>: the photo is labelled with that check.',
+                        'Choose the result last. For a door that needs work, set the priority and add notes.',
+                        'When every door is done, fill in the Inspection, Building and Sign-off sections and tap <strong>Mark complete</strong>. The report is ready once the sheet is complete.',
+                    ],
+                },
+                {
+                    title: 'Point the assessment to the door report',
+                    content: `<p>Failed doors are <strong>not</strong> copied into the assessment's action plan. Add one action yourself that refers to the Fire Door Inspection Report, with its severity and timescale, then send the customer both reports. For everything the door sheet can do, see <a href="/docs/fire-doors" class="text-secondary hover:underline">Fire Door Inspections</a>.</p>`,
+                    video: clip('fra-with-fire-doors', 'Point the assessment to it'),
                 },
             ],
         },

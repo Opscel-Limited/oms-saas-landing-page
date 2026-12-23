@@ -103,6 +103,15 @@ const OFFSETS: Record<string, IOffsets> = {
         full: 42.5, // the phone showing FD-02 Stair A's card with the Move pin button, pointer on it
         chapters: {},
     },
+    'fra-with-fire-doors': {
+        full: 57.5, // the door card: fault photo, Remediate chosen, priority set
+        chapters: {
+            'Set it up once': 16, // the job sheet drawer: Fire Door Inspection picked, what it changes
+            'Add doors to a booked job': 12, // the certificate picker with Fire Risk Assessment highlighted (t=30)
+            'Survey a door on site': 19, // the gaps check failed, "Photo added" (t=50)
+            'Point the assessment to it': 17, // the filled action that names the door report (t=76)
+        },
+    },
 };
 
 const W = 1280;
