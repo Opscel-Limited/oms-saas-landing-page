@@ -329,7 +329,7 @@ d.text('C1: danger is present and someone could be hurt. Act immediately.   C2: 
 d.section('Advisory observations (C3 and FI)', 160)
 d.table(OBS, [1, 11, 3, 1.6], 8, h=25, multi=OBS[1:2], picks={'Code': ['C3', 'FI']})
 d.text('C3: improvement recommended.   FI: further investigation advised, because something could not be fully assessed.')
-d.section('Declaration', 200)
+d.section('Declaration', 145)
 d.text('I confirm that this report, with its observations, checklist and circuit schedules, is an accurate assessment of the '
        'installation described, within the extent and limitations stated.')
 d.row(['Inspected and tested by', 'Position', 'Signature', 'Date'], h=26)
