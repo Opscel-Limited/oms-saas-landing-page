@@ -78,6 +78,7 @@ export const fireDoorsGuide: IDocGuide = {
             id: 'book-the-inspection',
             title: 'Book the Inspection',
             content: `<p class="mb-4">Create the job with the <strong>Fire Door Inspection</strong> service type, or run it from a <a href="/docs/service-contracts" class="text-secondary hover:underline">service contract</a> for repeat visits. The worksheet is attached automatically and filled from the site's door register: every active door at the site arrives as a row, ready to inspect. The visit date comes from the booking and can be changed on the sheet.</p>
+<p class="mb-4">Doing a fire risk assessment on the same visit? See <a href="/docs/fire-risk-assessments#fire-doors" class="text-secondary hover:underline">Adding a fire door survey to the same job</a>.</p>
 <p class="mb-4">Added a door to the register after the sheet was created? Use <strong>Load site register</strong> in the job's worksheets section to bring it in.</p>`,
             subsections: [
                 {

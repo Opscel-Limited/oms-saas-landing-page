@@ -121,6 +121,17 @@ export const videos = {
         duration: 65,
         chapters: [],
     },
+    'fra-with-fire-doors': {
+        title: 'Add a fire door survey to a fire risk assessment',
+        youtubeId: 'PwrOjCqUcIE',
+        duration: 88,
+        chapters: [
+            { title: 'Set it up once', start: 0 },
+            { title: 'Add doors to a booked job', start: 18 },
+            { title: 'Survey a door on site', start: 31 },
+            { title: 'Point the assessment to it', start: 59 },
+        ],
+    },
 } as const satisfies Record<string, IVideo>;
 
 export type VideoSlug = keyof typeof videos;
