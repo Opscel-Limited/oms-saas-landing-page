@@ -181,7 +181,7 @@ export interface IDocStep {
 
 export interface IDocGuide {
     slug: string;
-    title?: string;
+    title: string;
     description: string;
     lastUpdated: string;
     sections: IDocSection[];

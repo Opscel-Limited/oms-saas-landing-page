@@ -1,9 +1,10 @@
 import DocPageLayout from '@/components/DocPageLayout';
 import { quotationsGuide } from '@/data/docs/quotations-guide';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/quotations' },
-    title: `${quotationsGuide.title} - Opscel Documentation`,
+    title: docTitle(quotationsGuide.title),
     description: quotationsGuide.description,
 };
 

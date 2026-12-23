@@ -1,9 +1,10 @@
 import DocPageLayout from '@/components/DocPageLayout';
 import { ramsGuide } from '@/data/docs/rams-guide';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/rams' },
-    title: `${ramsGuide.title} - Opscel Documentation`,
+    title: docTitle(ramsGuide.title),
     description: ramsGuide.description,
 };
 

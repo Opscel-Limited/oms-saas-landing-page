@@ -1,9 +1,10 @@
 import DocPageLayout from '@/components/DocPageLayout';
 import { settingsTourGuide } from '@/data/docs/settings-tour-guide';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/settings-tour' },
-    title: `${settingsTourGuide.title} - Opscel Documentation`,
+    title: docTitle(settingsTourGuide.title),
     description: settingsTourGuide.description,
 };
 

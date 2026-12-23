@@ -1,9 +1,10 @@
 import DocPageLayout from '@/components/DocPageLayout';
 import { assetLifecycleGuide } from '@/data/docs/asset-lifecycle-guide';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/asset-lifecycle' },
-    title: `${assetLifecycleGuide.title} - Opscel Documentation`,
+    title: docTitle(assetLifecycleGuide.title),
     description: assetLifecycleGuide.description,
 };
 

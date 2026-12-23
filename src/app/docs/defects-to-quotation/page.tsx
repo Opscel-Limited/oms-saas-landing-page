@@ -1,9 +1,10 @@
 import DocPageLayout from '@/components/DocPageLayout';
 import { defectsToQuotationGuide } from '@/data/docs/defects-to-quotation-guide';
+import { docTitle } from '@/lib/pageTitle';
 
 export const metadata = {
     alternates: { canonical: '/docs/defects-to-quotation' },
-    title: `${defectsToQuotationGuide.title} - Opscel Documentation`,
+    title: docTitle(defectsToQuotationGuide.title),
     description: defectsToQuotationGuide.description,
 };
 
