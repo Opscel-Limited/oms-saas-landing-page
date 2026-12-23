@@ -12,15 +12,15 @@ import { pageTitle } from '@/lib/pageTitle';
 
 export const metadata: Metadata = {
     alternates: { canonical: '/templates' },
-    title: pageTitle('Free Fire Safety Certificate Templates (PDF)'),
-    description: 'Free fillable PDF certificate templates for UK fire safety contractors: fire alarms, emergency lighting and smoke control (AOV). No email needed.',
+    title: pageTitle('Free Fire Safety and EICR Templates (PDF)'),
+    description: 'Free fillable PDF templates for UK fire safety and electrical contractors: fire alarms, emergency lighting, smoke control (AOV) and EICRs. No email needed.',
 };
 
 const TemplatesPage: React.FC = () => (
     <>
         <PageHero
             title="Free certificate templates"
-            description="Fillable PDFs for UK fire safety contractors. Download them, use them, no email needed."
+            description="Fillable PDFs for UK fire safety and electrical contractors. Download them, use them, no email needed."
         />
         <Container className="py-16 md:py-20">
             <ul className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">

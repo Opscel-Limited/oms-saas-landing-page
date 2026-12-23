@@ -30,28 +30,45 @@ class Doc:
         self.c.setAuthor('Opscel')
         self.c.setSubject(standard)
         self.title, self.standard, self.n, self.page = title, standard, 0, 1
+        self.w, self.h, self.cw = W, H, CW
         self.header()
 
     def header(self):
         c = self.c
         c.setFillColor(INK)
         c.setFont('Helvetica-Bold', 15)
-        c.drawString(M, H - 50, self.title)
+        c.drawString(M, self.h - 50, self.title)
         c.setFont('Helvetica', 9)
         c.setFillColor(MUTED)
-        c.drawString(M, H - 64, self.standard)
-        c.drawRightString(W - M, 26, f'Page {self.page}')
+        c.drawString(M, self.h - 64, self.standard)
+        c.drawRightString(self.w - M, 26, f'Page {self.page}')
         c.drawString(M, 26, 'Free template from opscel.com/templates. Check it against the current standard before use.')
         c.setStrokeColor(BLUE)
         c.setLineWidth(1.5)
-        c.line(M, H - 72, W - M, H - 72)
-        self.y = H - 88
+        c.line(M, self.h - 72, self.w - M, self.h - 72)
+        self.y = self.h - 88
 
     def need(self, h):
         if self.y - h < 44:
             self.c.showPage()
             self.page += 1
             self.header()
+
+    def turn(self, landscape):
+        # Finish this page and carry on in the other orientation.
+        self.c.showPage()
+        self.w, self.h = (H, W) if landscape else (W, H)
+        self.cw = self.w - 2 * M
+        self.c.setPageSize((self.w, self.h))
+        self.page += 1
+        self.header()
+
+    def choice(self, label, options, x, y, w, h):
+        self.n += 1
+        self.c.acroForm.choice(
+            name=f'f{self.n}', tooltip=label, value=' ', options=[' ', *options], x=x, y=y, width=w, height=h,
+            fontSize=8.5, borderWidth=0.5, borderColor=LINE, fillColor=FILL, textColor=INK, forceBorder=True,
+            fieldFlags='combo')
 
     def field(self, label, x, y, w, h, multi=False):
         self.n += 1
@@ -68,45 +85,43 @@ class Doc:
         self.c.drawString(M, self.y - 8, text)
         self.y -= 18
 
-    def row(self, labels, h=17, multi=False):
+    def row(self, labels, h=17, multi=False, picks={}):
         self.need(h + 18)
-        w = (CW - 10 * (len(labels) - 1)) / len(labels)
+        w = (self.cw - 10 * (len(labels) - 1)) / len(labels)
         for i, label in enumerate(labels):
             x = M + i * (w + 10)
             self.c.setFont('Helvetica', 8)
             self.c.setFillColor(MUTED)
             self.c.drawString(x, self.y - 6, label)
-            self.field(label, x, self.y - 10 - h, w, h, multi)
+            if label in picks:
+                self.choice(label, picks[label], x, self.y - 10 - h, w, h)
+            else:
+                self.field(label, x, self.y - 10 - h, w, h, multi)
         self.y -= h + 17
 
-    def checks(self, items):
-        rw = 62
+    def checks(self, items, options=('Pass', 'Fail', 'N/A'), rw=62):
         for item in items:
-            lines = simpleSplit(item, 'Helvetica', 9, CW - rw - 14)
+            lines = simpleSplit(item, 'Helvetica', 9, self.cw - rw - 14)
             h = max(20, 11 * len(lines) + 8)
             self.need(h)
             c = self.c
             c.setStrokeColor(LINE)
             c.setLineWidth(0.5)
-            c.line(M, self.y - h, W - M, self.y - h)
+            c.line(M, self.y - h, self.w - M, self.y - h)
             c.setFillColor(INK)
             c.setFont('Helvetica', 9)
             ty = self.y - (h - 11 * len(lines)) / 2 - 8.5
             for line in lines:
                 c.drawString(M, ty, line)
                 ty -= 11
-            self.n += 1
-            c.acroForm.choice(
-                name=f'f{self.n}', tooltip=item, value=' ', options=[' ', 'Pass', 'Fail', 'N/A'],
-                x=W - M - rw, y=self.y - h + 3, width=rw, height=14, fontSize=8.5, borderWidth=0.5,
-                borderColor=LINE, fillColor=FILL, textColor=INK, forceBorder=True, fieldFlags='combo')
+            self.choice(item, options, self.w - M - rw, self.y - h + 3, rw, 14)
             self.y -= h
         self.y -= 10
 
-    def table(self, heads, widths, rows, h=19):
+    def table(self, heads, widths, rows, h=19, head_h=24, picks={}, multi=()):
         # Widths are shares of the page width; every cell is fillable.
         c, total = self.c, sum(widths)
-        ws = [CW * w / total for w in widths]
+        ws = [self.cw * w / total for w in widths]
 
         def head():
             x = M
@@ -116,9 +131,9 @@ class Doc:
                 for i, line in enumerate(simpleSplit(label, 'Helvetica-Bold', 8, w - 4)):
                     c.drawString(x + 2, self.y - 8 - 9 * i, line)
                 x += w
-            self.y -= 24
+            self.y -= head_h
 
-        self.need(24 + h * 2)
+        self.need(head_h + h * 2)
         head()
         for r in range(rows):
             page = self.page
@@ -127,13 +142,16 @@ class Doc:
                 head()
             x = M
             for label, w in zip(heads, ws):
-                self.field(f'{label}, row {r + 1}', x, self.y - h, w, h)
+                if label in picks:
+                    self.choice(f'{label}, row {r + 1}', picks[label], x, self.y - h, w, h)
+                else:
+                    self.field(f'{label}, row {r + 1}', x, self.y - h, w, h, label in multi)
                 x += w
             self.y -= h
         self.y -= 12
 
     def text(self, s):
-        lines = simpleSplit(s, 'Helvetica', 9, CW)
+        lines = simpleSplit(s, 'Helvetica', 9, self.cw)
         self.need(12 * len(lines) + 6)
         self.c.setFont('Helvetica', 9)
         self.c.setFillColor(INK)
@@ -276,6 +294,143 @@ d.section('Faults and repairs', 160)
 d.table(['Date', 'Fitting and location', 'Fault', 'Action taken', 'Fixed on'], [2, 3, 3, 3, 2], 12, h=21)
 d.section('Changes to the system', 150)
 d.table(['Date', 'What changed', 'Done by'], [2, 6, 3], 5, h=21)
+d.c.save()
+
+# The EICR follows what BS 7671:2018+A4:2026 asks a condition report to cover, in Opscel's own layout and
+# wording. The IET lets contractors copy its model form for their own business only, so don't reproduce it here.
+YN = ['Yes', 'No']
+OUTCOMES = ['OK', 'C1', 'C2', 'C3', 'FI', 'N/V', 'LIM', 'N/A']
+d = Doc('eicr', 'Electrical Installation Condition Report (EICR)', 'Inspection and testing of an existing installation to BS 7671:2018+A4:2026')
+d.section('Contractor')
+d.row(['Company name', 'Phone or email'])
+d.row(['Address', 'Scheme and registration number (if any)'])
+d.section('Client and installation')
+d.row(['Client (who ordered the report)', 'Client address'])
+d.row(['Installation address and postcode', 'Occupier'])
+d.row(['Type of premises', 'Estimated age of wiring (years)', 'Report number'])
+d.row(['Additions or alterations?', 'Their estimated age (years)', 'Earlier records available?', 'Date of last inspection'],
+      picks={'Additions or alterations?': ['Yes', 'None seen'], 'Earlier records available?': YN})
+d.row(['Reason for this report', 'Date or dates of inspection and testing'])
+d.section('What was covered')
+d.row(['Parts of the installation inspected and tested'], h=34, multi=True)
+d.row(['Limitations agreed before the work, with reasons'], h=34, multi=True)
+d.row(['Agreed with (name and role)', 'Parts that could not be reached or tested on the day, with reasons'])
+d.text('Unless agreed otherwise, hidden cables were not inspected (for example in conduit, under floors or inside walls), '
+       'and equipment was not checked for product recalls.')
+d.section('Result', 150)
+d.row(['Overall result', 'Next inspection due by', 'Reason for that date'], picks={'Overall result': ['Satisfactory', 'Unsatisfactory']})
+d.row(['General condition of the installation'], h=30, multi=True)
+d.text('Any C1 or C2 makes the result Unsatisfactory and needs urgent action. C3 and FI are advisory and do not change the result.')
+d.turn(False)
+d.section('Observations that affect the result (C1 and C2)')
+OBS = ['No.', 'What was found, and where', 'Checklist or circuit no.', 'Code']
+d.table(OBS, [1, 11, 3, 1.6], 8, h=25, multi=OBS[1:2], picks={'Code': ['C1', 'C2']})
+d.text('C1: danger is present and someone could be hurt. Act immediately.   C2: potentially dangerous. Act urgently.')
+d.section('Advisory observations (C3 and FI)', 160)
+d.table(OBS, [1, 11, 3, 1.6], 8, h=25, multi=OBS[1:2], picks={'Code': ['C3', 'FI']})
+d.text('C3: improvement recommended.   FI: further investigation advised, because something could not be fully assessed.')
+d.section('Declaration', 200)
+d.text('I confirm that this report, with its observations, checklist and circuit schedules, is an accurate assessment of the '
+       'installation described, within the extent and limitations stated.')
+d.row(['Inspected and tested by', 'Position', 'Signature', 'Date'], h=26)
+d.row(['Authorised for issue by', 'Position', 'Signature', 'Date'], h=26)
+d.turn(False)
+d.section('Supply and earthing')
+d.row(['Earthing system', 'Phases and wires (or DC)', 'Nominal voltage (V)', 'Frequency (Hz)'],
+      picks={'Earthing system': ['TN-S', 'TN-C-S (PME)', 'TN-C-S (PNB)', 'TN-C', 'TT', 'IT']})
+d.row(['Prospective fault current, Ipf (kA)', 'External impedance, Ze (ohms)', 'Supply polarity confirmed?', 'Maximum demand (A or kVA)'],
+      picks={'Supply polarity confirmed?': YN})
+d.row(['Supply fuse or device: BS (EN)', 'Type', 'Rated current (A)', 'Breaking capacity (kA)'])
+d.row(['Means of earthing', 'Earth electrode: type and location (if fitted)', 'Electrode resistance (ohms)'],
+      picks={'Means of earthing': ['Distributor', 'Earth electrode']})
+d.row(['Other sources of supply (solar, battery, generator)'])
+d.section('Earthing and bonding conductors')
+d.row(['Earthing conductor: material', 'Size (mm\u00b2)', 'Connection verified?'], picks={'Connection verified?': YN})
+d.row(['Main bonding conductors: material', 'Size (mm\u00b2)', 'Connections verified?'], picks={'Connections verified?': YN})
+d.row(['Bonded to (water, gas, oil, structural steel, lightning protection, other)'])
+d.section('Main switch')
+d.row(['Location', 'BS (EN)', 'Type', 'Poles'])
+d.row(['Current rating (A)', 'Voltage rating (V)', 'Fuse or device rating (A)', 'Breaking capacity (kA)'])
+d.row(['If an RCD: type', 'Rated residual current (mA)', 'Time delay (ms)', 'Measured time (ms)'])
+d.turn(False)
+d.section('Inspection checklist')
+d.text('OK: acceptable.   C1, C2, C3 or FI: record it under Observations.   N/V: not verified.   LIM: limitation.   N/A: not applicable. '
+       'Add any other checks the installation needs.')
+d.section('1. Supply intake and other sources')
+d.checks([
+    '1.1  Service cable, cut-out, meter and meter tails: no visible damage. Look only. Tell the client and the electricity '
+    'network about any fault. This item does not decide the result',
+    '1.2  Means of isolation and tails on the consumer side are in good condition',
+    '1.3  Solar, battery or generator connections are suitable, and warning notices are in place',
+], OUTCOMES)
+d.section('2. Earthing and bonding')
+d.checks([
+    '2.1  Earthing arrangement (distributor or electrode) is present and in good condition',
+    '2.2  Earthing conductor is the right size, reachable and sound',
+    '2.3  Main bonding conductors are the right size, connected and reachable',
+    '2.4  Earthing and bonding labels are in place',
+], OUTCOMES)
+d.section('3. Consumer units and distribution boards')
+d.checks([
+    '3.1  Enough space to work, and the board is securely fixed',
+    '3.2  Enclosure is undamaged and suitable for keeping out fingers, moisture and fire',
+    '3.3  Main switch is present, and works',
+    '3.4  Circuit-breakers and RCDs switch off when operated by hand',
+    '3.5  Circuit chart, RCD test notice and other labels are present and correct',
+    '3.6  Protective devices are the right type and rating, with no signs of heat or arcing',
+    '3.7  Single-pole switches and protective devices are in the line conductor only',
+    '3.8  Cable entries are protected from damage and from electromagnetic heating',
+    '3.9  RCD protection is provided where it is needed',
+    '3.10  Surge protection (SPD) and arc fault (AFDD) indicators show they are working, where fitted',
+    '3.11  Connections, including busbars, are tight and correctly made',
+], OUTCOMES)
+d.section('4. Circuits')
+d.checks([
+    '4.1  Conductors are correctly identified, and their insulation is in good condition',
+    '4.2  Cables are supported along their run and suited to where they are installed',
+    '4.3  Cables without a sheath are enclosed in conduit, ducting or trunking',
+    '4.4  Cable sizes match the load and the protective device',
+    '4.5  A circuit protective conductor is present and the right size on every circuit',
+    '4.6  Hidden cables are in the prescribed zones or protected from damage',
+    '4.7  Sockets, outdoor equipment, hidden cables and lighting have 30 mA RCD protection where required',
+    '4.8  Fire barriers and seals are in place where cables pass through',
+    '4.9  Power cables are kept apart from data cables and from other services',
+    '4.10  Joints and terminations are sound, enclosed and reachable where they need to be',
+    '4.11  Sockets, switches and other accessories are undamaged, secure and suitable',
+], OUTCOMES)
+d.section('5. Isolation and switching')
+d.checks([
+    '5.1  Isolators and switches are present where needed, work correctly and are labelled',
+    '5.2  Isolators can be secured in the off position where required',
+], OUTCOMES)
+d.section('6. Fixed equipment')
+d.checks([
+    '6.1  Fixed equipment is undamaged, secure, and suitable for its location',
+    '6.2  Fixed equipment does not create a fire risk, including recessed downlights',
+], OUTCOMES)
+d.section('7. Special locations')
+d.checks([
+    '7.1  Bath and shower rooms: RCD protection, zones and bonding are correct',
+    '7.2  Other special locations (list them in the notes) meet their own requirements',
+    '7.3  Sites that generate or store their own electricity: extra checks done and listed in the notes',
+], OUTCOMES)
+d.row(['Checklist notes'], h=40, multi=True)
+d.turn(True)
+d.section('Circuit details')
+BOARD = ['Board reference', 'Location', 'Supplied from', 'Supply device: BS (EN), type', 'Rating (A)', 'SPD type (T1, T2, T3)']
+d.row(BOARD)
+d.table(['No.', 'Circuit', 'Wiring type', 'Ref. method', 'Points', 'Live mm\u00b2', 'CPC mm\u00b2', 'Device BS (EN)', 'Type', 'Rating A',
+         'Breaking kA', 'Max. Zs ohms', 'RCD BS (EN)', 'RCD type', 'RCD mA', 'RCD A'],
+        [1.1, 5, 1.6, 1.6, 1.4, 1.3, 1.3, 2.4, 1.3, 1.5, 1.8, 1.6, 2.2, 1.3, 1.3, 1.3], 14, h=22, head_h=26)
+d.text('Use one circuit details page and one test results page for each board.')
+d.turn(True)
+d.section('Test results')
+d.row(['Board reference', 'Zdb (ohms)', 'Ipf (kA)', 'Polarity correct?', 'Phase sequence correct?', 'SPD working?'],
+      picks={'Polarity correct?': YN, 'Phase sequence correct?': ['Yes', 'No', 'N/A'], 'SPD working?': ['Yes', 'No', 'N/A']})
+d.table(['No.', 'Ring r1 ohms', 'Ring rn ohms', 'Ring r2 ohms', 'R1+R2 ohms', 'R2 ohms', 'Test volts', 'Live-live Mohm',
+         'Live-earth Mohm', 'Polarity', 'Max. measured Zs', 'RCD time ms', 'RCD button', 'AFDD button', 'Remarks'],
+        [1.1, 1.5, 1.5, 1.5, 1.6, 1.5, 1.4, 1.7, 1.8, 1.7, 1.9, 1.6, 1.5, 1.5, 5], 14, h=22, head_h=26)
+d.row(['Test instruments used, with serial or asset numbers', 'Tested by', 'Signature', 'Date'])
 d.c.save()
 
 with tempfile.TemporaryDirectory() as tmp:

@@ -263,7 +263,7 @@ export const electricalPage: ISoftwarePage = {
         yes: ['You run jobs for commercial, landlord or domestic customers in the UK', 'You want jobs, certificates and invoices in one system', 'You do electrical and fire alarm work'],
         no: ['You only want a low-cost certificate app', 'You mostly do gas or plumbing work'],
     },
-    template: { title: 'Not sure which certificate you need?', body: 'A plain guide to when to issue an EIC, an EICR or a Minor Works certificate.', href: '/blog/eic-vs-eicr-vs-minor-works-certificate', link: 'Read the guide' },
+    template: { title: 'Only need a blank EICR?', body: 'Download our free fillable EICR for BS 7671 Amendment 4. No email needed.', href: '/templates/eicr', link: 'Get the template' },
     faqs: [
         { question: 'How much does it cost?', answer: 'Starter is £49 a month plus VAT for 1 user, Team is £99 for 3 and Business is £149 for 5. Each extra user is £29 a month. Every certificate type is on every plan.' },
         { question: 'Are the certificates up to date with Amendment 4?', answer: 'Yes. The EIC, EICR and Minor Works certificates follow BS 7671:2018+A4:2026.' },
@@ -273,6 +273,7 @@ export const electricalPage: ISoftwarePage = {
         priceFaq,
     ],
     related: [
+        { label: 'EIC, EICR or Minor Works: which one do you need?', href: '/blog/eic-vs-eicr-vs-minor-works-certificate' },
         { label: 'How to price electrical work', href: '/blog/how-to-price-electrical-work' },
         { label: 'BS 7671 Amendment 4: what changed', href: '/blog/bs-7671-amendment-4-2026-changes' },
         { label: 'EICR codes explained: C1, C2, C3 and FI', href: '/blog/bs-7671-eicr-codes-explained' },

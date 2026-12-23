@@ -284,6 +284,75 @@ export const templates: ITemplate[] = [
         ],
         updated: '2026-12-23',
     },
+    {
+        slug: 'eicr',
+        name: 'EICR template',
+        metaTitle: 'EICR Template for BS 7671 Amendment 4 (Free PDF)',
+        metaDescription: 'Free fillable EICR template for BS 7671:2018+A4:2026, with C1 and C2 kept apart from C3 and FI, a checklist and circuit schedules. No email needed.',
+        intro: 'This is a free, fillable PDF for an Electrical Installation Condition Report (EICR) to BS 7671:2018+A4:2026. It keeps C1 and C2 observations apart from C3 and FI, as Amendment 4 does, and includes the inspection checklist and circuit schedules. Download it, fill it in on screen or print it. No email needed.',
+        file: '/templates/eicr.pdf',
+        standard: 'BS 7671:2018+A4:2026',
+        parts: [
+            { title: 'Contractor, client and installation', body: 'Who did the work, who ordered it, the address, the age of the wiring and the date of the last inspection.' },
+            { title: 'What was covered', body: 'The parts you inspected and tested, the limits you agreed with the client, and anything you couldn\'t reach on the day. Give a reason for each limit.' },
+            { title: 'Result', body: 'Satisfactory or Unsatisfactory, when the next inspection is due and why. Fill this in last.' },
+            { title: 'Observations', body: 'One table for C1 and C2, which decide the result. Another for C3 and FI, which are advisory. Say what you found and where.' },
+            { title: 'Supply, earthing and main switch', body: 'The earthing system, Ze, prospective fault current, bonding and main switch details.' },
+            { title: 'Inspection checklist', body: 'Checks from the supply intake to bathrooms, each with an outcome. Add any others the installation needs.' },
+            { title: 'Circuit details and test results', body: 'A page of circuit details and a page of test results for each board, 14 circuits a page.' },
+        ],
+        sections: [
+            {
+                title: 'Which codes make an EICR unsatisfactory?',
+                paragraphs: ['Only C1 and C2. Amendment 4 changed this in April 2026: before that, an FI on its own could also make a report unsatisfactory. If your form still says FI needs investigating "without delay", it is out of date.'],
+                table: {
+                    head: ['Code', 'Report result'],
+                    rows: [
+                        ['C1: danger present. Act immediately', 'Unsatisfactory'],
+                        ['C2: potentially dangerous. Act urgently', 'Unsatisfactory'],
+                        ['C3: improvement recommended', 'No change'],
+                        ['FI: further investigation advised', 'No change'],
+                    ],
+                },
+            },
+            {
+                title: 'When should you use FI?',
+                paragraphs: ['Rarely. The IET says it is for a possible safety problem that you couldn\'t fully assess because of the extent or limits of the inspection. A circuit with no label, or an insulation resistance below 1 megohm, is already a finding. Give it its own code instead.'],
+            },
+            {
+                title: 'What does a landlord need from the report?',
+                paragraphs: [
+                    'In England, landlords must have the electrics inspected and tested at least every 5 years. They must give the report to existing tenants within 28 days of the inspection, and to new tenants before they move in.',
+                    'If the report calls for remedial work, it must be done within 28 days, or sooner if the report says so. Then give your customer written confirmation that it is finished. Since 30 November 2026 an FI on a new inspection doesn\'t start that deadline, but the government still advises landlords to look into it.',
+                ],
+            },
+        ],
+        product: {
+            title: 'Still typing up EICRs in the evening?',
+            body: 'In Opscel, electricians fill in the EICR on their phone, with or without signal. The result is set from the codes they record, and the next EICR at that site starts with the supply and board details already filled in. The office can turn a C2 into a quote for the repair.',
+            href: '/job-management-software-electrical-contractors',
+            label: 'See Opscel for electrical contractors',
+        },
+        related: [
+            { label: 'EICR codes explained: C1, C2, C3 and FI', href: '/blog/bs-7671-eicr-codes-explained' },
+            { label: 'BS 7671 Amendment 4: what changed', href: '/blog/bs-7671-amendment-4-2026-changes' },
+            { label: 'EIC, EICR or Minor Works: which one do you need?', href: '/blog/eic-vs-eicr-vs-minor-works-certificate' },
+        ],
+        faqs: [
+            { question: 'Is this the official IET model form?', answer: 'No. It is our own layout, covering what Amendment 4 asks a condition report to record. The IET publishes its own model forms free of charge, and lets contractors copy them for their own work. Check this one against your copy of BS 7671 and your scheme\'s rules before you use it.' },
+            { question: 'Who can fill in an EICR?', answer: 'Someone competent to inspect and test that type of installation. For rented homes in England the law calls this a qualified person. If you belong to a scheme such as NICEIC or NAPIT, check whether it asks you to use its own forms.' },
+            { question: 'Is an EICR a certificate?', answer: 'No, it is a report on the condition of an existing installation. New work needs an Electrical Installation Certificate (EIC) or a Minor Works certificate, and so does any repair you make after an EICR.' },
+            { question: 'Can I still use an Amendment 2 form?', answer: 'Not for a new EICR. BS 7671:2018+A2:2022 was withdrawn on 15 October 2026. Reports you have already issued stay as they are.' },
+            { question: 'Can I use it for more than one board?', answer: 'Yes. Fill in a circuit details page and a test results page for each board, and attach them all to the same report.' },
+        ],
+        sources: [
+            { label: 'IET: BS 7671:2018+A4:2026 model forms for an EICR (PDF)', href: 'https://electrical.theiet.org/media/jp2fl3ia/bs7671_eicr_a4.pdf' },
+            { label: 'IET Wiring Matters: Further investigation (July 2026)', href: 'https://electrical.theiet.org/wiring-matters/years/2026/110-july-2026/further-investigation/' },
+            { label: 'GOV.UK: Electrical safety standards in the private and social rented sectors', href: 'https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance' },
+            { label: 'Electrical safety standards regulations 2020, regulation 3', href: 'https://www.legislation.gov.uk/uksi/2020/312/regulation/3' },
+        ],
+        updated: '2026-12-23',
+    },
 ];
 
 /** Page 1 of the PDF, made by scripts/build-templates.py. */
