@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { BsFillCheckCircleFill } from 'react-icons/bs';
+import DocMockup from '@/components/docs/mockups/DocMockup';
 import { IFeatureDetailSection } from '@/types';
 
 interface FeatureSpotlightProps {
@@ -27,7 +28,10 @@ const FeatureSpotlight: React.FC<FeatureSpotlightProps> = ({ sections }) => {
 
         const aspect = (section.imageWidth || 1200) / (section.imageHeight || 800);
         const isWide = aspect > 3;
-        const gridColsClass = isWide ? 'lg:grid-cols-[0.55fr_1fr]' : 'lg:grid-cols-[0.72fr_1fr]';
+        // A working demo needs the wide column on whichever side it sits.
+        const gridColsClass = section.mockup && !textFirst
+          ? 'lg:grid-cols-[1fr_0.72fr]'
+          : isWide ? 'lg:grid-cols-[0.55fr_1fr]' : 'lg:grid-cols-[0.72fr_1fr]';
 
         const textBlock = (
           <div>
@@ -81,7 +85,9 @@ const FeatureSpotlight: React.FC<FeatureSpotlightProps> = ({ sections }) => {
           </div>
         );
 
-        const imageBlock = section.imageSrc && (
+        const imageBlock = section.mockup ? (
+          <DocMockup name={section.mockup} />
+        ) : section.imageSrc && (
           <Image
             src={section.imageSrc}
             alt={section.imageAlt || section.title || section.description}
@@ -114,24 +120,26 @@ const FeatureSpotlight: React.FC<FeatureSpotlightProps> = ({ sections }) => {
             />
 
             <div className="relative mx-auto px-5 w-full" style={{ maxWidth: '80rem' }}>
-              <span
-                className="hidden lg:block absolute -top-1 right-0 font-mono font-bold leading-none select-none pointer-events-none"
-                style={{ fontSize: '5.5rem', color: 'var(--foreground)', opacity: 0.05 }}
-                aria-hidden="true"
-              >
-                {num}
-              </span>
+              {!section.mockup && (
+                <span
+                  className="hidden lg:block absolute -top-1 right-0 font-mono font-bold leading-none select-none pointer-events-none"
+                  style={{ fontSize: '5.5rem', color: 'var(--foreground)', opacity: 0.05 }}
+                  aria-hidden="true"
+                >
+                  {num}
+                </span>
+              )}
 
               <div className={`relative grid grid-cols-1 lg:items-center gap-10 lg:gap-16 ${gridColsClass}`}>
                 {textFirst ? (
                   <>
-                    <div className="lg:order-1">{textBlock}</div>
-                    <div className="lg:order-2">{imageBlock}</div>
+                    <div className="min-w-0 lg:order-1">{textBlock}</div>
+                    <div className="min-w-0 lg:order-2">{imageBlock}</div>
                   </>
                 ) : (
                   <>
-                    <div className="lg:order-2">{textBlock}</div>
-                    <div className="lg:order-1">{imageBlock}</div>
+                    <div className="min-w-0 lg:order-2">{textBlock}</div>
+                    <div className="min-w-0 lg:order-1">{imageBlock}</div>
                   </>
                 )}
               </div>

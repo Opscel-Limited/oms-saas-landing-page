@@ -28,7 +28,7 @@ const SUGGESTIONS = [
     text: 'Combustible items stored in the communal stairwell.',
     action: {
       recommendation: 'Remove all items and agree a no-storage policy with residents',
-      severity: 'Serious',
+      severity: 'High Severity',
       timescale: 'Immediate (7 days)',
     },
   },
