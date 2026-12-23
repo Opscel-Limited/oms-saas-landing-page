@@ -4,6 +4,8 @@ export const customersDetail: IFeatureDetail = {
     slug: 'customers',
     title: 'Know Your Customers. Actually Know Them.',
     subtitle: 'Opscel Customer Management',
+    metaTitle: 'CRM for Fire Safety and Electrical Contractors',
+    metaDescription: 'Keep businesses, contacts and site addresses together, with every job, certificate and quote for each one. Built for UK fire and electrical contractors.',
     heroDescription: 'Your customers aren\'t just names in a spreadsheet. Track businesses, contacts, and service addresses—with complete history of every job, certificate, and quote. No more "which site was that?" or "who do I send this to?" confusion.',
     iconId: 'icon-unlimited-customers',
     screenshotImage: '/images/ui/08-screen.png',

@@ -4,6 +4,8 @@ export const accountingIntegrationDetail: IFeatureDetail = {
     slug: 'accounting-integration',
     title: 'Your Books, Always Up to Date',
     subtitle: 'Connect Opscel to Xero or QuickBooks',
+    metaTitle: 'Job Management Software for Xero and QuickBooks',
+    metaDescription: 'Post invoices from Opscel to Xero or QuickBooks in one click. Customers sync across and payment status comes back, with no typing it in twice.',
     heroDescription: 'Watch invoices flow straight to your accounting software. No exports, no imports, no double entry. One-click posting, automatic customer sync, real-time payment updates.',
     iconId: 'icon-xero',
     screenshotImage: '/images/ui/06-screen.png',

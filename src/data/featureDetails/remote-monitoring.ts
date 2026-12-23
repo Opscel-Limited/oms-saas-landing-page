@@ -4,6 +4,8 @@ export const remoteMonitoringDetail: IFeatureDetail = {
     slug: 'remote-monitoring',
     title: 'The Work That Never Needs a Van',
     subtitle: 'Opscel Remote Monitoring',
+    metaTitle: 'Alarm Monitoring Case Software for Installers',
+    metaDescription: 'Handle ARC signals, panel faults and phoned-in issues without booking a visit, then turn a case into a job when an engineer is needed.',
     heroDescription: 'Not every ARC call needs an engineer on site. Remote Monitoring gives your office and monitoring staff a dedicated case type — separate from jobs, off the planner, with its own number — for the recurring signals, panel faults and phoned-in issues you handle without dispatching a van. Escalate to a real job the moment one is actually needed, without losing the case history.',
     iconId: 'icon-condition-gauge',
     screenshotImage: '/images/features/remote-monitoring/remote-monitoring-hero-mockup.svg',

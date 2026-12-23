@@ -4,6 +4,8 @@ export const quotationsDetail: IFeatureDetail = {
     slug: 'quotations',
     title: 'Win More Work with Smarter Quoting',
     subtitle: 'Opscel Quotations Module',
+    metaTitle: 'Quoting Software for UK Trade Contractors',
+    metaDescription: 'Build a quote in minutes, let customers approve it and pay a deposit from their phone, then turn it into a job in one click. Try it free for 30 days.',
     heroDescription: 'Create professional quotes in minutes. Let customers approve and pay from their phone. Convert accepted quotes to jobs in one click.',
     iconId: 'icon-price-tag',
     screenshotImage: '/images/features/quotations/quotations-hero-mockup.svg',

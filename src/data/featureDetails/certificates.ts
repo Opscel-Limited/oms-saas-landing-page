@@ -2,9 +2,11 @@ import { IFeatureDetail } from '@/types';
 
 export const certificatesDetail: IFeatureDetail = {
     slug: 'certificates',
-    title: 'The Only System That Knows BS 7671 Table 41.4 by Heart',
+    title: 'Certificates Filled In on Site and Checked Before They Go',
     subtitle: 'Opscel Compliance Certificate System',
-    heroDescription: 'This isn\'t just digital forms—it\'s the industry\'s first compliance document system that enforces BS 7671, BS 5839, and MCS standards before certificates can be issued. Auto-lookup Zs limits, validate test results, capture GPS-tagged signatures, and maintain immutable audit trails. Your engineers can\'t accidentally issue a non-compliant certificate.',
+    metaTitle: 'Fire Alarm and Electrical Certificate Software',
+    metaDescription: 'Fill in BS 5839-1 fire alarm, BS 5266-1 emergency lighting and BS 7671 electrical certificates on site, checked before they are issued. Try it free for 30 days.',
+    heroDescription: 'Your engineers fill in the certificate on site, from the job\'s own details. Opscel looks up Zs limits for breakers, flags readings outside the limits, and won\'t issue a certificate with a signature missing. Once it is issued, it is locked.',
     iconId: 'icon-compliance-shield',
     screenshotImage: '/images/features/certificates/certificates-hero-mockup.svg',
 
@@ -29,12 +31,12 @@ export const certificatesDetail: IFeatureDetail = {
         {
             iconId: 'icon-compliance-shield',
             title: 'BS 7671 Zs Auto-Lookup & Validation',
-            description: 'Engineer enters Zs = 1.2Ω for B32 MCB? System auto-looks up BS 7671 Table 41.4 limit (1.44Ω), applies temperature correction (×0.8 = 1.152Ω), shows status: ⚠️ WARNING (compliant but close to limit). Margin: -0.048Ω. No manual table lookups, no calculator needed.'
+            description: 'Engineer enters a Zs reading for a circuit. For circuit-breakers and RCBOs, Opscel looks up the maximum Zs in BS 7671 Table 41.3, applies the 0.8 correction and shows how the reading compares. For fuses you enter the limit yourself.'
         },
         {
             iconId: 'icon-deficiency-log',
-            title: 'Prevents Non-Compliant Certificates',
-            description: 'Can\'t issue EIC with IR <1MΩ. The EICR outcome is worked out from the observation codes: any C1 or C2 makes it Unsatisfactory. Can\'t issue Solar PV with Voc/Isc >10% deviation from expected values. System enforces regulations—engineers can\'t bypass validation.'
+            title: 'Catches Mistakes Before You Issue',
+            description: 'An EIC can\'t be issued with incorrect polarity, an unfinished schedule or a missing signature. A Minor Works certificate is blocked if insulation resistance is under 1MΩ or Zs is over the limit. Any C1 or C2 makes an EICR Unsatisfactory. Other readings outside the limits are flagged for the engineer to decide.'
         },
         {
             iconId: 'icon-activity-log',
@@ -92,7 +94,7 @@ export const certificatesDetail: IFeatureDetail = {
         {
             stepNumber: 2,
             title: 'Enter Test Results with Auto-Validation',
-            description: 'Add circuits with Zs, IR, RCD trip times. System auto-looks up BS 7671 Table 41.4 limits, applies temperature correction, shows pass/fail status with margins. Fire certs validate zone counts and device tests. Solar PV checks Voc/Isc within ±10% of expected values.'
+            description: 'Add circuits with Zs, IR, RCD trip times. Opscel looks up the maximum Zs for breakers and RCBOs, applies the temperature correction and suggests a pass or fail. Fire alarm certificates work out the false alarm rate. A solar PV certificate can\'t be issued until every string test has passed.'
         },
         {
             stepNumber: 3,
@@ -115,7 +117,7 @@ export const certificatesDetail: IFeatureDetail = {
         {
             persona: 'Business Owners',
             benefits: [
-                'Reduce liability—certificates validated against BS 7671/BS 5839 before issue, engineers can\'t bypass limits',
+                'Reduce liability—missing signatures stop a certificate, and out-of-limit readings are flagged before it is issued',
                 'Prove compliance—complete audit trail with GPS-tagged signatures for insurance claims and HSE investigations',
                 'Save time—auto-populate certificates from job data, no double entry',
                 'Track remediation - each C1/C2 observation can be quoted in one click and marked remediated, so none fall through the cracks',
@@ -126,7 +128,7 @@ export const certificatesDetail: IFeatureDetail = {
         {
             persona: 'Compliance Officers',
             benefits: [
-                'Enforced standards—engineers can\'t bypass Zs limits or skip required fields, system blocks non-compliant issue',
+                'Checks before issue—missing signatures and required fields block a certificate, and out-of-limit readings are flagged',
                 'Audit-ready—every certificate has status history showing who created/edited/issued/voided and when',
                 'Immutable records—voiding requires written reason, can\'t delete certificates, complete chain of custody',
                 'Multi-party signatures—BS 7671 certs enforce Designer/Constructor/Inspector signatures with GPS/timestamp',
@@ -137,8 +139,8 @@ export const certificatesDetail: IFeatureDetail = {
         {
             persona: 'Field Engineers',
             benefits: [
-                'Auto-lookups—no more flipping through BS 7671 Table 41.4, system knows Zs limits by MCB type/rating',
-                'Pass/fail guidance—enter Zs = 1.2Ω, system shows limit 1.44Ω, corrected 1.152Ω, status: ⚠️ WARNING with margin',
+                'Auto-lookups—maximum Zs for breakers and RCBOs is looked up by type and rating',
+                'Pass/fail guidance—enter a Zs reading and see it against the corrected limit for that device',
                 'Mobile-first—complete certificates on-site from tablet/phone, no evening paperwork',
                 'Draft mode—save partial work, complete later, no lost data if signal drops',
                 'GPS signatures—sign on-site, GPS proves you were there, dispute-proof documentation',
@@ -150,7 +152,7 @@ export const certificatesDetail: IFeatureDetail = {
     stats: [
         {
             value: '9 standards',
-            label: 'BS 7671, BS 5839-1, BS 5839-9, BS 5266-1, BS 5306-3, IET CoP, BS EN 62446-1, MCS, PD 6662 enforced automatically'
+            label: 'BS 7671, BS 5839-1, BS 5839-9, BS 5266-1, BS 5306-3, IET CoP, BS EN 62446-1, MCS, PD 6662 covered'
         },
         {
             value: 'GPS+IP+Time',
@@ -164,12 +166,12 @@ export const certificatesDetail: IFeatureDetail = {
 
     comparison: [
         {
-            feature: 'BS 7671 Zs auto-lookup (Table 41.4 + temp correction)',
+            feature: 'BS 7671 maximum Zs lookup with temperature correction',
             opscel: true,
             others: 'No'
         },
         {
-            feature: 'Pass/fail validation (prevents non-compliant certs)',
+            feature: 'Checks for gaps and out-of-limit readings before issue',
             opscel: true,
             others: 'Some'
         },
@@ -212,16 +214,16 @@ export const certificatesDetail: IFeatureDetail = {
 
     faq: [
         {
-            question: 'Does Opscel support BAFE, NICEIC, ECA, and FIA certificate formats?',
-            answer: 'Yes. Certificate formats match what your trade body expects — we\'ve mapped the mandatory fields from each standard so you don\'t have to cross-reference the spec. BAFE SP203-1 fire alarm certificates include the required BAFE reference and scheme fields. NICEIC electrical certificates follow the approved contractor format with enrolment number. ECA and FIA members get the same standards-compliant outputs their membership requires. Every certificate type auto-selects the right template based on the work you\'re signing off, so you never issue the wrong format to the wrong body.'
+            question: 'Can I use Opscel certificates if I am with BAFE or NICEIC?',
+            answer: 'Electrical certificates follow the BS 7671 model forms and fire alarm certificates follow the BS 5839-1:2025 ones. Your BAFE, NICEIC or other scheme number is saved once and filled in for you. These are Opscel\'s own certificates, not forms issued by those bodies, so check with yours if it asks you to use its own.'
         },
         {
             question: 'How does BS 7671 Zs auto-lookup work?',
-            answer: 'When you enter a Zs reading for a circuit, Opscel automatically looks up the maximum permitted value from BS 7671 Table 41.4 based on protective device type (MCB/RCBO/Fuse) and rating (6A, 10A, 16A, etc.). It then applies temperature correction factor (×0.8 for 70°C conductors) and shows pass/fail status with margin. Example: B32 MCB has 1.44Ω limit, corrected to 1.152Ω. Your reading of 1.2Ω shows ⚠️ WARNING (compliant but close). No manual table lookups or calculator needed.'
+            answer: 'When you enter a Zs reading for a circuit, For circuit-breakers and RCBOs, Opscel looks up the maximum in BS 7671 Table 41.3 by type and rating, then applies the 0.8 correction for testing at normal temperature. A 32A Type B has a limit of 1.37Ω, so 1.10Ω after the correction. For fuses, you enter the limit from Table 41.2 yourself. You still decide the result: always check it against your copy of BS 7671.'
         },
         {
-            question: 'What prevents engineers from issuing non-compliant certificates?',
-            answer: 'System enforces regulations before allowing issue. Can\'t issue EIC with IR <1MΩ (BS 7671 minimum). The EICR outcome is worked out from the observation codes: any C1 or C2 makes it Unsatisfactory. Can\'t issue Solar PV with Voc/Isc >10% deviation from expected. Can\'t skip required signatures (BS 7671 needs Designer, Constructor, Inspector). Engineers can\'t bypass validation—system blocks non-compliant issue.'
+            question: 'What does Opscel check before a certificate is issued?',
+            answer: 'Some things block it and some are flagged. Blocked: a missing signature, an EIC with incorrect polarity or an unfinished schedule of inspections, a Minor Works certificate with insulation resistance under 1MΩ or Zs over the limit, and a solar PV certificate with a failed string test. Flagged, for the engineer to decide: Zs over the limit on an EIC or EICR, and blanks such as the false alarm count on a fire alarm service certificate. The EICR outcome is set from its codes: any C1 or C2 makes it Unsatisfactory. The person who signs is still responsible for the result.'
         },
         {
             question: 'What forensic evidence is captured with digital signatures?',

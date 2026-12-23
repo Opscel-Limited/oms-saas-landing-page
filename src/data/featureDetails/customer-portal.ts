@@ -4,6 +4,8 @@ export const customerPortalDetail: IFeatureDetail = {
     slug: 'customer-portal',
     title: 'Let Customers Approve Quotes and Download Certificates—Anytime',
     subtitle: 'Opscel Customer Portal',
+    metaTitle: 'Customer Portal for Trade Contractors',
+    metaDescription: 'Customers sign in to view quotes, follow visits and download their certificates and job sheets, so there are fewer calls to the office.',
     heroDescription: 'Stop chasing customers for quote approvals. Stop emailing the same certificate three times. Give your customers a secure portal to view quotes, see upcoming visits and job progress, approve with one click, and download certificates and job sheets 24/7 — and let Opscel email them automatically when a visit is booked or a job is done. Faster approvals, fewer admin calls, professional experience.',
     iconId: 'icon-smart-customer',
     screenshotImage: '/images/ui/04-screen.png',
