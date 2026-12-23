@@ -11,7 +11,7 @@ import FAQAccordion from '@/components/FAQAccordion';
 import DataTable from '@/components/DataTable';
 import { CtaPair } from '@/components/CtaButtons';
 import { inkBand } from '@/components/features/FeatureHero';
-import { getTemplate, templates } from '@/data/templates';
+import { getTemplate, previewOf, templates } from '@/data/templates';
 import { siteDetails } from '@/data/siteDetails';
 import { pageTitle } from '@/lib/pageTitle';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@/lib/schema';
@@ -76,7 +76,12 @@ const TemplatePage: React.FC<Props> = ({ params }) => {
                     </div>
 
                     <h2 className="mt-16 text-foreground">What to fill in</h2>
-                    <ol className="mt-6 divide-y divide-border border-y border-border">
+                    <div className="mt-6 grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
+                    <a href={t.file} target="_blank" rel="noopener" data-cta="template_preview" className="group block w-60 max-w-full overflow-hidden rounded-xl border border-border shadow-md transition-shadow hover:shadow-lg md:order-last">
+                        <Image src={previewOf(t)} alt={`Page 1 of the ${t.name.toLowerCase()}`} width={720} height={1018} sizes="240px" className="h-auto w-full" />
+                        <span className="flex min-h-[44px] items-center justify-center border-t border-border text-sm font-semibold text-secondary group-hover:underline">Preview the PDF</span>
+                    </a>
+                    <ol className="divide-y divide-border border-y border-border">
                         {t.parts.map((p, i) => (
                             <li key={p.title} className="flex gap-5 py-5">
                                 <span className="font-heading text-lg font-bold text-secondary">{i + 1}</span>
@@ -87,6 +92,7 @@ const TemplatePage: React.FC<Props> = ({ params }) => {
                             </li>
                         ))}
                     </ol>
+                    </div>
 
                     {t.sections.map((s) => (
                         <section key={s.title} className="mt-14">
@@ -107,6 +113,11 @@ const TemplatePage: React.FC<Props> = ({ params }) => {
                             <Link href={t.product.href} className="mt-5 inline-flex min-h-[44px] items-center gap-2 font-semibold text-primary hover:underline">
                                 {t.product.label} <FiArrowRight aria-hidden="true" />
                             </Link>
+                            {t.product.samplePdf && (
+                                <a href={t.product.samplePdf} target="_blank" rel="noopener" data-cta="sample_certificate" className="flex min-h-[44px] items-center gap-2 font-semibold text-white hover:underline">
+                                    Open a sample certificate from Opscel (PDF) <FiArrowRight aria-hidden="true" />
+                                </a>
+                            )}
                             <CtaPair placement="template_product" tone="dark" className="mt-5" />
                         </div>
                         {t.product.image && (

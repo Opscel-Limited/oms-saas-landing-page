@@ -9,6 +9,7 @@ import CustomerLogos from '@/components/CustomerLogos';
 import DataTable from '@/components/DataTable';
 import FAQAccordion from '@/components/FAQAccordion';
 import SitePhoto from '@/components/SitePhoto';
+import FeatureMock from '@/components/features/FeatureMock';
 import { CtaPair } from '@/components/CtaButtons';
 import DocVideo from '@/components/docs/DocVideo';
 import type { ISoftwarePage } from '@/data/softwarePages';
@@ -31,13 +32,15 @@ const SoftwarePage: React.FC<{ page: ISoftwarePage }> = ({ page }) => (
 
         <Container className="pb-16 pt-28 md:pb-20 md:pt-36">
             <div className="grid items-center gap-12 lg:grid-cols-2">
-                <div>
+                <div className="min-w-0">
                     <h1 className="text-balance text-foreground" style={{ fontSize: 'clamp(2rem, 2.6vw + 1rem, 3.25rem)' }}>{page.title}</h1>
                     <p className="mt-5 text-lg leading-relaxed text-foreground/80">{page.intro}</p>
                     <CtaPair placement="software_hero" className="mt-8" />
                     <p className="mt-3 text-sm text-foreground/70">From £{tiers[0].priceGBP} a month + VAT. Card needed to start the trial.</p>
                 </div>
-                <SitePhoto src={page.image.src} alt={page.image.alt} status={page.status} priority />
+                {'mock' in page.hero
+                    ? <FeatureMock mock={page.hero.mock} label={page.hero.label} className="min-w-0" />
+                    : <SitePhoto {...page.hero.image} status={page.hero.status} priority />}
             </div>
         </Container>
 
@@ -71,7 +74,7 @@ const SoftwarePage: React.FC<{ page: ISoftwarePage }> = ({ page }) => (
         </section>
 
         {page.samples && (
-            <Container className="pt-16 md:pt-24">
+            <Container className={page.video ? 'pt-16 md:pt-24' : 'py-16 md:py-24'}>
                 <div className="mx-auto max-w-4xl">
                     <h2 className="text-foreground">{page.samples.title}</h2>
                     <p className="mt-3 text-lg text-foreground/80">{page.samples.intro}</p>
@@ -81,6 +84,11 @@ const SoftwarePage: React.FC<{ page: ISoftwarePage }> = ({ page }) => (
                             <figcaption className="mt-3 text-foreground/70">{caption}</figcaption>
                         </figure>
                     ))}
+                    {page.samples.pdf && (
+                        <a href={page.samples.pdf} target="_blank" rel="noopener" data-cta="sample_certificate" className="mt-6 inline-flex min-h-[44px] items-center gap-2 font-semibold text-secondary hover:underline">
+                            Open the full sample certificate (PDF) <FiArrowRight aria-hidden="true" />
+                        </a>
+                    )}
                 </div>
             </Container>
         )}

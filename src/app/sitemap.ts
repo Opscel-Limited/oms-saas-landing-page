@@ -96,6 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     // Software landing pages
+    { url: `${baseUrl}/fire-extinguisher-service-software`, lastModified: new Date('2026-12-23'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/fire-alarm-certificate-software`, lastModified: new Date('2026-12-23'), changeFrequency: 'monthly', priority: 0.8 },
     {
       url: `${baseUrl}/job-management-software-fire-safety-contractors`,

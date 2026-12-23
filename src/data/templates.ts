@@ -16,7 +16,7 @@ export interface ITemplate {
     /** What the PDF contains, in the order it is filled in. */
     parts: { title: string; body: string }[];
     sections: { title: string; paragraphs: string[]; table?: { head: string[]; rows: string[][] } }[];
-    product: { title: string; body: string; href: string; label: string; image?: { src: string; alt: string; width: number; height: number; caption: string } };
+    product: { title: string; body: string; href: string; label: string; /** A sample made in Opscel, example data */ samplePdf?: string; image?: { src: string; alt: string; width: number; height: number; caption: string } };
     related: { label: string; href: string }[];
     faqs: IFAQ[];
     sources: { label: string; href: string }[];
@@ -77,6 +77,7 @@ export const templates: ITemplate[] = [
         related: [
             { label: 'Fire alarm certificates explained: which one do you need?', href: '/blog/fire-alarm-certificates-bs-5839-1' },
             { label: 'What changed for servicing in BS 5839-1:2025', href: '/blog/fire-alarm-servicing-bs-5839-1-2025' },
+            { label: 'Emergency lighting test certificate template', href: '/templates/emergency-lighting-test-certificate' },
             { label: 'Smoke control (AOV) service certificate template', href: '/templates/aov-smoke-control-service-certificate' },
         ],
         faqs: [
@@ -137,6 +138,7 @@ export const templates: ITemplate[] = [
         ],
         product: {
             title: 'The same certificate, filled in on a phone',
+            samplePdf: '/samples/aov-smoke-control-service-certificate.pdf',
             body: 'Opscel has a smoke control (AOV) service certificate alongside its fire alarm, emergency lighting and extinguisher ones. The engineer marks each check on site, signs, and the certificate goes out with your logo and colours.',
             href: '/job-management-software-fire-safety-contractors',
             label: 'See Opscel for fire safety contractors',
@@ -167,6 +169,124 @@ export const templates: ITemplate[] = [
         ],
         updated: '2026-12-23',
     },
+    {
+        slug: 'emergency-lighting-test-certificate',
+        name: 'Emergency lighting test certificate template',
+        metaTitle: 'Emergency Lighting Test Certificate Template (Free PDF)',
+        metaDescription: 'Free fillable emergency lighting test certificate for BS 5266-1:2025. Covers the monthly and annual tests, failed fittings and next test dates. No email needed.',
+        intro: 'This is a free, fillable PDF for recording a monthly or annual emergency lighting test to BS 5266-1:2025. It has the inspection checks, the test times, and a table for every fitting that failed. Download it, fill it in on screen or print it. No email needed.',
+        file: '/templates/emergency-lighting-test-certificate.pdf',
+        standard: 'BS 5266-1:2025',
+        parts: [
+            { title: 'Company, customer and site', body: 'Who did the test, for whom and where, with a certificate number.' },
+            { title: 'System', body: 'What the certificate covers, the number of luminaires and exit signs, and the rated duration.' },
+            { title: 'Test', body: 'Monthly or annual, the date, and the time it started and finished. On an annual test the times show it ran for the full duration.' },
+            { title: 'Inspection and results', body: 'Ten checks to mark Pass, Fail or N/A, then the number of fittings tested, passed and failed.' },
+            { title: 'Failed fittings', body: 'The reference, location and fault for each one, and when it was fixed.' },
+            { title: 'Result and next tests', body: 'The overall result, when the next tests are due and any variations. Then sign it.' },
+        ],
+        sections: [
+            {
+                title: 'How often is emergency lighting tested?',
+                paragraphs: ['There are two routine tests. Record both, even when everything passes.'],
+                table: {
+                    head: ['Test', 'How often', 'What it proves'],
+                    rows: [
+                        ['Functional test', 'Every month', 'Each fitting comes on when the mains fails'],
+                        ['Full-duration test', 'Every year', 'Each fitting stays lit for the rated duration, usually 3 hours'],
+                    ],
+                },
+            },
+            {
+                title: 'Do you need a certificate for every monthly test?',
+                paragraphs: ['Monthly tests are often done by trained staff at the building and written in the log book. A certificate is more useful for the annual test, or whenever a contractor does the testing and the customer needs something to keep.'],
+            },
+            {
+                title: 'What should you do if a fitting fails?',
+                paragraphs: ['Write down which one, where it is and what was wrong. Tell the person responsible for the building before you leave, because that part of the escape route may now be dark in a power cut. Then add the repair date once it is fixed.'],
+            },
+        ],
+        product: {
+            title: 'Testing emergency lights at lots of sites?',
+            samplePdf: '/samples/emergency-lighting-test-certificate.pdf',
+            body: 'Opscel has a BS 5266-1 emergency lighting certificate that engineers fill in and sign on their phone. The office can set up the monthly and annual visits as a service contract, on the Team and Business plans.',
+            href: '/job-management-software-fire-safety-contractors',
+            label: 'See Opscel for fire safety contractors',
+        },
+        related: [
+            { label: 'Emergency lighting log book template', href: '/templates/emergency-lighting-log-book' },
+            { label: 'Emergency lighting testing: monthly and annual', href: '/blog/emergency-lighting-testing-bs-5266' },
+            { label: 'Fire alarm service certificate template', href: '/templates/fire-alarm-service-certificate' },
+        ],
+        faqs: [
+            { question: 'Is this the official BS 5266-1 certificate?', answer: 'No. It is our own layout for a routine test. Check it against your copy of the standard and your certification body\'s rules before you use it.' },
+            { question: 'Can I use it for a new emergency lighting system?', answer: 'No. A new system needs its own completion certificate covering design, installation and verification. This one is for testing a system that is already in use.' },
+            { question: 'Who can carry out the annual test?', answer: 'A competent person. It is usually a contractor, and it is often done on the same visit as a fire alarm service.' },
+            { question: 'Is BS 5266-1:2016 still current?', answer: 'No. BS 5266-1:2025 replaced it in October 2025. If your forms still say 2016, update them.' },
+        ],
+        sources: [
+            { label: 'BSI: BS 5266-1:2025', href: 'https://knowledge.bsigroup.com/products/emergency-lighting-emergency-lighting-of-premises-code-of-practice' },
+            { label: 'Regulatory Reform (Fire Safety) Order 2005, article 17', href: 'https://www.legislation.gov.uk/uksi/2005/1541/article/17' },
+        ],
+        updated: '2026-12-23',
+    },
+    {
+        slug: 'emergency-lighting-log-book',
+        name: 'Emergency lighting log book template',
+        metaTitle: 'Emergency Lighting Log Book Template (Free PDF)',
+        metaDescription: 'Free fillable emergency lighting log book: 12 monthly tests, the annual three-hour test, faults and repairs. For BS 5266-1:2025. No email needed.',
+        intro: 'This is a free, fillable PDF log book for one year of emergency lighting tests. It has a row for each monthly test, a section for the annual full-duration test, and space for faults, repairs and changes. Download it, fill it in on screen or print it. No email needed.',
+        file: '/templates/emergency-lighting-log-book.pdf',
+        standard: 'BS 5266-1:2025',
+        parts: [
+            { title: 'Premises and system', body: 'The building, who is responsible for it, how many fittings there are and where the test switches are.' },
+            { title: 'Monthly tests', body: 'Twelve rows. Write the date, whether every fitting came on, whether they are charging again, and who did it.' },
+            { title: 'Annual full-duration test', body: 'The start and finish time, any fittings that failed and the certificate number.' },
+            { title: 'Faults and repairs', body: 'What failed, what was done and the date it was fixed.' },
+            { title: 'Changes to the system', body: 'Fittings added, moved or replaced during the year.' },
+        ],
+        sections: [
+            {
+                title: 'How do you do a monthly test?',
+                paragraphs: [
+                    'Use the test switch to cut the mains supply to the emergency lights. Walk the route and check that every fitting and exit sign has come on. Turn the mains back on and check the charging indicators. Keep it short, so the batteries are not drained.',
+                    'Then fill in the row, even if everything worked.',
+                ],
+            },
+            {
+                title: 'Who should keep the log book?',
+                paragraphs: ['Keep it at the building, where the person responsible for fire safety can find it. A fire risk assessor or a fire officer may ask to see it. If you are the contractor, leave the customer with an up-to-date copy.'],
+            },
+            {
+                title: 'Is testing emergency lighting a legal requirement?',
+                paragraphs: ['The duty to maintain it is. In England and Wales the Regulatory Reform (Fire Safety) Order 2005 requires fire safety equipment to be kept in good working order. The log book is how you show that the lights were tested and that faults were fixed.'],
+            },
+        ],
+        product: {
+            title: 'Prefer it filled in from the job?',
+            body: 'Opscel keeps each site\'s jobs and certificates together, so the test history is there when someone asks. Engineers fill in the emergency lighting certificate on their phone and sign it on site.',
+            href: '/job-management-software-fire-safety-contractors',
+            label: 'See Opscel for fire safety contractors',
+        },
+        related: [
+            { label: 'Emergency lighting test certificate template', href: '/templates/emergency-lighting-test-certificate' },
+            { label: 'Emergency lighting testing: monthly and annual', href: '/blog/emergency-lighting-testing-bs-5266' },
+            { label: 'Fire risk assessments explained', href: '/blog/fire-risk-assessment-uk' },
+        ],
+        faqs: [
+            { question: 'Can building staff do the monthly test?', answer: 'Yes, if they have been shown how. The annual full-duration test is usually done by a contractor.' },
+            { question: 'Do I need one log book for each building?', answer: 'It is simplest that way. Use one for each building and start a new one each year. Keep the old ones as your record.' },
+            { question: 'What if we have an automatic test system?', answer: 'It runs the tests for you, but someone still has to look at the results, deal with any faults and keep the record.' },
+        ],
+        sources: [
+            { label: 'BSI: BS 5266-1:2025', href: 'https://knowledge.bsigroup.com/products/emergency-lighting-emergency-lighting-of-premises-code-of-practice' },
+            { label: 'Regulatory Reform (Fire Safety) Order 2005, article 17', href: 'https://www.legislation.gov.uk/uksi/2005/1541/article/17' },
+        ],
+        updated: '2026-12-23',
+    },
 ];
+
+/** Page 1 of the PDF, made by scripts/build-templates.py. */
+export const previewOf = (t: ITemplate) => `/images/templates/${t.slug}-preview.webp`;
 
 export const getTemplate = (slug: string) => templates.find((t) => t.slug === slug);
