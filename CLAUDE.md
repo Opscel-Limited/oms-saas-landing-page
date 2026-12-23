@@ -239,7 +239,9 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 
 ### Free templates and software landing pages
 - `/templates/<slug>`: add the entry to `src/data/templates.ts` and the PDF to `scripts/build-templates.py` (own layouts only, never a copy of a BSI model form), then run the script. Ungated.
-- Software pages (`/fire-alarm-certificate-software` and the two `/job-management-software-*` pages) share `SoftwarePage.tsx`; their copy is in `src/data/softwarePages.ts`. Product claims must already be true on a feature page, and no unsourced figures.
+- Sample certificates in `public/samples/` are rendered by the app's own PDF code with example data. Don't publish the BS 5839-1 ones: they print BSI's model wording.
+- What the certificate checks really block or only flag is set in the app (`preIssueValidation` rules: `error` blocks, `warning` flags). Check there before writing "can't be issued".
+- Software pages (`/fire-alarm-certificate-software`, `/fire-extinguisher-service-software` and the two `/job-management-software-*` pages) share `SoftwarePage.tsx`; their copy is in `src/data/softwarePages.ts`. Product claims must already be true on a feature page, and no unsourced figures.
 
 ### Adding a New Legal Page
 1. Create route at `src/app/<slug>/page.tsx`

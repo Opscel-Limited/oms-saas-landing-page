@@ -1,9 +1,10 @@
 import React from 'react';
+import clsx from 'clsx';
 
-/** Plain comparison table that scrolls sideways on phones. */
+/** Plain comparison table. Three or more columns scroll sideways on phones; two fit. */
 const DataTable: React.FC<{ head: string[]; rows: string[][] }> = ({ head, rows }) => (
     <div className="mt-6 overflow-x-auto rounded-xl border border-border">
-        <table className="w-full min-w-[30rem] text-left">
+        <table className={clsx('w-full text-left', head.length > 2 && 'min-w-[30rem]')}>
             <thead className="bg-hero-background">
                 <tr>{head.map((h) => <th key={h} scope="col" className="px-4 py-3 font-heading font-bold text-foreground">{h}</th>)}</tr>
             </thead>

@@ -44,6 +44,10 @@ export const footerDetails: {
             url: "/fire-alarm-certificate-software"
         },
         {
+            text: "Extinguisher Servicing",
+            url: "/fire-extinguisher-service-software"
+        },
+        {
             text: "Fire Door Inspections",
             url: "/features/fire-door-inspections"
         },
