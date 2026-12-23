@@ -40,6 +40,10 @@ export const footerDetails: {
             url: "/job-management-software-electrical-contractors"
         },
         {
+            text: "Fire Alarm Certificates",
+            url: "/fire-alarm-certificate-software"
+        },
+        {
             text: "Fire Door Inspections",
             url: "/features/fire-door-inspections"
         },
@@ -85,6 +89,10 @@ export const footerDetails: {
         }
     ],
     resourcesLinks: [
+        {
+            text: "Free Templates",
+            url: "/templates"
+        },
         {
             text: "Blog",
             url: "/blog"

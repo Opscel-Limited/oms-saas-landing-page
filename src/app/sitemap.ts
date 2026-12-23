@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { siteDetails } from '@/data/siteDetails'
 import { getAllPosts } from '@/lib/blog'
 import { featureDetails } from '@/data/featureDetails'
+import { templates } from '@/data/templates'
 import { documentationGuides } from '@/data/documentationGuides'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -86,7 +87,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     ...docEntries,
-    // Vertical landing pages
+    // Free templates
+    { url: `${baseUrl}/templates`, lastModified: new Date('2026-12-23'), changeFrequency: 'monthly', priority: 0.7 },
+    ...templates.map(t => ({
+      url: `${baseUrl}/templates/${t.slug}`,
+      lastModified: new Date(t.updated),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+    // Software landing pages
+    { url: `${baseUrl}/fire-alarm-certificate-software`, lastModified: new Date('2026-12-23'), changeFrequency: 'monthly', priority: 0.8 },
     {
       url: `${baseUrl}/job-management-software-fire-safety-contractors`,
       lastModified: new Date(),

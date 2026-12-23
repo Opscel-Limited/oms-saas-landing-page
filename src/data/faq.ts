@@ -23,6 +23,6 @@ export const faqs: IFAQ[] = [
     },
     {
         question: 'Is our data secure?',
-        answer: 'Every contractor company\'s data is fully isolated. We use row-level security so your customers, jobs, and certificates are never accessible to anyone else.',
+        answer: 'Each company\'s customers, jobs and certificates are kept separate from every other company\'s, and what each person can see depends on their role. Our databases and file storage are hosted in London.',
     }
 ];
