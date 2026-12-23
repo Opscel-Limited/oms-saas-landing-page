@@ -4,6 +4,8 @@ export const defectsDetail: IFeatureDetail = {
     slug: 'defects',
     title: 'Every Fault Found on Site Becomes Remedial Work You Can Quote',
     subtitle: 'Defects & Remedial Quotes',
+    metaTitle: 'Defect Tracking and Remedial Quote Software',
+    metaDescription: 'Log faults on site with severity, photos and parts, then turn the ones you pick into one remedial quote. For fire alarm and electrical contractors.',
     heroDescription: 'Your engineers find faults on every service visit: a detector head missing, a fire door that won\'t close, a cracked call point. Opscel makes each one a defect with a severity, photos and parts, puts it in front of the office on the job and the dashboard, and turns the ones you pick into one remedial quote. It stays on the site\'s defect register until it\'s resolved. And if a defect is logged on the wrong job, it can be deleted safely, with a confirm step and photos you can get back.',
     iconId: 'icon-deficiency-log',
     screenshotImage: '/images/features/defects/defects-hero-mockup.svg',

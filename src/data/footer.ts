@@ -32,6 +32,22 @@ export const footerDetails: {
     ],
     featureLinks: [
         {
+            text: "For Fire Safety Contractors",
+            url: "/job-management-software-fire-safety-contractors"
+        },
+        {
+            text: "For Electrical Contractors",
+            url: "/job-management-software-electrical-contractors"
+        },
+        {
+            text: "Fire Door Inspections",
+            url: "/features/fire-door-inspections"
+        },
+        {
+            text: "Fire Risk Assessments",
+            url: "/features/fire-risk-assessments"
+        },
+        {
             text: "Digital Certificates",
             url: "/features/certificates"
         },

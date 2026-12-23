@@ -4,6 +4,8 @@ export const invoicingDetail: IFeatureDetail = {
     slug: 'invoicing',
     title: 'From Job Complete to Invoice Sent in Seconds',
     subtitle: 'Stop chasing paperwork. Get paid faster.',
+    metaTitle: 'Invoicing Software for UK Trade Contractors',
+    metaDescription: 'Build the invoice from the finished job: agreed quote price or actual labour and parts, with deposits taken off. For UK fire and electrical contractors.',
     heroDescription: 'Opscel creates invoices from completed jobs using two intelligent paths: Fixed-Price jobs respect the agreed quote price with automatic deposit deduction; Time & Materials jobs build from actuals (labour + parts). One-click creation for both, with all details pre-filled.',
     iconId: 'icon-price-tag',
     screenshotImage: '/images/features/invoicing/invoicing-hero-mockup.svg',

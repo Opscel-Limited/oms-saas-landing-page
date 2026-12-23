@@ -4,6 +4,8 @@ export const jobsDetail: IFeatureDetail = {
     slug: 'jobs',
     title: 'Job Management That Actually Makes Sense',
     subtitle: 'Opscel Jobs Module',
+    metaTitle: 'Job Scheduling Software for UK Trade Contractors',
+    metaDescription: 'Create jobs, assign engineers and track every visit on one board. Job management for UK fire safety and electrical contractors. Try it free for 30 days.',
     heroDescription: 'Create jobs, assign engineers, track progress, mark complete. Everything in one place, nothing falls through the cracks. No spreadsheets, no whiteboards, no "where\'s that job sheet?" panic.',
     iconId: 'icon-job-workflow',
     screenshotImage: '/images/ui/02-screen.png',

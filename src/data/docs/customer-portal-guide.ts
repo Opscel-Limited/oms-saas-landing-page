@@ -12,7 +12,7 @@ export const customerPortalGuide: IDocGuide = {
             content: `
                 <div class="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8">
                     <p class="text-sm text-blue-900">
-                        <strong>Business Plan Required:</strong> The self-service Customer Portal (signing in to see quotes, certificates and invoices) is on the Business plan. Approving or declining a quote from the emailed link works on every plan. <a href="/pricing" class="underline hover:no-underline">Compare plans</a>.
+                        <strong>Business Plan Required:</strong> The self-service Customer Portal (signing in to see quotes, certificates and invoices) is on the Business plan. Approving or declining a quote from the emailed link works on every plan. <a href="/#pricing" class="underline hover:no-underline">Compare plans</a>.
                     </p>
                 </div>
                 <p class="mb-6">
