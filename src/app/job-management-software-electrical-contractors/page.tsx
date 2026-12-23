@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     question: 'Is My Data Safe?',
-    answer: 'All data stays in UK-based data centers. The system follows GDPR rules for privacy. It uses bank-level security for accounting links. You have full control over your records.',
+    answer: 'Our databases and file storage are hosted in London. Some service providers process limited data outside the UK, as our privacy policy sets out. Accounting links use OAuth 2.0, so we never see your Xero or QuickBooks password. You have full control over your records.',
   },
   {
     question: 'Can I Try It For Free?',
@@ -45,10 +45,10 @@ const faqs = [
 
 export const metadata: Metadata = {
   alternates: { canonical: '/job-management-software-electrical-contractors' },
-  title: 'Best Job Management Software For UK Electrical Contractors | Opscel',
-  description: 'Discover the best job management software for electrical contractors. Streamline BS 7671 compliance, scheduling, invoicing, and customer management to boost productivity and profitability.',
+  title: 'Electrical Contractor Software UK: Jobs and Certs | Opscel',
+  description: 'Jobs, EICRs, EICs, Minor Works, quotes and invoices in one system for UK electrical contractors. BS 7671 certificates filled in on site. Free 30-day trial.',
   openGraph: {
-    title: 'Best Job Management Software For UK Electrical Contractors | Opscel',
+    title: 'Electrical Contractor Software UK: Jobs and Certs | Opscel',
     description: 'Streamline BS 7671 compliance, scheduling, invoicing, and customer management for electrical contractors.',
   },
 };
@@ -103,7 +103,7 @@ const ElectricalContractorsPage: React.FC = () => {
             <div className="bg-blue-50 border-l-4 border-blue-500 p-6 my-8 rounded-r-lg">
               <h3 className="font-heading font-bold text-xl text-blue-900 mb-3">AI-Native Tools Integrated</h3>
               <ul className="space-y-2 text-blue-800">
-                <li>• Opscel stays 100% UK-based with data kept in local centers</li>
+                <li>• Databases and file storage hosted in London</li>
                 <li>• Every certificate checks itself against British Standards like BS 7671 and is automatically generated</li>
                 <li>• Automatic Zs lookups and test result validation built-in</li>
               </ul>

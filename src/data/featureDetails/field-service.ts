@@ -4,6 +4,8 @@ export const fieldServiceDetail: IFeatureDetail = {
     slug: 'field-service',
     title: 'Engineers Work in Vans, Not at Desks',
     subtitle: 'Opscel Field Service',
+    metaTitle: 'Field Service App for Engineers, Works Offline',
+    metaDescription: 'Job sheets, photos, GPS check-in and customer sign-off on the engineer\'s own phone, with or without signal. For UK fire safety and electrical contractors.',
     heroDescription: 'Your engineers are on the road, at customer sites, fixing problems. They don\'t have time for paperwork. Opscel brings the office to them through the field web app, with GPS check-in, photo capture and optional Telegram job notifications. Complete jobs from the van, get paid faster.',
     iconId: 'icon-gps-checkin',
     screenshotImage: '/images/ui/05-screen.png',

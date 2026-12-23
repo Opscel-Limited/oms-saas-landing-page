@@ -4,6 +4,8 @@ export const certificatesDetail: IFeatureDetail = {
     slug: 'certificates',
     title: 'The Only System That Knows BS 7671 Table 41.4 by Heart',
     subtitle: 'Opscel Compliance Certificate System',
+    metaTitle: 'Fire Alarm and Electrical Certificate Software',
+    metaDescription: 'Fill in BS 5839-1 fire alarm, BS 5266-1 emergency lighting and BS 7671 electrical certificates on site, checked before they are issued. Try it free for 30 days.',
     heroDescription: 'This isn\'t just digital forms—it\'s the industry\'s first compliance document system that enforces BS 7671, BS 5839, and MCS standards before certificates can be issued. Auto-lookup Zs limits, validate test results, capture GPS-tagged signatures, and maintain immutable audit trails. Your engineers can\'t accidentally issue a non-compliant certificate.',
     iconId: 'icon-compliance-shield',
     screenshotImage: '/images/features/certificates/certificates-hero-mockup.svg',

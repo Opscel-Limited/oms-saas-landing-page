@@ -4,6 +4,8 @@ export const serviceContractsDetail: IFeatureDetail = {
     slug: 'service-contracts',
     title: 'Recurring Service That Schedules Itself',
     subtitle: 'Opscel Service Contracts',
+    metaTitle: 'Service Contract Software for Planned Maintenance',
+    metaDescription: 'Set the service, how often and the price once. Opscel creates the next job before each due date, so fire alarm and electrical services don\'t get missed.',
     heroDescription: 'Turn one-off jobs into recurring contracts that generate their own work. Set the service, the cadence, and the price once — Opscel creates the next draft job before every due date. No missed PPM, no diary reminders, no "did we ever book the annual?"',
     iconId: 'icon-calendar-sync',
 

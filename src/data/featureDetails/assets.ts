@@ -4,6 +4,8 @@ export const assetsDetail: IFeatureDetail = {
     slug: 'assets',
     title: 'Your Engineers Fill the Worksheet. We Build the Asset Register.',
     subtitle: 'Equipment Register, Automatically',
+    metaTitle: 'Asset Register Software for Fire and Electrical',
+    metaDescription: 'Fire alarms, extinguishers and emergency lights become tracked assets from the worksheets your engineers already fill in. No typing it in twice.',
     heroDescription: 'Fire alarms, extinguishers, emergency lights, EV chargers — every device that lands on a job becomes a tracked asset, automatically. Stop re-keying. Start tracking. Worksheets you already fill on site become the asset register your customer wants to see — same data, no double entry.',
     iconId: 'icon-service-history',
     screenshotImage: '/images/features/assets/assets-hero-mockup.svg',

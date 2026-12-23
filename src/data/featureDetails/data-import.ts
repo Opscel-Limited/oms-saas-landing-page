@@ -4,6 +4,8 @@ export const dataImportDetail: IFeatureDetail = {
     slug: 'data-import',
     title: 'Migrate from Spreadsheets in Minutes, Not Months',
     subtitle: 'Opscel Data Import',
+    metaTitle: 'Import Your Customers, Assets and Jobs From CSV',
+    metaDescription: 'Move customers, assets and job history out of spreadsheets or your old system. Opscel matches the columns and catches duplicates as you import.',
     heroDescription: 'You\'ve got 500 customers in Excel, 1200 assets in Google Sheets, and 3 years of job history in a CSV from your old system. Opscel\'s CSV import handles fuzzy column matching, duplicate detection, and parent reference resolution—so you migrate data in one afternoon, not three weeks.',
     iconId: 'icon-smart-prompt',
 
