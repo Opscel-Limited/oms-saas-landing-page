@@ -120,7 +120,7 @@ Phase 1 is 5 of 8 pages drafted, plus one product announcement; nothing is marke
 
 | # | Page | Status | Notes |
 |---|---|---|---|
-| 1 | EICR certificate template | Drafted | Copy and Word template done; PDF export and email block left for Claude Code |
+| 1 | EICR template (`/templates/eicr`) | In review 2026-12-23 | Drafted by Claude Code under the same exception as the fire templates. The earlier Word draft was not found, so this is new. Own layout: the IET lets contractors copy its model form for their own business only |
 | 5 | What is an EICR? | Drafted | Retitled for landlords, the dominant searcher |
 | 6 | PAT testing requirements UK | Drafted | Framed as duty-based, not a named statute |
 | 7 | How to price electrical work | Drafted | Ranges plus a cost-up method, no single day rate |
@@ -138,7 +138,7 @@ Phase 1 is 5 of 8 pages drafted, plus one product announcement; nothing is marke
 ### Repo status, Oct 12, 2026 (added by Claude Code)
 
 - **Already live on opscel.com:** #5 `/blog/what-is-an-eicr`, #6 `/blog/pat-testing-requirements-uk`, #7 `/blog/how-to-price-electrical-work`, #8 `/blog/fire-risk-assessment-uk` and the Planner announcement `/blog/introducing-the-planner` (published 7 Aug 2026). They are marked "Drafted" above.
-- **#1 EICR certificate template:** no template page or route exists in the repo yet.
+- **#1 EICR template:** `/templates/eicr` (2026-12-23).
 - **Outside the calendar, drafted by Claude Code before this doc was adopted:** "Fire Alarm Servicing Under BS 5839-1:2025" and "EIC vs EICR vs Minor Works". They sit unpublished (`draft: true`) on their own PR, awaiting review and a calendar decision.
 - **Hero images before this doc:** existing posts use text-bearing UI-card illustrations, which don't meet the approval checklist above.
 
