@@ -131,11 +131,13 @@ Always use semantic tokens - **never hardcode hex values**.
 | `--background` | #ffffff | Page background |
 | `--card` | #ffffff | Card surfaces |
 | `--muted` | #f5f5f5 | Subtle backgrounds |
-| `--muted-foreground` | #737373 | Secondary text |
+| `--muted-foreground` | #666666 | Secondary text |
 | `--border` | #e5e5e5 | Borders |
 | `--success` | #16a34a | Success state |
 | `--warning` | #f59e0b | Warning state |
 | `--error` / `--destructive` | #dc2626 | Error state |
+
+Transparency works on every token class (`border-foreground/80`, `bg-secondary/10`): `tailwind.config.ts` wraps them in `color-mix`. Keep text at `/60` or stronger on white, `/70` on grey.
 
 Legacy tokens (still in use, migrate when possible):
 - `--primary-accent`: #e5c230
@@ -217,8 +219,9 @@ npm run lint         # Run ESLint
 ### Adding a New Feature Detail Page
 1. Create data file in `src/data/featureDetails/` following `IFeatureDetail` interface
 2. Export it from `src/data/featureDetails/index.ts`
-3. The dynamic route `src/app/features/[slug]/page.tsx` picks it up automatically via `generateStaticParams`
-4. Add mockup images to `public/images/`
+3. Add its slug to `featureShowcase` in `src/data/featureShowcase.ts`: short name, plan (must match `pricing.ts`), the animated hero mock (`FeatureMock`, example data), optional support-video clips. The build fails without it
+4. Add the slug to `featureGroups` (same file): that one list drives the Features menu, `/features` and "Works with". Remove it from `alsoInOpscel` if it was there
+5. The dynamic route `src/app/features/[slug]/page.tsx` picks it up automatically via `generateStaticParams`
 
 ### Adding a New Documentation Page
 1. Create data file in `src/data/docs/` following `IDocGuide` interface
@@ -252,7 +255,7 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 - The 2-minute sales video sits behind `DemoVideoGate` (sector → email → play). Videos per sector live in `src/data/demoVideos.ts` (not the support registry); leads go to `/api/lead` and are emailed via `src/lib/sendTeamEmail.ts`.
 
 ### Modifying Navigation
-- Edit `src/data/menuItems.ts` for nav items (supports submenus via `subMenu` array)
+- Edit `src/data/menuItems.ts` for nav items. The Features menu is built from `featureGroups` in `src/data/featureShowcase.ts`
 - Edit `src/components/Header.tsx` for CTA buttons
 
 ### Updating Pricing

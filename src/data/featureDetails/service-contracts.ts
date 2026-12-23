@@ -208,6 +208,6 @@ export const serviceContractsDetail: IFeatureDetail = {
         }
     ],
 
-    ctaText: 'Start Free Trial',
+    ctaText: 'Start free trial',
     ctaUrl: 'https://app.opscel.com/handler/sign-up'
 };

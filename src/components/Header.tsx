@@ -54,32 +54,37 @@ const Header: React.FC = () => {
                     <ul className="hidden md:flex space-x-6 items-center">
                         {menuItems.map(item => (
                             <li key={item.text} className="relative group">
-                                {item.submenu ? (
+                                {item.groups ? (
                                     <>
                                         <Link
                                             href={item.url}
-                                            className="text-foreground hover:text-foreground-accent transition-colors flex items-center gap-1"
+                                            className="text-foreground hover:text-foreground-accent transition-colors flex items-center gap-1 py-2"
                                         >
                                             {item.text}
-                                            <HiChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
+                                            <HiChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" aria-hidden="true" />
                                         </Link>
-                                        {/* Dropdown Menu */}
-                                        <div className="absolute left-0 top-full mt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                                            <div className="bg-white rounded-lg shadow-xl border border-gray-200 py-2">
-                                                <div className="px-4 py-2 border-b border-gray-100">
-                                                    <Link href={item.url} className="text-sm font-semibold text-gray-900 hover:text-blue-600">
-                                                        View All Features →
-                                                    </Link>
+                                        {/* Opens on hover and on keyboard focus */}
+                                        <div className="absolute left-1/2 top-full z-50 w-[52rem] max-w-[calc(100vw-2.5rem)] -translate-x-1/2 pt-2 opacity-0 invisible transition-all duration-200 group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible">
+                                            <div className="rounded-2xl border border-border bg-white p-6 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.35)]">
+                                                <div className="grid grid-cols-4 gap-6">
+                                                    {item.groups.map(group => (
+                                                        <div key={group.title}>
+                                                            <p className="mb-2 px-2 font-heading text-sm font-bold text-foreground">{group.title}</p>
+                                                            <ul>
+                                                                {group.items.map(sub => (
+                                                                    <li key={sub.url}>
+                                                                        <Link href={sub.url} className="block rounded-lg px-2 py-2 text-[0.95rem] leading-snug text-foreground/75 transition-colors hover:bg-muted hover:text-foreground">
+                                                                            {sub.text}
+                                                                        </Link>
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                        </div>
+                                                    ))}
                                                 </div>
-                                                {item.submenu.map(subItem => (
-                                                    <Link
-                                                        key={subItem.text}
-                                                        href={subItem.url}
-                                                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors"
-                                                    >
-                                                        {subItem.text}
-                                                    </Link>
-                                                ))}
+                                                <Link href={item.url} className="mt-4 block border-t border-border px-2 pt-4 text-[0.95rem] font-semibold text-secondary hover:underline">
+                                                    See one job go through all of it →
+                                                </Link>
                                             </div>
                                         </div>
                                     </>
@@ -144,11 +149,11 @@ const Header: React.FC = () => {
                     <ul className="flex flex-col pt-1 pb-6 px-6">
                         {menuItems.map(item => (
                             <li key={item.text} className="border-b border-gray-100 last:border-0">
-                                {item.submenu ? (
+                                {item.groups ? (
                                     <div>
                                         <button
                                             onClick={() => toggleSubmenu(item.text)}
-                                            className="w-full flex items-center justify-between py-3 text-foreground hover:text-primary"
+                                            className="w-full flex items-center justify-between py-3 text-foreground hover:text-secondary"
                                         >
                                             <span>{item.text}</span>
                                             <HiChevronDown
@@ -159,36 +164,41 @@ const Header: React.FC = () => {
                                             show={openSubmenu === item.text}
                                             enter="transition-all duration-200 ease-out"
                                             enterFrom="opacity-0 max-h-0"
-                                            enterTo="opacity-100 max-h-96"
+                                            enterTo="opacity-100 max-h-[70rem]"
                                             leave="transition-all duration-150 ease-in"
-                                            leaveFrom="opacity-100 max-h-96"
+                                            leaveFrom="opacity-100 max-h-[70rem]"
                                             leaveTo="opacity-0 max-h-0"
                                         >
                                             <div className="overflow-hidden">
                                                 <div className="pb-2">
                                                     <Link
                                                         href={item.url}
-                                                        className="block py-2 pl-4 text-sm text-blue-600 font-medium hover:text-blue-700"
+                                                        className="flex min-h-[44px] items-center pl-4 text-base font-semibold text-secondary"
                                                         onClick={toggleMenu}
                                                     >
-                                                        View All Features →
+                                                        All features →
                                                     </Link>
-                                                    {item.submenu.map(subItem => (
-                                                        <Link
-                                                            key={subItem.text}
-                                                            href={subItem.url}
-                                                            className="block py-2 pl-4 text-sm text-gray-600 hover:text-primary hover:bg-gray-50"
-                                                            onClick={toggleMenu}
-                                                        >
-                                                            {subItem.text}
-                                                        </Link>
+                                                    {item.groups.map(group => (
+                                                        <div key={group.title} className="pt-2">
+                                                            <p className="pl-4 pt-1 font-heading text-sm font-bold text-foreground">{group.title}</p>
+                                                            {group.items.map(sub => (
+                                                                <Link
+                                                                    key={sub.url}
+                                                                    href={sub.url}
+                                                                    className="flex min-h-[44px] items-center pl-4 text-base text-foreground/75 hover:bg-muted"
+                                                                    onClick={toggleMenu}
+                                                                >
+                                                                    {sub.text}
+                                                                </Link>
+                                                            ))}
+                                                        </div>
                                                     ))}
                                                 </div>
                                             </div>
                                         </Transition>
                                     </div>
                                 ) : (
-                                    <Link href={item.url} className="block py-3 text-foreground hover:text-primary" onClick={toggleMenu}>
+                                    <Link href={item.url} className="block py-3 text-foreground hover:text-secondary" onClick={toggleMenu}>
                                         {item.text}
                                     </Link>
                                 )}
@@ -197,7 +207,7 @@ const Header: React.FC = () => {
                         <li className="pt-4">
                             <a
                                 href="https://app.opscel.com/handler/sign-in"
-                                className="text-foreground hover:text-primary block py-2"
+                                className="text-foreground hover:text-secondary block py-2"
                                 onClick={toggleMenu}
                             >
                                 Sign In

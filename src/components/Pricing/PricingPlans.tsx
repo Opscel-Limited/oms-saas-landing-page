@@ -58,7 +58,7 @@ const PricingPlans: React.FC = () => (
 
                             <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
                                 <span className="font-heading text-5xl font-extrabold tracking-tight tabular-nums text-foreground">{money(promo)}</span>
-                                <span className="text-lg text-foreground/50 line-through decoration-2">{money(tier.priceGBP)}</span>
+                                <span className="text-lg text-foreground/70 line-through decoration-2">{money(tier.priceGBP)}</span>
                                 <span className="text-base text-foreground/70">/month + VAT</span>
                             </p>
                             <p className="mt-1.5 text-sm text-foreground/80">
@@ -97,7 +97,7 @@ const PricingPlans: React.FC = () => (
                                     </ul>
                                 </details>
                             )}
-                            <p className="mt-auto pt-6 text-xs text-foreground/60">Extra users {money(EXTRA_USER_GBP)}/month each, not discounted.</p>
+                            <p className="mt-auto pt-6 text-xs text-foreground/70">Extra users {money(EXTRA_USER_GBP)}/month each, not discounted.</p>
                         </div>
                     </div>
                 );

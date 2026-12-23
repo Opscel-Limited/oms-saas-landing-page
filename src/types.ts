@@ -3,7 +3,8 @@ import type { IVideoClip } from '@/data/videos';
 export interface IMenuItem {
     text: string;
     url: string;
-    submenu?: IMenuItem[];
+    /** Grouped submenu: columns on desktop, headed lists in the mobile drawer. */
+    groups?: { title: string; items: IMenuItem[] }[];
 }
 
 export interface IBenefit {
@@ -72,6 +73,8 @@ export interface IFeatureDetailSection {
     imageAlt?: string;
     imageWidth?: number;
     imageHeight?: number;
+    /** A working demo from the support guides, shown instead of an image. */
+    mockup?: DocMockupName;
     bullets?: string[];
     stat?: {
         value: string;
@@ -119,6 +122,9 @@ export interface IFeatureDetail {
     slug: string;
     title: string;
     subtitle: string;
+    /** Search title and description; default to title and heroDescription. */
+    metaTitle?: string;
+    metaDescription?: string;
     heroDescription: string;
     iconId: string;
     screenshotImage?: string;

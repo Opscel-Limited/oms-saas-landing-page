@@ -4,12 +4,16 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
 import FAQAccordion from '@/components/FAQAccordion';
-import PageHero from '@/components/PageHero';
+import Container from '@/components/Container';
+import CTA from '@/components/CTA';
+import FeatureHero from '@/components/features/FeatureHero';
+import RelatedFeatures from '@/components/features/RelatedFeatures';
+import DocVideo from '@/components/docs/DocVideo';
 import SectionHeading from '@/components/SectionHeading';
-import CtaBox from '@/components/CtaBox';
 import FeatureSpotlight from '@/components/FeatureSpotlight';
 import CustomerPortalShowcase from '@/components/showcase/CustomerPortalShowcase';
 import { getFeatureBySlug, getAllFeatureSlugs } from '@/data/featureDetails';
+import { featureShowcase } from '@/data/featureShowcase';
 import { siteDetails } from '@/data/siteDetails';
 import { pageTitle } from '@/lib/pageTitle';
 import { generateFAQSchema, generateBreadcrumbSchema } from '@/lib/schema';
@@ -32,8 +36,8 @@ export async function generateMetadata({ params }: FeatureDetailPageProps): Prom
     return {};
   }
 
-  const title = pageTitle(feature.title);
-  const description = feature.heroDescription;
+  const title = pageTitle(feature.metaTitle ?? feature.title);
+  const description = feature.metaDescription ?? feature.heroDescription;
 
   return {
     title,
@@ -52,6 +56,10 @@ const FeatureDetailPage: React.FC<FeatureDetailPageProps> = ({ params }) => {
   if (!feature) {
     notFound();
   }
+
+  // Every feature page needs a showcase entry (mock, plan, menu group): fail the build, not the visitor.
+  const showcase = featureShowcase[feature.slug];
+  if (!showcase) throw new Error(`featureShowcase.ts has no entry for "${feature.slug}"`);
 
   const siteUrl = siteDetails.siteUrl.replace(/\/$/, '');
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -72,20 +80,7 @@ const FeatureDetailPage: React.FC<FeatureDetailPageProps> = ({ params }) => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(feature.faq)) }}
         />
       )}
-      <PageHero
-        backLink={{ label: 'All Features', href: '/features' }}
-        eyebrow={feature.subtitle}
-        title={feature.title}
-        description={feature.heroDescription}
-        actions={[
-          { label: feature.ctaText, href: feature.ctaUrl, variant: 'primary' },
-          {
-            label: 'Book a Demo',
-            href: '/demo',
-            variant: 'outline',
-          },
-        ]}
-      />
+      <FeatureHero feature={feature} showcase={showcase} />
 
       {/* ── STATS BAR ── */}
       {feature.stats && feature.stats.length > 0 && (
@@ -95,7 +90,7 @@ const FeatureDetailPage: React.FC<FeatureDetailPageProps> = ({ params }) => {
               {feature.stats.map((stat, i) => (
                 <div key={i} className="px-8 py-3">
                   <div
-                    className="font-heading font-extrabold tracking-[-0.02em] text-[color:var(--secondary)]"
+                    className="font-heading font-extrabold leading-tight tracking-[-0.02em] text-[color:var(--secondary)]"
                     style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}
                   >
                     {stat.value}
@@ -108,6 +103,20 @@ const FeatureDetailPage: React.FC<FeatureDetailPageProps> = ({ params }) => {
             </div>
           </div>
         </div>
+      )}
+
+      {/* ── PRODUCT VIDEO ── the support videos that show this feature; click to load */}
+      {showcase.videos && (
+        <section className="bg-white" style={{ padding: 'clamp(3.5rem, 6vw, 6rem) 0' }}>
+          <Container>
+            <h2 className="text-center text-foreground">Watch it in the app</h2>
+            <div className={showcase.videos.length > 1 ? 'mt-8 grid gap-8 md:grid-cols-2' : 'mx-auto mt-8 max-w-4xl'}>
+              {showcase.videos.map((v) => (
+                <DocVideo key={v.video} clip={v} />
+              ))}
+            </div>
+          </Container>
+        </section>
       )}
 
       {/* ── SHOWCASE (hand-built UI illustration, opt-in per feature) ── */}
@@ -332,14 +341,11 @@ const FeatureDetailPage: React.FC<FeatureDetailPageProps> = ({ params }) => {
         </section>
       )}
 
-      <CtaBox
-        title="Ready to transform your operations?"
-        subtitle="30-day free trial. Full access from day one."
-        actions={[
-          { label: feature.ctaText, href: feature.ctaUrl, variant: 'primary' },
-          { label: 'View All Features', href: '/features', variant: 'outline' },
-        ]}
-      />
+      <RelatedFeatures slug={feature.slug} />
+
+      <Container>
+        <CTA />
+      </Container>
     </>
   );
 };

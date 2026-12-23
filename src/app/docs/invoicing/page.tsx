@@ -553,7 +553,7 @@ export default function InvoicingDocsPage() {
                                 href="https://app.opscel.com/handler/sign-up"
                                 className="bg-white text-blue-600 border-2 border-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition"
                             >
-                                Start Free Trial
+                                Start free trial
                             </a>
                         </div>
                     </section>

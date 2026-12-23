@@ -4,7 +4,7 @@
  * Field app: one door on the Fire Door Inspection sheet. Checklist answers,
  * the "Mark unanswered core checks Pass" shortcut (never the self-closer or
  * signage), gap readings with an advisory warning outside the usual range,
- * outcome, priority, notes and up to 3 photos. Demo content only.
+ * outcome, priority, notes and up to 10 photos. Demo content only.
  */
 
 import React, { useId, useState } from 'react';
@@ -249,9 +249,9 @@ const FireDoorPhoneRow: React.FC = () => {
 
             <section aria-label="Photos of this door" className="flex flex-col gap-2">
               <h4 className="m-0 text-[13px] font-bold" style={hdStyle}>
-                Photos ({photos} of 3)
+                Photos ({photos} of 10)
               </h4>
-              <ul className="m-0 flex list-none gap-2 p-0">
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                 {Array.from({ length: photos }, (_, i) => (
                   <li
                     key={i}
@@ -268,9 +268,9 @@ const FireDoorPhoneRow: React.FC = () => {
                   <button
                     key={label}
                     type="button"
-                    disabled={photos >= 3}
+                    disabled={photos >= 10}
                     onClick={() => {
-                      setPhotos((n) => Math.min(3, n + 1));
+                      setPhotos((n) => Math.min(10, n + 1));
                       setAnnounce('Photo added');
                     }}
                     className="min-h-[44px] rounded border px-2 text-[13px] font-semibold"

@@ -18,7 +18,7 @@
   /* Trades design system - Surfaces */
   --card: #ffffff;
   --muted: #f5f5f5;
-  --muted-foreground: #737373;
+  --muted-foreground: #666666; /* 4.5:1 on --muted and --hero-background too */
   --border: #e5e5e5;
 
   /* Trades design system - Status indicators */

@@ -16,6 +16,9 @@ import { customerPortalDetail } from './customer-portal';
 import { serviceContractsDetail } from './service-contracts';
 import { purchaseOrdersDetail } from './purchase-orders';
 import { remoteMonitoringDetail } from './remote-monitoring';
+import { fireDoorInspectionsDetail } from './fire-door-inspections';
+import { fireRiskAssessmentsDetail } from './fire-risk-assessments';
+import { ramsDetail } from './rams';
 
 // Export all feature details (ordered by typical user workflow)
 export const featureDetails: IFeatureDetail[] = [
@@ -26,6 +29,9 @@ export const featureDetails: IFeatureDetail[] = [
     remoteMonitoringDetail,
     customersDetail,
     certificatesDetail,
+    fireDoorInspectionsDetail,
+    fireRiskAssessmentsDetail,
+    ramsDetail,
     defectsDetail,
     quotationsDetail,
     invoicingDetail,

@@ -1,9 +1,11 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { FiTarget, FiSmartphone, FiEye, FiHeart } from 'react-icons/fi';
 
-import PageHero from '@/components/PageHero';
+import Container from '@/components/Container';
+import CTA from '@/components/CTA';
+import { DemoButton } from '@/components/CtaButtons';
 import SectionHeading from '@/components/SectionHeading';
-import CtaBox from '@/components/CtaBox';
 import { siteDetails } from '@/data/siteDetails';
 import { companyDetails } from '@/data/companyDetails';
 
@@ -23,24 +25,37 @@ const valueIcons = [
 const AboutPage: React.FC = () => {
   return (
     <>
-      <PageHero
-        eyebrow="About Opscel"
-        title="Built by people who've lived the problem"
-        description="After years implementing systems for fire safety and electrical contractors, we saw the same story repeat. We built the software we wished existed."
-      />
-
-      {/* ── OUR STORY ── White background, left-aligned prose */}
-      <section className="bg-white" style={{ padding: 'clamp(3.5rem, 6vw, 6rem) 0' }}>
-        <div className="mx-auto px-5 w-full max-w-[48rem]">
-          <SectionHeading eyebrow="Our Story" title="Why we built Opscel" align="left" />
-          <div className="flex flex-col gap-5">
-            {companyDetails.about.story.split('\n\n').map((paragraph, i) => (
-              <p key={i} className="text-[1.0625rem] text-muted-foreground leading-[1.75]">
-                {paragraph.trim()}
-              </p>
-            ))}
+      {/* ── FOUNDER ── the story, told by a person */}
+      <section className="bg-hero-background pt-28 pb-16 md:pt-36 md:pb-24">
+        <Container>
+          <div className="grid items-start gap-12 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-20">
+            <div className="flex items-center gap-5 lg:sticky lg:top-32 lg:flex-col lg:items-start">
+              <Image
+                src="/images/animesh-chowdhury-founder.webp"
+                alt="Ani Chowdhury, founder of Opscel"
+                width={555}
+                height={555}
+                priority
+                className="h-28 w-28 flex-none rounded-full ring-4 ring-primary ring-offset-4 ring-offset-[color:var(--hero-background)] lg:h-64 lg:w-64"
+              />
+              <div className="lg:mt-3">
+                <p className="font-heading text-xl font-bold text-foreground">Ani Chowdhury</p>
+                <p className="text-foreground/75">Founder, {companyDetails.about.location}</p>
+              </div>
+            </div>
+            <div className="max-w-2xl">
+              <h1 className="text-foreground text-balance">Built by people who&apos;ve lived the problem</h1>
+              <div className="mt-8 flex flex-col gap-5">
+                {companyDetails.about.story.split('\n\n').map((paragraph, i) => (
+                  <p key={i} className={i === 0 ? 'text-xl leading-relaxed text-foreground' : 'text-lg leading-relaxed text-foreground/80'}>
+                    {paragraph.trim()}
+                  </p>
+                ))}
+              </div>
+              <DemoButton label="Book 30 minutes with Ani" placement="about_founder" className="mt-9" />
+            </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* ── MISSION ── Muted background, blockquote */}
@@ -127,14 +142,9 @@ const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <CtaBox
-        title="Ready to simplify your operations?"
-        subtitle="Join the contractors already saving hours every week with Opscel."
-        actions={[
-          { label: 'Start Free Trial', href: 'https://app.opscel.com/handler/sign-up', variant: 'primary' },
-          { label: 'Contact Us', href: '/contact', variant: 'outline' },
-        ]}
-      />
+      <Container>
+        <CTA />
+      </Container>
     </>
   );
 };
