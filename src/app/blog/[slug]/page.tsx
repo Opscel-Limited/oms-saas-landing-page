@@ -3,7 +3,8 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MDXRemote } from 'next-mdx-remote/rsc';
+import { MDXRemote, type MDXRemoteProps } from 'next-mdx-remote/rsc';
+import remarkGfm from 'remark-gfm';
 import { FiArrowLeft, FiArrowRight, FiCalendar, FiClock } from 'react-icons/fi';
 
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog';
@@ -17,8 +18,14 @@ import { generateArticleSchema, generateBreadcrumbSchema } from '@/lib/schema';
 import ReadingProgress from '@/components/blog/ReadingProgress';
 import BlogToc from '@/components/blog/BlogToc';
 import BlogProductCard from '@/components/blog/BlogProductCard';
+import BlogTemplateCard from '@/components/blog/BlogTemplateCard';
 import ActivityFeed from '@/components/ActivityFeed';
 import { tradeOf, TRADE_LABEL, TRADE_CHIP, TRADE_PITCH, ELECTRICAL_FEED } from '@/lib/blogTrade';
+import { templateForPost } from '@/lib/blogTemplates';
+
+// Tables in posts are GitHub-style Markdown, which MDX only draws with this plugin.
+// singleTilde off, so "~10 years" can't turn into struck-through text.
+const mdxOptions: MDXRemoteProps['options'] = { mdxOptions: { remarkPlugins: [[remarkGfm, { singleTilde: false }]] } };
 
 const slugify = (text: string) =>
     text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -103,6 +110,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     const related = getRelatedPosts(meta.slug, meta.tags);
     const trade = tradeOf(meta);
     const pitch = TRADE_PITCH[trade];
+    const template = templateForPost(meta.slug);
     const [firstPart, restPart] = splitForCard(content);
     const formattedUpdated = meta.lastUpdated
         ? new Date(meta.lastUpdated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -114,6 +122,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <BlogCtaLink {...rest} href={href} post={meta.slug} cta="link" placement="inline">
                 {children}
             </BlogCtaLink>
+        ),
+        // Wide tables scroll inside their own box on phones, and the keyboard can reach them.
+        table: ({ children }: { children?: React.ReactNode }) => (
+            <div className="my-8 overflow-x-auto rounded-xl border border-border" role="region" aria-label="Table" tabIndex={0}>
+                <table className="my-0 text-base [&_td]:px-3 [&_td]:py-3 sm:[&_td]:px-4 [&_th]:bg-muted [&_th]:px-3 [&_th]:py-3 sm:[&_th]:px-4">{children}</table>
+            </div>
         ),
         h2: ({ children }: { children?: React.ReactNode }) => <h2 id={slugify(textOf(children))} className="scroll-mt-28">{children}</h2>,
         h3: ({ children }: { children?: React.ReactNode }) => <h3 id={slugify(textOf(children))} className="scroll-mt-28">{children}</h3>,
@@ -199,9 +213,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
                     <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
                         <div id="article-body" className={proseClass}>
-                            <MDXRemote source={firstPart} components={mdxComponents} />
+                            {template && <BlogTemplateCard template={template} post={meta.slug} />}
+                            <MDXRemote source={firstPart} options={mdxOptions} components={mdxComponents} />
                             {restPart && <BlogProductCard trade={trade} post={meta.slug} feature={meta.cta} />}
-                            {restPart && <MDXRemote source={restPart} components={mdxComponents} />}
+                            {restPart && <MDXRemote source={restPart} options={mdxOptions} components={mdxComponents} />}
                         </div>
 
                         <aside className="hidden lg:block">
