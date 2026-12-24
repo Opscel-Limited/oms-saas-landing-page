@@ -120,7 +120,7 @@ Phase 1 is 5 of 8 pages drafted, plus one product announcement; nothing is marke
 
 | # | Page | Status | Notes |
 |---|---|---|---|
-| 1 | EICR template (`/templates/eicr`) | In review 2026-12-23 | Drafted by Claude Code under the same exception as the fire templates. The earlier Word draft was not found, so this is new. Own layout: the IET lets contractors copy its model form for their own business only |
+| 1 | EICR template (`/templates/eicr`) | Published 2026-12-23 | Drafted by Claude Code under the same exception as the fire templates. The earlier Word draft was not found, so this is new. Own layout: the IET lets contractors copy its model form for their own business only |
 | 5 | What is an EICR? | Drafted | Retitled for landlords, the dominant searcher |
 | 6 | PAT testing requirements UK | Drafted | Framed as duty-based, not a named statute |
 | 7 | How to price electrical work | Drafted | Ranges plus a cost-up method, no single day rate |
@@ -129,9 +129,10 @@ Phase 1 is 5 of 8 pages drafted, plus one product announcement; nothing is marke
 | – | Fire risk assessments: your questions, a better report (`/blog/fire-risk-assessment-templates`) | Published 2026-11-16 | Product announcement, outside the calendar, no keyword target. Prose drafted by Claude Code under an explicit one-off exception from Animesh (2026-11-16). Hero added 2026-11-16: generated with Canva's image generator from the strategy checklist (assessor with a tablet in a stairwell, flat, teal, no text), approved by Animesh, resized to 1376x768 webp |
 | – | Fire door inspections announcement (`/blog/fire-door-inspections`) | Published 2026-11-27 | Product announcement, outside the calendar, no keyword target. Prose drafted by Claude Code at Animesh's request (2026-11-26, "do the website announcement"); published on his go 2026-11-27. Hero added 2026-11-27: generated with Canva's image generator from the strategy checklist (inspector checking a fire door gap in a block stairwell, phone in hand, flat, teal, no text), approved by Animesh, resized to 1376x768 webp |
 | – | Feature pages: fire door inspections, fire risk assessments, RAMS (`/features/fire-door-inspections`, `/features/fire-risk-assessments`, `/features/rams`) | Published 2026-12-23 | Product pages, outside the calendar. Prose drafted by Claude Code at Animesh's request (2026-12-23) from the support guides, the approved announcements and the app's release notes |
-| 2 | Fire templates: fire alarm service and smoke control (AOV) (`/templates`) | In review 2026-12-23 | Drafted by Claude Code under an explicit exception from Animesh (2026-12-23). Own-layout fillable PDFs, ungated |
-| – | `/fire-alarm-certificate-software` (new), fire safety and electrical contractor pages (rewritten) | In review 2026-12-23 | Same exception. Fire-first focus for the next 90 days |
-| – | Emergency lighting test certificate and log book (`/templates`), `/fire-extinguisher-service-software` (new), sample certificates (`/samples`) | In review 2026-12-23 | Same exception. Samples are real Opscel PDFs with example data. No fire alarm sample: that certificate follows BSI's model wording |
+| 2 | Fire templates: fire alarm service and smoke control (AOV) (`/templates`) | Published 2026-12-23 | Drafted by Claude Code under an explicit exception from Animesh (2026-12-23). Own-layout fillable PDFs, ungated |
+| – | `/fire-alarm-certificate-software` (new), fire safety and electrical contractor pages (rewritten) | Published 2026-12-23 | Same exception. Fire-first focus for the next 90 days |
+| – | Emergency lighting test certificate and log book (`/templates`), `/fire-extinguisher-service-software` (new), sample certificates (`/samples`) | Published 2026-12-23 | Same exception. Samples are real Opscel PDFs with example data. No fire alarm sample: that certificate follows BSI's model wording |
+| – | Comparisons: FireCert, Joblogic and Commusoft (`/compare`) | In review 2026-12-24 | Same exception. Brought forward from Phase 3 by the 90-day fire-first plan. Facts from each company's own site; re-check every three months |
 | 3–4 | Gas and boiler templates | Awaiting input | Waiting on the matching Opscel PDFs |
 | 9–26 | Phase 2 and 3 pages | Not started | Next up: #9 electrical quote software |
 

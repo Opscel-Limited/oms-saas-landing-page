@@ -243,6 +243,11 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 - What the certificate checks really block or only flag is set in the app (`preIssueValidation` rules: `error` blocks, `warning` flags). Check there before writing "can't be issued".
 - Software pages (`/fire-alarm-certificate-software`, `/fire-extinguisher-service-software` and the two `/job-management-software-*` pages) share `SoftwarePage.tsx`; their copy is in `src/data/softwarePages.ts`. Product claims must already be true on a feature page, and no unsourced figures.
 
+### Comparison pages (`/compare`)
+- Copy and sources live in `src/data/comparisons.ts`; Opscel's own prices are worked out from `pricing.ts`.
+- UK advertising rules apply when we name a competitor: every fact comes from their own public site and is linked on the page, write "we couldn't find it" rather than "they don't have it", and say where they are cheaper or better. No competitor logos.
+- Re-read their pages and update `checked` at least every three months, and whenever our prices or plans change.
+
 ### Adding a New Legal Page
 1. Create route at `src/app/<slug>/page.tsx`
 2. Use `LegalPage` wrapper component for consistent layout with `PageHeader`

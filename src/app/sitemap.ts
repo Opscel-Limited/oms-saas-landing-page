@@ -3,6 +3,7 @@ import { siteDetails } from '@/data/siteDetails'
 import { getAllPosts } from '@/lib/blog'
 import { featureDetails } from '@/data/featureDetails'
 import { templates } from '@/data/templates'
+import { comparisons } from '@/data/comparisons'
 import { documentationGuides } from '@/data/documentationGuides'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -92,6 +93,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...templates.map(t => ({
       url: `${baseUrl}/templates/${t.slug}`,
       lastModified: new Date(t.updated),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+    // Comparisons
+    { url: `${baseUrl}/compare`, lastModified: new Date('2026-12-24'), changeFrequency: 'monthly', priority: 0.7 },
+    ...comparisons.map(c => ({
+      url: `${baseUrl}/compare/${c.slug}`,
+      lastModified: new Date(c.checked),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),

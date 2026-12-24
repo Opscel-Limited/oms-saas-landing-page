@@ -92,6 +92,7 @@ export const fireAlarmCertificatePage: ISoftwarePage = {
         { label: 'Fire alarm certificates explained: which one do you need?', href: '/blog/fire-alarm-certificates-bs-5839-1' },
         { label: 'What changed for servicing in BS 5839-1:2025', href: '/blog/fire-alarm-servicing-bs-5839-1-2025' },
         { label: 'Opscel for fire safety contractors', href: '/job-management-software-fire-safety-contractors' },
+        { label: 'How Opscel compares with FireCert', href: '/compare/firecert' },
     ],
 };
 
@@ -150,6 +151,7 @@ export const fireSafetyPage: ISoftwarePage = {
         { label: 'Fire door inspection software', href: '/features/fire-door-inspections' },
         { label: 'Fire risk assessment software', href: '/features/fire-risk-assessments' },
         { label: 'From defect to remedial quote: a fire alarm workflow', href: '/blog/defect-to-remedial-quote-fire-alarm-contractors' },
+        { label: 'How Opscel compares with FireCert, Joblogic and Commusoft', href: '/compare' },
         { label: 'What to export before you switch job software', href: '/blog/export-data-before-switching-job-software-uk' },
     ],
 };
@@ -277,6 +279,7 @@ export const electricalPage: ISoftwarePage = {
         { label: 'How to price electrical work', href: '/blog/how-to-price-electrical-work' },
         { label: 'BS 7671 Amendment 4: what changed', href: '/blog/bs-7671-amendment-4-2026-changes' },
         { label: 'EICR codes explained: C1, C2, C3 and FI', href: '/blog/bs-7671-eicr-codes-explained' },
+        { label: 'How Opscel compares with FireCert, Joblogic and Commusoft', href: '/compare' },
         { label: 'What to export before you switch job software', href: '/blog/export-data-before-switching-job-software-uk' },
     ],
 };
