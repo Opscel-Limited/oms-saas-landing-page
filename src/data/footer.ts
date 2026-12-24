@@ -98,6 +98,10 @@ export const footerDetails: {
             url: "/templates"
         },
         {
+            text: "Compare Opscel",
+            url: "/compare"
+        },
+        {
             text: "Blog",
             url: "/blog"
         },
