@@ -163,8 +163,8 @@ export const assetsDetail: IFeatureDetail = {
 
     faq: [
         {
-            question: 'How is this different from asset tracking in Joblogic, Klipboard, or Commusoft?',
-            answer: 'Joblogic, Klipboard, Commusoft all let you track assets — once you\'ve typed them in. Opscel lets your engineer\'s worksheet be the data entry. Same site visit; one less back-office job. The items engineers list on their Fire Extinguisher Service sheet or Fire Alarm Commissioning form become tracked assets automatically.'
+            question: 'Do I have to type every asset into the register?',
+            answer: 'No. The items your engineers list on their Fire Extinguisher Service sheet or Fire Alarm Commissioning form can become tracked assets, so the site visit does the data entry. You review them and register them, or turn on auto-register. If you already have a list, you can import it from a CSV file.'
         },
         {
             question: 'Do engineers need to do anything differently?',
