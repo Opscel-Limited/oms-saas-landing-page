@@ -353,6 +353,71 @@ export const templates: ITemplate[] = [
         ],
         updated: '2026-12-23',
     },
+    {
+        slug: 'pat-testing-register',
+        name: 'PAT testing register template',
+        metaTitle: 'PAT Testing Register Template (Free PDF)',
+        metaDescription: 'Free fillable PAT testing register for up to 60 appliances: class, visual check, test readings, result, next check date and failed items. No email needed.',
+        intro: 'This is a free, fillable PDF for recording portable appliance tests. It has room for 60 appliances, with the class, visual check, test readings, result and next check date for each one. Failed items get their own list. Download it, fill it in on screen or print it. No email needed.',
+        file: '/templates/pat-testing-register.pdf',
+        standard: 'PAT testing',
+        parts: [
+            { title: 'Site and visit', body: 'Where you tested, who is responsible, who did the testing and which instrument they used. Use one register for each visit.' },
+            { title: 'Appliances', body: 'One row for each item: its number, where it is, its class, the visual check, the readings, the result and when to check it next.' },
+            { title: 'Failed items', body: 'What was wrong, and whether the item was repaired, replaced or taken away.' },
+            { title: 'Not checked this time', body: 'Anything locked away, in use or off site, so nobody assumes it passed.' },
+            { title: 'Sign-off', body: 'The tester signs, and the customer signs to say they have received it.' },
+        ],
+        sections: [
+            {
+                title: 'Do you have to keep a PAT testing register?',
+                paragraphs: [
+                    'Usually not by law. HSE says there is no legal requirement to label tested equipment or keep records, but a record is a useful way to show that you have a system.',
+                    'Social landlords in England are different. They must get a record of each check on the appliances they provide, with the result and the date of the next check, and give a copy to tenants.',
+                ],
+            },
+            {
+                title: 'How do you set the next check date?',
+                paragraphs: ['Base it on the type of equipment and where it is used. These are some of the starting points HSE suggests. They are not legal limits.'],
+                table: {
+                    head: ['Equipment', 'Visual inspection', 'Inspection and test'],
+                    rows: [
+                        ['Office computers and photocopiers', '1 to 2 years', 'None if double insulated, otherwise up to 5 years'],
+                        ['Fans and table lamps, double insulated', '2 to 3 years', 'Not needed'],
+                        ['Kettles and other earthed (Class I) items', '6 to 12 months', '1 to 2 years'],
+                        ['Equipment used by the public', '3 months', '1 year'],
+                        ['Extension leads, cables and plugs', '1 year', '2 years'],
+                    ],
+                },
+            },
+            {
+                title: 'What do Class I, II and III mean?',
+                paragraphs: ['Class I items rely on an earth connection for safety, such as most metal kettles and toasters. Class II items are double insulated and carry a symbol of one square inside another. Class III items run from a separate extra-low voltage supply. The class tells you which tests apply: an earth continuity test is for Class I.'],
+            },
+        ],
+        product: {
+            title: 'Testing for customers every week?',
+            body: 'Opscel has a PAT certificate on every plan, beside EICs, EICRs and Minor Works. Engineers fill it in on their phone, and it stays with the customer and the site.',
+            href: '/features/certificates',
+            label: 'See certificates in Opscel',
+        },
+        related: [
+            { label: 'PAT testing requirements in the UK', href: '/blog/pat-testing-requirements-uk' },
+            { label: 'EICR template', href: '/templates/eicr' },
+            { label: 'What is an EICR?', href: '/blog/what-is-an-eicr' },
+        ],
+        faqs: [
+            { question: 'Do I need to be an electrician to fill this in?', answer: 'No. HSE says the person testing has to be competent, not an electrician. A trained member of staff can do visual checks. For the full test you need the right equipment, and you need to know how to use it and read the results.' },
+            { question: 'Do new appliances need testing?', answer: 'Not usually. HSE says new equipment should be supplied safe, and recommends a simple visual check for damage.' },
+            { question: 'What if I have more than 60 appliances?', answer: 'Use a second copy and carry on the numbering.' },
+        ],
+        sources: [
+            { label: 'HSE: PAT testing FAQs', href: 'https://www.hse.gov.uk/electricity/faq-portable-appliance-testing.htm' },
+            { label: 'HSE: suggested inspection intervals', href: 'https://www.hse.gov.uk/electricity/electricequip.htm' },
+            { label: 'GOV.UK: Electrical safety standards in the private and social rented sectors', href: 'https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance' },
+        ],
+        updated: '2026-12-24',
+    },
 ];
 
 /** Page 1 of the PDF, made by scripts/build-templates.py. */

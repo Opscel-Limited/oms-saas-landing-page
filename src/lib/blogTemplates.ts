@@ -6,6 +6,7 @@ const TEMPLATE_FOR_POST: Record<string, string> = {
     'what-is-an-eicr': 'eicr',
     'bs-7671-amendment-4-2026-changes': 'eicr',
     'eic-vs-eicr-vs-minor-works-certificate': 'eicr',
+    'pat-testing-requirements-uk': 'pat-testing-register',
     'fire-alarm-certificates-bs-5839-1': 'fire-alarm-service-certificate',
     'fire-alarm-servicing-bs-5839-1-2025': 'fire-alarm-service-certificate',
     'how-to-write-a-fire-alarm-service-report': 'fire-alarm-service-certificate',
