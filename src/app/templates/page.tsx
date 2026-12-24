@@ -13,7 +13,7 @@ import { pageTitle } from '@/lib/pageTitle';
 export const metadata: Metadata = {
     alternates: { canonical: '/templates' },
     title: pageTitle('Free Fire Safety and EICR Templates (PDF)'),
-    description: 'Free fillable PDF templates for UK fire safety and electrical contractors: fire alarms, emergency lighting, smoke control (AOV) and EICRs. No email needed.',
+    description: 'Free fillable PDF templates for UK fire safety and electrical contractors: fire alarms, emergency lighting, smoke control (AOV), EICRs and PAT testing. No email needed.',
 };
 
 const TemplatesPage: React.FC = () => (

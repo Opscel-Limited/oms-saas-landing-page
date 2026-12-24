@@ -433,6 +433,28 @@ d.table(['No.', 'Ring r1 ohms', 'Ring rn ohms', 'Ring r2 ohms', 'R1+R2 ohms', 'R
 d.row(['Test instruments used, with serial or asset numbers', 'Tested by', 'Signature', 'Date'])
 d.c.save()
 
+# One visit per register. No pass limits are printed: they depend on the appliance, its lead and the test used.
+d = Doc('pat-testing-register', 'PAT Testing Register', 'Portable appliance inspection and test record. One register for each visit.')
+d.section('Site and visit')
+d.row(['Site name', 'Responsible person'])
+d.row(['Address and postcode', 'Phone or email'])
+d.row(['Tested by (name and company)', 'Test instrument and serial number', 'Calibration due'])
+d.row(['Date of visit', 'Appliances on site', 'Appliances checked', 'Failed'])
+d.section('Appliances')
+d.text('Look at every item first: plug, cable, casing and signs of heat. If it fails the visual check, stop there and take it out of use. '
+       'Leave a test blank if the item does not need it. Set the next check date from the risk, not by habit.')
+d.table(['No. or label', 'Appliance', 'Location', 'Class', 'Visual', 'Earth (ohms)', 'Insulation (Mohm)', 'Works?', 'Result', 'Next check'],
+        [1.5, 3.8, 2.9, 1.4, 1.6, 1.5, 1.9, 1.6, 1.6, 2.2], 60, h=18.5,
+        picks={'Class': ['I', 'II', 'III'], 'Visual': ['Pass', 'Fail'], 'Works?': ['Yes', 'No'], 'Result': ['Pass', 'Fail']})
+d.section('Failed items', 150)
+d.table(['No. or label', 'What was wrong', 'Repaired, replaced or removed', 'Date', 'Done by'], [1.5, 4, 3.6, 1.8, 2.4], 8, h=20)
+d.section('Not checked this time', 120)
+d.table(['Appliance and location', 'Why', 'To be checked by'], [4, 4, 2], 4, h=20)
+d.section('Sign-off', 110)
+d.row(['Tester name', 'Signature', 'Date'], h=26)
+d.row(['Received by', 'Signature', 'Date'], h=26)
+d.c.save()
+
 with tempfile.TemporaryDirectory() as tmp:
     for pdf in glob.glob('public/templates/*.pdf'):
         slug = os.path.basename(pdf)[:-4]

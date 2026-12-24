@@ -78,6 +78,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     return {
         title: pageTitle(meta.title),
         description: meta.description,
+        // Drafts can be opened by direct link for review, but stay out of search.
+        ...(meta.draft && { robots: { index: false, follow: false } }),
         alternates: {
             canonical: `/blog/${params.slug}`,
         },
