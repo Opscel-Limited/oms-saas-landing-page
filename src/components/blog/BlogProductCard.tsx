@@ -2,15 +2,17 @@ import React from 'react';
 import { FiArrowRight } from 'react-icons/fi';
 
 import BlogCtaLink from '@/components/BlogCtaLink';
-import { TRADE_PITCH, type BlogTrade } from '@/lib/blogTrade';
+import { pitchFor, type BlogTrade } from '@/lib/blogTrade';
 
 // Example data only, one small app moment per audience.
-const MOCK: Record<BlogTrade, { head: string; rows: [string, string, 'ok' | 'warn' | 'bad' | 'info'][] }> = {
+interface IMock { head: string; rows: [string, string, 'ok' | 'warn' | 'bad' | 'info'][] }
+const MOCK: Record<BlogTrade, IMock> = {
     fire: { head: 'BS 5839-1 · SERVICE VISIT', rows: [['Smoke detector · Lounge', 'Pass', 'ok'], ['Call point · Corridor 2F', 'Pass', 'ok'], ['Sounder · Corridor 2F', 'Defect', 'warn']] },
-    electrical: { head: 'EICR · OBSERVATIONS', rows: [['Exposed live parts', 'C1', 'bad'], ['No RCD protection', 'C2', 'warn'], ['Old wiring colours', 'C3', 'info']] },
+    electrical: { head: 'EICR · OBSERVATIONS', rows: [['Exposed live parts', 'C1', 'bad'], ['Socket with no earth', 'C2', 'warn'], ['No RCD on lighting', 'C3', 'info']] },
     product: { head: 'PLANNER · THU', rows: [['J-3088 Harbour View', 'Priya S.', 'info'], ['J-3091 Kestrel Court', 'Tom R.', 'info'], ['J-3097 Marlow House', 'Unassigned', 'warn']] },
     business: { head: 'J-3088 · TODAY', rows: [['Certificate signed', '14:41', 'ok'], ['Invoice sent', '14:42', 'ok'], ['Remedial quote drafted', '14:45', 'info']] },
 };
+const FRA_MOCK: IMock = { head: 'FIRE RISK ASSESSMENT · ACTIONS', rows: [['Fire door wedged open', '7 days', 'bad'], ['Exit sign missing', '3 months', 'warn'], ['Staff training record', '12 months', 'info']] };
 const TONE = {
     ok: 'bg-[#dcf5e4] text-[#0e6b31]',
     warn: 'bg-[#fef3dc] text-[#8a5a00]',
@@ -20,8 +22,8 @@ const TONE = {
 
 /** Mid-article: how contractors do this in Opscel, linked to the post's own feature page. */
 const BlogProductCard: React.FC<{ trade: BlogTrade; post: string; feature?: { href: string; label: string } }> = ({ trade, post, feature }) => {
-    const pitch = TRADE_PITCH[trade];
-    const mock = MOCK[trade];
+    const pitch = pitchFor(trade, feature?.href);
+    const mock = trade === 'fire' && feature?.href === '/features/fire-risk-assessments' ? FRA_MOCK : MOCK[trade];
     return (
         <aside className="not-prose my-12 grid items-center gap-6 rounded-3xl bg-[#0b1030] p-6 text-white sm:grid-cols-[minmax(0,1fr)_240px] sm:p-8" aria-label="How contractors do this in Opscel">
             <div className="flex flex-col gap-2">

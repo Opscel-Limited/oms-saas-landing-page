@@ -121,7 +121,7 @@ export const settingsTourGuide: IDocGuide = {
                 {
                     title: 'Certificate Templates',
                     content: `
-                        <p class="mb-2"><strong>What it controls:</strong> PDF layout per certificate type, accreditation badge placement, default retest intervals, footer chrome spacing.</p>
+                        <p class="mb-2"><strong>What it controls:</strong> PDF layout per certificate type, accreditation badge placement, footer chrome spacing.</p>
                         <p class="mb-4"><strong>Why it matters:</strong> Ensures certificates match official BS standards and display your logos/badges correctly.</p>
                         <p class="text-gray-700">
                             <a href="/docs/certificates" class="text-blue-600 hover:underline">→ See Certificates Guide</a>

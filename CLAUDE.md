@@ -242,6 +242,7 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 ### Free templates and software landing pages
 - `/templates/<slug>`: add the entry to `src/data/templates.ts` and the PDF to `scripts/build-templates.py` (own layouts only, never a copy of a BSI or IET model form), then run the script. Ungated.
 - Sample certificates in `public/samples/` are rendered by the app's own PDF code with example data. Don't publish the BS 5839-1 ones: they print BSI's model wording.
+- Retest reminders: only the fire risk assessment report sets a due date in the app (`reviewDateField`), so only it triggers the 30-day email and Certificates Due (checked in app code 2026-12-25). For everything else say "service contract creates the next draft job", until the app sets dates for other types.
 - What the certificate checks really block or only flag is set in the app (`preIssueValidation` rules: `error` blocks, `warning` flags). Check there before writing "can't be issued".
 - Software pages (`/fire-alarm-certificate-software`, `/fire-extinguisher-service-software` and the two `/job-management-software-*` pages) share `SoftwarePage.tsx`; their copy is in `src/data/softwarePages.ts`. Product claims must already be true on a feature page, and no unsourced figures.
 

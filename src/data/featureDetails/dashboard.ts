@@ -194,7 +194,7 @@ export const dashboardDetail: IFeatureDetail = {
         },
         {
             question: 'What does "jobs needing attention" show?',
-            answer: 'The attention list prioritises overdue jobs, jobs with missing certificates, quotes awaiting follow-up for >7 days, and upcoming retests. Limited to 5 items maximum so you focus on what\'s urgent, not everything at once.'
+            answer: 'The attention list prioritises overdue jobs, jobs with missing certificates, and quotes awaiting follow-up for >7 days. Limited to 5 items maximum so you focus on what\'s urgent, not everything at once.'
         },
         {
             question: 'Can field engineers see the dashboard on mobile?',
