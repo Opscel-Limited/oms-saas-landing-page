@@ -1,7 +1,8 @@
 ---
-title: "EICR Observation Codes Explained: C1, C2, C3, and FI"
-description: "A plain-English guide to EICR classification codes under BS 7671. What each code means, when to use them, and how they affect your certificate outcome."
+title: "EICR Codes Explained: C1, C2, C3 and FI, With Examples"
+description: "What C1, C2, C3 and FI mean on an EICR, and the usual code for 36 common faults, from no RCD to a plastic consumer unit. Updated for Amendment 4."
 date: "2026-04-13"
+lastUpdated: "2026-12-25"
 author: "opscel"
 tags: ["electrical", "BS 7671", "EICR", "compliance"]
 heroImage: "/images/blog/eicr-codes.png"
@@ -10,71 +11,60 @@ cta:
   label: "Digital Certificates"
 ---
 
-## What are EICR observation codes?
+Every problem recorded on an Electrical Installation Condition Report (EICR) gets a code. The codes decide whether the report passes.
 
-When an electrician carries out an Electrical Installation Condition Report (EICR) under BS 7671, every deficiency found gets classified with a code. These codes determine whether the installation passes or fails — and what action the building owner must take.
+| Code | What it means | Result |
+|---|---|---|
+| **C1** | Danger present. Someone could be hurt now | Unsatisfactory |
+| **C2** | Potentially dangerous. One more fault could make it dangerous | Unsatisfactory |
+| **C3** | Improvement recommended. Not dangerous | Doesn't affect the result |
+| **FI** | Further investigation is advised | Doesn't affect the result |
 
-Getting these codes wrong creates real problems: wrong classification on a report can mean unnecessary remedial work, legal exposure, or — worse — a dangerous installation signed off as satisfactory.
+One C1 or C2 is enough to make the whole report unsatisfactory. FI used to do the same, until [Amendment 4](/blog/bs-7671-amendment-4-2026-changes) changed it in 2026.
 
-## The four classification codes
+## Which code does each fault get?
 
-### C1 — Danger present
+These are the usual codes for homes and similar buildings. They follow Electrical Safety First's [Best Practice Guide 4](https://select.org.uk/common/uploaded%20files/Technical/FreeDownloads/Best_Practice_Guide_4.pdf) (issue 7.4, August 2026), the guide the industry works from. The wording is ours.
 
-**Risk of injury exists.** The installation should be made safe immediately. An EICR with a C1 observation is always classified as **Unsatisfactory**.
+<EicrCodeLookup />
 
-**Examples:**
-- Exposed live parts accessible without tools
-- Missing earthing conductor to an appliance
-- Burnt-out consumer unit with signs of arcing
+The inspector on site makes the final decision. The guide says that anyone who uses a different code should be able to justify it with evidence.
 
-**What happens next:** The electrician may isolate the affected circuit on site. Remedial work is urgent.
+## Is it a C2 or a C3?
 
-### C2 — Potentially dangerous
+Ask what happens if one more thing goes wrong. If one more fault, or something you could expect to happen, would put someone in danger straight away, it's a C2. If not, it's a C3 at most.
 
-**Risk of injury may arise.** Urgent remedial action is required. An EICR with a C2 observation is also classified as **Unsatisfactory**.
+Often the same fault gets a different code depending on where it is:
 
-**Examples:**
-- Missing RCD protection on socket circuits (post-2008 installations)
-- Inadequate bonding to gas/water services
-- Insulation resistance below acceptable limits
+| Fault | C2 when | C3 when |
+|---|---|---|
+| No RCD on a socket | It could feed equipment used outdoors, or it's in a bathroom | It's indoors and unlikely to be used for anything outside |
+| Loose blank in the consumer unit | The lid doesn't lock | The lid locks |
+| Cable sheath stops short of the socket or switch | The inner cores can be touched, or could touch metal | They can't |
+| No RCD on a bathroom light or shower | The supplementary bonding it needs is missing | The supplementary bonding is satisfactory |
 
-**What happens next:** Remedial work should be carried out as soon as possible, but the circuit doesn't necessarily need immediate isolation.
+## What does C1 mean?
 
-### C3 — Improvement recommended
+Someone could be hurt now, usually because live parts can be touched. Tell the customer straight away and in writing. Make it safe before you leave if you can, for example by switching the circuit off.
 
-**Not compliant with the current edition of BS 7671, but no immediate danger.** This does **not** make the EICR unsatisfactory.
+## When should you use FI?
 
-**Examples:**
-- Lack of RCD protection on a pre-2008 installation where it wasn't required at the time
-- Consumer unit not to current fire-resistance standard
-- Absence of surge protection (now required under Amendment 2)
+Rarely. Use it when you find a possible safety problem but can't get to the bottom of it within the limits agreed for the inspection. The [IET](https://electrical.theiet.org/wiring-matters/years/2026/110-july-2026/further-investigation/) gives two examples where FI is the wrong code:
 
-**What happens next:** The building owner is advised to consider improvement, but there's no legal obligation to act.
+- **A circuit nobody can identify.** You already know what's wrong: it isn't labelled. Code that. Tracing the circuit is repair work.
+- **Insulation resistance under 1 MΩ.** The reading has already failed. Code it, and find the cause as a separate job.
 
-### FI — Further investigation advised
+## What do the codes mean for landlords?
 
-**The inspector cannot fully assess the condition** of part of the installation without further work (e.g., removing covers, testing circuits that were isolated, accessing areas behind fixed furniture).
+In England, a C1 or C2 means repairs within 28 days, or sooner if the report says so. A C3 is a recommendation. For inspections finished since 30 November 2026, an FI doesn't start the 28-day deadline, but the government still advises landlords to look into it. Our guide to [what an EICR is](/blog/what-is-an-eicr) covers the rest of the rules.
 
-An FI observation does **not** make the EICR unsatisfactory on its own, but it means the inspection is incomplete.
+## Common mistakes
 
-**What happens next:** A separate visit or further investigation is arranged. Once complete, the FI may be reclassified as C1, C2, C3, or cleared.
-
-## How codes affect the overall EICR result
-
-| Codes present | Overall result |
-|---|---|
-| C3 only | **Satisfactory** |
-| FI only | **Satisfactory** (but incomplete) |
-| Any C1 or C2 | **Unsatisfactory** |
-
-A single C1 or C2 observation overrides everything else — the installation fails regardless of how many items pass.
-
-## Common mistakes contractors make
-
-1. **Classifying old but safe installations as C2** — if it was compliant when installed and isn't dangerous now, C3 is correct
-2. **Using C3 for genuine hazards** — if there's a real risk of injury, it must be C1 or C2
-3. **Issuing FI and never following up** — technically valid, but leaves the report incomplete and the customer exposed
-4. **Forgetting that C1/C2 auto-fail the EICR** — no manual override should be possible
+1. **Giving a C2 because something is old.** Age isn't the test. Old cable colours, or rewireable fuses that still protect the circuit, need no code at all.
+2. **Giving a C2 for every missing RCD.** For most indoor sockets it's a C3. A C2 there fails the report and can cost the customer money they didn't need to spend.
+3. **Coding every plastic consumer unit.** It's a C3 under wooden stairs or on the only way out. Anywhere else, it doesn't need recording.
+4. **Giving a C3 to keep the customer happy.** If it's potentially dangerous, it's a C2. Your name is on the report.
+5. **Writing "poor" or "needs a rewire".** Say what you found and where, so the next person can find it and price it.
 
 ## How Opscel handles this
 
@@ -87,13 +77,9 @@ Opscel enforces the BS 7671 classification rules at the system level:
 
 Separately from the EICR codes, engineers log job defects on-site in the [field service app](/features/field-service) with Opscel's own severities (Observation, Minor, Major, Critical), and the office sees them on the job as soon as they sync. No waiting for paperwork.
 
-## Summary
+## Sources
 
-| Code | Severity | EICR outcome | Action required |
-|---|---|---|---|
-| C1 | Danger present | Unsatisfactory | Immediate |
-| C2 | Potentially dangerous | Unsatisfactory | Urgent |
-| C3 | Improvement recommended | Satisfactory | Advisory |
-| FI | Further investigation | Satisfactory (incomplete) | Follow-up visit |
-
-Understanding these codes isn't optional — they're the difference between a defensible certificate and a liability.
+- [Electrical Safety First: Best Practice Guide 4, issue 7.4](https://select.org.uk/common/uploaded%20files/Technical/FreeDownloads/Best_Practice_Guide_4.pdf) (hosted by SELECT)
+- [IET Wiring Matters: Further investigation, July 2026](https://electrical.theiet.org/wiring-matters/years/2026/110-july-2026/further-investigation/)
+- [ECA: EICRs and coding](https://www.eca.co.uk/downloads/business-support/technical/guidance-notes/low-voltage/eicr-coding-consideration)
+- [GOV.UK: Electrical safety standards in rented homes](https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance)
