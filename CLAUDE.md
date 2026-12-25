@@ -235,6 +235,7 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 - Blog posts get their trade (Fire safety / Electrical / Product news / Running the business) from their existing tags via `src/lib/blogTrade.ts`: it drives the chip colour, the index filter, the sidebar pitch and the mid-article card. No new frontmatter needed.
 - The mid-article "How contractors do this in Opscel" card goes before a post's third H2 and links to the post's own `cta` feature page; posts with fewer than three H2s don't get one. Guides carry no email capture (SEO_CONTENT_STRATEGY.md): their CTA is the product.
 - A post with a matching free PDF shows it at the top: add the pair to `src/lib/blogTemplates.ts`.
+- The EICR codes guide has a searchable fault list, `<EicrCodeLookup />`: its codes are in `src/data/eicrCodes.ts` and follow Electrical Safety First's Best Practice Guide 4. Check a new issue of that guide before changing one, and update the "36" in the two EICR posts if the count changes.
 - `/docs` lists every support video automatically from the guides (`src/lib/docsVideos.ts`): add a `clip()` to a guide and it appears in "Watch how it works".
 - Tailwind scans `src/lib` too, so class names kept in lib maps (like `TRADE_CHIP`) are generated.
 

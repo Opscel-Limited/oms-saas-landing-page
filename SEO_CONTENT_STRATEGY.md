@@ -133,6 +133,7 @@ Phase 1 is 5 of 8 pages drafted, plus one product announcement; nothing is marke
 | – | `/fire-alarm-certificate-software` (new), fire safety and electrical contractor pages (rewritten) | Published 2026-12-23 | Same exception. Fire-first focus for the next 90 days |
 | – | Emergency lighting test certificate and log book (`/templates`), `/fire-extinguisher-service-software` (new), sample certificates (`/samples`) | Published 2026-12-23 | Same exception. Samples are real Opscel PDFs with example data. No fire alarm sample: that certificate follows BSI's model wording |
 | – | PAT testing register (`/templates/pat-testing-register`) | Published 2026-12-24 | Drafted by Claude Code: Animesh asked for autonomous work towards the traffic goal (2026-12-24). Own-layout fillable PDF, ungated, offered at the top of the PAT guide |
+| – | EICR codes explained (`/blog/bs-7671-eicr-codes-explained`) | Rewritten 2026-12-25 | By Claude Code under the same instruction. Examples corrected against Best Practice Guide 4 issue 7.4, plus a searchable list of 36 faults |
 | – | Comparisons: FireCert, Joblogic and Commusoft (`/compare`) | In review 2026-12-24 | Same exception. Brought forward from Phase 3 by the 90-day fire-first plan. Facts from each company's own site; re-check every three months |
 | 3–4 | Gas and boiler templates | Awaiting input | Waiting on the matching Opscel PDFs |
 | 9–26 | Phase 2 and 3 pages | Not started | Next up: #9 electrical quote software |
