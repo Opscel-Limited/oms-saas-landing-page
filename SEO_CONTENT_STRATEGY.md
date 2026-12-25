@@ -135,6 +135,7 @@ Phase 1 is 5 of 8 pages drafted, plus one product announcement; nothing is marke
 | – | PAT testing register (`/templates/pat-testing-register`) | Published 2026-12-24 | Drafted by Claude Code: Animesh asked for autonomous work towards the traffic goal (2026-12-24). Own-layout fillable PDF, ungated, offered at the top of the PAT guide |
 | – | EICR codes explained (`/blog/bs-7671-eicr-codes-explained`) | Rewritten 2026-12-25 | By Claude Code under the same instruction. Examples corrected against Best Practice Guide 4 issue 7.4, plus a searchable list of 36 faults |
 | – | Comparisons: FireCert, Joblogic and Commusoft (`/compare`) | In review 2026-12-24 | Same exception. Brought forward from Phase 3 by the 90-day fire-first plan. Facts from each company's own site; re-check every three months |
+| – | False alarm rate calculator (`/tools/fire-alarm-false-alarm-rate-calculator`) | Published 2026-12-25 | By Claude Code under the same instruction. Google suggests "fire alarm false alarm rate calculator" in the UK (volume not known). The two fire alarm guides and the service certificate template were corrected against BS 5839-1:2025 at the same time |
 | 3–4 | Gas and boiler templates | Awaiting input | Waiting on the matching Opscel PDFs |
 | 9–26 | Phase 2 and 3 pages | Not started | Next up: #9 electrical quote software |
 

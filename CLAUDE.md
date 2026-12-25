@@ -246,6 +246,13 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 - What the certificate checks really block or only flag is set in the app (`preIssueValidation` rules: `error` blocks, `warning` flags). Check there before writing "can't be issued".
 - Software pages (`/fire-alarm-certificate-software`, `/fire-extinguisher-service-software` and the two `/job-management-software-*` pages) share `SoftwarePage.tsx`; their copy is in `src/data/softwarePages.ts`. Product claims must already be true on a feature page, and no unsourced figures.
 
+### Free tools (`/tools/<slug>`)
+- `/tools/fire-alarm-false-alarm-rate-calculator`: the rules are in `src/lib/falseAlarmRate.ts` (BS 5839-1:2025 clause 31 and Annex F). Add new tools to `sitemap.ts` by hand.
+
+### British Standards (this repo is public)
+- Never commit a British Standard, pages from one or passages copied from one, and never put one behind a public chat or search. BSI's licence is for one named user and internal use.
+- Do use the standard to check our own facts, then write them in our own words with the clause number.
+
 ### Comparison pages (`/compare`)
 - Copy and sources live in `src/data/comparisons.ts`; Opscel's own prices are worked out from `pricing.ts`.
 - UK advertising rules apply when we name a competitor: every fact comes from their own public site and is linked on the page, write "we couldn't find it" rather than "they don't have it", and say where they are cheaper or better. No competitor logos.
