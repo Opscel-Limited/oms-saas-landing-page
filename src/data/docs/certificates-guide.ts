@@ -38,7 +38,7 @@ export const certificatesGuide: IDocGuide = {
                         'Professional PDFs — Match official BS 7671 and industry model forms',
                         'Customer portal — Clients access certificates via secure link',
                         'Automatic filing — Certificates file to job and site compliance folders',
-                        'Retest tracking — Track inspection intervals and due dates',
+                        'Review reminders — Your office gets an email 30 days before a fire risk assessment is due for review',
                         'Panel identity pre-fill — Fire Alarm Service fills in each panel from the site\'s Panels list (up to 12 panels)',
                         'Certificate numbering — Unique per-tenant numbering, fixed {PREFIX}-{JOBNUMBER}-{SUFFIX} format per certificate type'
                     ]
@@ -729,20 +729,6 @@ export const certificatesGuide: IDocGuide = {
                             <li><strong>Cannot be changed:</strong> Once assigned, certificate number is permanent (even if voided)</li>
                         </ul>
                     `
-                },
-                {
-                    title: 'Retest Date Calculation',
-                    content: `
-                        <p class="mb-4">When issuing, the system calculates the next inspection due date based on:</p>
-                        <ol class="list-decimal pl-6 space-y-1 text-gray-700">
-                            <li>Certificate type default interval (see Retest Reminders section)</li>
-                            <li>Inspection interval specified in the form (if overridden)</li>
-                            <li>Issue date (today)</li>
-                        </ol>
-                        <p class="mt-4 text-gray-700">
-                            Example: EICR issued today (20 May 2026) with 5-year interval → Next due date: 20 May 2031
-                        </p>
-                    `
                 }
             ]
         },
@@ -803,68 +789,28 @@ export const certificatesGuide: IDocGuide = {
         },
         {
             id: 'retest-reminders',
-            title: 'Retest Reminders',
+            title: 'Repeat Visits and Reminders',
             content: `
                 <p class="mb-6">
-                    Opscel runs a daily check for certificates coming due for re-inspection and sends a single digest email to your company's own account email — not to the customer. This helps you stay ahead of compliance deadlines and gives you a heads-up on repeat-business opportunities.
+                    There are two ways to stay ahead of the next visit. Which one you use depends on the work.
                 </p>
             `,
             subsections: [
                 {
-                    title: 'How Retest Dates Are Calculated',
+                    title: 'Regular services and inspections: use a service contract',
                     content: `
-                        <p class="mb-4">Next inspection due date = Issue date + Inspection interval</p>
-                        <p class="mb-4"><strong>Example:</strong></p>
-                        <ul class="list-disc pl-6 space-y-1 text-gray-700 mb-4">
-                            <li>Certificate type: EICR (Domestic rental)</li>
-                            <li>Issue date: 20 May 2026</li>
-                            <li>Default interval: 5 years</li>
-                            <li>Next due date: 20 May 2031</li>
-                        </ul>
+                        <p class="mb-4">Put the site on a <a href="/docs/service-contracts" class="text-blue-600 hover:underline">service contract</a> and set how often it needs a visit. Opscel creates the next draft job before each due date, 14 days ahead unless you change it.</p>
+                        <p class="mb-4">Use this for EICRs, fire alarm servicing, emergency lighting, PAT testing and anything else you repeat. <strong>Issuing one of these certificates does not set a reminder by itself</strong>, even when the certificate shows a next inspection date.</p>
                     `
                 },
                 {
-                    title: 'Default Retest Intervals',
-                    content: '',
-                    table: {
-                        headers: ['Certificate Type', 'Default Interval', 'Can Override?'],
-                        rows: [
-                            ['EICR (Domestic rental)', '5 years', 'Yes'],
-                            ['EICR (Domestic owner)', '10 years', 'Yes'],
-                            ['EICR (Commercial)', '5 years', 'Yes'],
-                            ['Fire Alarm Service', '6 months', 'Yes'],
-                            ['Emergency Lighting (Full duration)', '12 months', 'Yes'],
-                            ['Emergency Lighting (Functional)', '1 month', 'Yes'],
-                            ['PAT Test (Class I)', '12 months', 'Yes'],
-                            ['Solar PV Inspection', '12 months', 'Yes']
-                        ]
-                    }
-                },
-                {
-                    title: 'Cron Timing',
+                    title: 'Fire risk assessments: review reminder by email',
                     content: `
-                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4">
-                            <p class="text-blue-800">
-                                <strong>Cron schedule:</strong> Every day at <strong>08:00 UK time</strong>
-                            </p>
-                        </div>
-                        <p class="mb-4">What happens during each run:</p>
-                        <ol class="list-decimal pl-6 space-y-2 text-gray-700">
-                            <li>System scans all <strong>issued</strong> certificates (not draft/completed)</li>
-                            <li>Finds every certificate whose next due date falls within the next <strong>30 days</strong> and hasn't already had a reminder sent</li>
-                            <li>Groups those certificates by contractor account and sends <strong>one digest email per account</strong>, listing every certificate coming due</li>
-                        </ol>
-                    `
-                },
-                {
-                    title: 'Email Content and Recipients',
-                    content: `
-                        <p class="mb-4"><strong>The digest email is sent to your company's own account email only</strong> — there is no customer-facing retest email, and no per-user notification preference to opt in or out. It includes:</p>
+                        <p class="mb-4">Every fire risk assessment report has a <strong>review-by date</strong>. Once the report is issued:</p>
                         <ul class="list-disc pl-6 space-y-1 text-gray-700">
-                            <li>Certificate type and number for each cert coming due</li>
-                            <li>Site address and customer name</li>
-                            <li>Next due date for each</li>
-                            <li>A link straight to your Certificates dashboard — there's no customer booking link, since the customer never sees this email</li>
+                            <li>It appears in the <strong>Certificates Due</strong> report.</li>
+                            <li>Your company's account email gets a reminder 30 days before the date. If several are due, they come in one email.</li>
+                            <li>Your customer isn't emailed.</li>
                         </ul>
                     `
                 }
@@ -962,10 +908,9 @@ export const certificatesGuide: IDocGuide = {
                     content: '',
                     bullets: [
                         '<strong>Configure templates once:</strong> Set up branding and accreditation badges during onboarding',
-                        '<strong>Review retest calendars monthly:</strong> Ensure reminders are sending and customers are booking re-inspections',
+                        '<strong>Put repeat work on service contracts:</strong> Opscel then creates each draft job before it is due',
                         '<strong>Audit certificate numbering:</strong> Verify no gaps or duplicates in certificate number sequence',
-                        '<strong>Train engineers on validation:</strong> Ensure team understands pass/fail criteria for test results',
-                        '<strong>Set notification preferences:</strong> Enable internal retest reminder emails for relevant team members'
+                        '<strong>Train engineers on validation:</strong> Ensure team understands pass/fail criteria for test results'
                     ]
                 }
             ]
@@ -1087,15 +1032,15 @@ export const certificatesGuide: IDocGuide = {
                     ]
                 },
                 {
-                    title: 'Retest Digest Email Didn\'t Arrive',
+                    title: 'No Reminder Email Arrived',
                     content: `
-                        <p class="mb-2"><strong>Problem:</strong> A certificate is within 30 days of its due date but no retest digest email has arrived.</p>
+                        <p class="mb-2"><strong>Problem:</strong> A certificate is nearly due again but no reminder email has arrived.</p>
                         <p class="mb-4"><strong>Checks:</strong></p>
                         <ol class="list-decimal pl-6 space-y-1 text-gray-700">
-                            <li>Verify the certificate is <strong>issued</strong> (not draft/completed) — only issued certificates are included</li>
-                            <li>Verify the next due date is correct on the certificate</li>
-                            <li>Confirm your company's account email is set correctly — the digest goes there, not to any customer or individual user</li>
-                            <li>If it's genuinely missing, contact support@opscel.com with the certificate number</li>
+                            <li>Only <strong>fire risk assessments</strong> send a reminder. For other certificates, use a <a href="/docs/service-contracts" class="text-blue-600 hover:underline">service contract</a> instead.</li>
+                            <li>Check that the report is <strong>issued</strong>, and that its review-by date is less than 30 days away.</li>
+                            <li>Check your company's account email. The reminder goes there, not to your customer.</li>
+                            <li>If it's still missing, email support@opscel.com with the report number.</li>
                         </ol>
                     `
                 },
@@ -1171,10 +1116,10 @@ export const certificatesGuide: IDocGuide = {
                     `
                 },
                 {
-                    title: 'When do retest reminders go out, and who receives them?',
+                    title: 'Will Opscel remind me when a certificate is due again?',
                     content: `
                         <p class="text-gray-700">
-                            A daily cron job (08:00 UK time) checks every <strong>issued</strong> certificate — drafts and completed certificates are excluded — and sends a single digest email once a certificate's next due date falls within <strong>30 days</strong>. That email goes to your company's own account email, not to the customer, and there's no per-user notification preference to turn it on or off.
+                            For fire risk assessments, yes: your company's account email gets a reminder 30 days before the review-by date. For other certificates, put the site on a <a href="/docs/service-contracts" class="text-blue-600 hover:underline">service contract</a> and Opscel creates the next draft job before it's due.
                         </p>
                     `
                 },

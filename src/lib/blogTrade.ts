@@ -33,12 +33,18 @@ export const TRADE_CHIP: Record<BlogTrade, string> = {
 };
 
 /** The product pitch for each audience: only promises the site already makes. */
-export const TRADE_PITCH: Record<BlogTrade, { title: string; line: string }> = {
+const TRADE_PITCH: Record<BlogTrade, { title: string; line: string }> = {
     fire: { title: 'Servicing fire alarms every week?', line: 'Opscel turns the visit into a signed BS 5839-1 certificate before the van leaves, and the defects into a quote.' },
     electrical: { title: 'Doing EICRs every week?', line: 'Opscel builds the certificate from your test results and checks it against BS 7671 before it can be issued.' },
     product: { title: 'Want to try it yourself?', line: 'Everything in this update is in the 30-day free trial, with full access from day one.' },
     business: { title: 'Running a fire or electrical firm?', line: 'Opscel turns a completed job into a certificate, an invoice and the follow-on work, the same day.' },
 };
+
+/** Posts about fire risk assessments get their own pitch, not the fire alarm one. */
+const FRA_PITCH = { title: 'Writing fire risk assessments every week?', line: 'Assessors fill in the report on their phone, with photos on each action and an action plan at the back.' };
+
+export const pitchFor = (trade: BlogTrade, featureHref?: string) =>
+    featureHref === '/features/fire-risk-assessments' && trade === 'fire' ? FRA_PITCH : TRADE_PITCH[trade];
 
 /** End-of-post activity feed for electrical posts (example data); others use the default fire job. */
 export const ELECTRICAL_FEED: IFeedEvent[] = [

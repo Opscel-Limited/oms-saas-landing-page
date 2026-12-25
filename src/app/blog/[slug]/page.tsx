@@ -21,7 +21,7 @@ import BlogProductCard from '@/components/blog/BlogProductCard';
 import BlogTemplateCard from '@/components/blog/BlogTemplateCard';
 import EicrCodeLookup from '@/components/blog/EicrCodeLookup';
 import ActivityFeed from '@/components/ActivityFeed';
-import { tradeOf, TRADE_LABEL, TRADE_CHIP, TRADE_PITCH, ELECTRICAL_FEED } from '@/lib/blogTrade';
+import { tradeOf, TRADE_LABEL, TRADE_CHIP, pitchFor, ELECTRICAL_FEED } from '@/lib/blogTrade';
 import { templateForPost } from '@/lib/blogTemplates';
 
 // Tables in posts are GitHub-style Markdown, which MDX only draws with this plugin.
@@ -112,7 +112,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     const headings = extractHeadings(content);
     const related = getRelatedPosts(meta.slug, meta.tags);
     const trade = tradeOf(meta);
-    const pitch = TRADE_PITCH[trade];
+    const pitch = pitchFor(trade, meta.cta?.href);
     const template = templateForPost(meta.slug);
     const [firstPart, restPart] = splitForCard(content);
     const formattedUpdated = meta.lastUpdated

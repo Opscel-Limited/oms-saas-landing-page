@@ -75,8 +75,8 @@ export const certificatesDetail: IFeatureDetail = {
         },
         {
             iconId: 'icon-maintenance-schedule',
-            title: 'Retest Interval Tracking',
-            description: 'EICR due in 5 years? Fire alarm service due in 6 months? System tracks inspection intervals per certificate type. Dashboard flags upcoming retests. Never miss compliance deadline or recurring revenue opportunity.'
+            title: 'The Next Visit, Already Booked In',
+            description: 'Fire alarm service every six months? Put it on a service contract and Opscel creates the next draft job before it\'s due. For fire risk assessments, your office gets an email 30 days before the review date.'
         },
         {
             iconId: 'icon-signature',
@@ -133,7 +133,7 @@ export const certificatesDetail: IFeatureDetail = {
                 'Immutable records—voiding requires written reason, can\'t delete certificates, complete chain of custody',
                 'Multi-party signatures—BS 7671 certs enforce Designer/Constructor/Inspector signatures with GPS/timestamp',
                 'Customer portal tracking—digital acknowledgment with viewing timestamps for proof of delivery',
-                'Retest tracking—EICR/Fire Alarm service intervals flagged automatically, never miss compliance deadline'
+                'Repeat visits—put regular services on a service contract and Opscel creates each draft job before it\'s due'
             ]
         },
         {
