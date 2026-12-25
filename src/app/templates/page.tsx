@@ -39,6 +39,11 @@ const TemplatesPage: React.FC = () => (
                     </li>
                 ))}
             </ul>
+            <Link href="/tools/fire-alarm-false-alarm-rate-calculator" className="group mx-auto mt-5 flex max-w-4xl flex-col gap-2 rounded-2xl border border-border bg-hero-background p-6 transition-colors hover:border-foreground/30">
+                <span className="text-sm text-foreground/70">Free tool · BS 5839-1:2025</span>
+                <h2 className="font-heading text-xl font-bold text-foreground group-hover:text-secondary">Fire alarm false alarm rate calculator</h2>
+                <span className="inline-flex items-center gap-2 font-semibold text-secondary">Work out the rate <FiArrowRight aria-hidden="true" /></span>
+            </Link>
         </Container>
         <Container><CTA /></Container>
     </>

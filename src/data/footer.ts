@@ -98,6 +98,10 @@ export const footerDetails: {
             url: "/templates"
         },
         {
+            text: "False Alarm Calculator",
+            url: "/tools/fire-alarm-false-alarm-rate-calculator"
+        },
+        {
             text: "Compare Opscel",
             url: "/compare"
         },

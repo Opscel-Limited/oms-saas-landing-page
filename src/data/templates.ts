@@ -29,14 +29,14 @@ export const templates: ITemplate[] = [
         name: 'Fire alarm service certificate template',
         metaTitle: 'Fire Alarm Service Certificate Template (Free PDF)',
         metaDescription: 'Free fillable fire alarm service certificate template for BS 5839-1:2025, with the 2025 checks and false alarm rate. No email needed. How to fill it in.',
-        intro: 'This is a free, fillable PDF for recording a routine fire alarm service to BS 5839-1:2025. It has the checks for every visit, the extra checks for the 12-monthly visit, and space for the false alarm rate. Download it, fill it in on screen or print it. No email needed.',
+        intro: 'This is a free, fillable PDF for recording a routine fire alarm service to BS 5839-1:2025. It has the checks for every visit, the yearly checks, and space for the false alarm rate. Download it, fill it in on screen or print it. No email needed.',
         file: '/templates/fire-alarm-service-certificate.pdf',
         standard: 'BS 5839-1:2025',
         parts: [
             { title: 'Company, customer and site', body: 'Who did the service, for whom and where. Give each certificate its own number so you can find it again.' },
             { title: 'System', body: 'The panel, the system category and exactly what the certificate covers. If you serviced only part of the system, say which part.' },
             { title: 'Checks at every visit', body: 'Logbook, devices, sounders, panel, clock, batteries, signals to the alarm receiving centre (ARC) and interfaces. Mark each one Pass, Fail or N/A.' },
-            { title: 'Checks at the 12-monthly visit', body: 'Remote indicators, duct smoke detectors, and whether the zone shown on the panel matches the zone plan.' },
+            { title: 'Yearly checks', body: 'Every call point, detector, sounder and visual alarm, plus cause and effect, battery capacity and the zone plan. You can split these across the year\'s visits, so mark anything left for next time as N/A.' },
             { title: 'False alarms', body: 'The number in the last 12 months and the rate per 100 detectors.' },
             { title: 'Result, faults and variations', body: 'What you found, what needs doing, and every agreed variation from the standard. Then sign it.' },
         ],
@@ -51,20 +51,21 @@ export const templates: ITemplate[] = [
             {
                 title: 'How do you work out the false alarm rate?',
                 paragraphs: [
-                    'Multiply the number of false alarms in the last 12 months by 100, then divide by the number of automatic detectors. Six false alarms on a system with 120 detectors is a rate of 5.',
+                    'Take the false alarms from automatic detectors in the last 12 months, multiply by 100, then divide by the number of automatic detectors. Six false alarms on a system with 120 detectors is a rate of 5. These are the main triggers. The false alarm rate calculator, linked below, checks the rest.',
                 ],
                 table: {
                     head: ['Rate over 12 months', 'What is recommended'],
                     rows: [
                         ['More than 4 per 100 detectors', 'A preliminary investigation'],
                         ['More than 5 per 100 detectors, on a system with more than 40 automatic detectors', 'An in-depth investigation'],
+                        ['More than two false alarms, on a system with 40 automatic detectors or fewer', 'An in-depth investigation'],
                     ],
                 },
             },
             {
                 title: 'What changed in the 2025 edition?',
                 paragraphs: [
-                    'If your current template still says BS 5839-1:2017, three things need changing. The panel clock and every type of signal to the ARC should now be checked at each visit. The false alarm rate should be worked out. And every agreed variation goes in the logbook, not only the "major" ones.',
+                    'If your current template still says BS 5839-1:2017, three things need changing. The panel clock and every type of signal to the ARC should now be checked at each visit. The false alarm rate should be worked out. And every agreed variation goes on the certificate and in the logbook, not only the "major" ones.',
                 ],
             },
         ],
@@ -75,6 +76,7 @@ export const templates: ITemplate[] = [
             label: 'See the fire alarm certificate software',
         },
         related: [
+            { label: 'False alarm rate calculator', href: '/tools/fire-alarm-false-alarm-rate-calculator' },
             { label: 'Fire alarm certificates explained: which one do you need?', href: '/blog/fire-alarm-certificates-bs-5839-1' },
             { label: 'What changed for servicing in BS 5839-1:2025', href: '/blog/fire-alarm-servicing-bs-5839-1-2025' },
             { label: 'Emergency lighting test certificate template', href: '/templates/emergency-lighting-test-certificate' },
@@ -90,7 +92,7 @@ export const templates: ITemplate[] = [
             { label: 'FIA: Guide to the changes in BS 5839-1:2025', href: 'https://www.fia.uk.com/static/10e3c380-28c0-499b-887aafd51d12eff6/Guide-to-the-changes-in-BS-5839-1-2025.pdf' },
             { label: 'Regulatory Reform (Fire Safety) Order 2005, article 17', href: 'https://www.legislation.gov.uk/uksi/2005/1541/article/17' },
         ],
-        updated: '2026-12-23',
+        updated: '2026-12-25',
     },
     {
         slug: 'aov-smoke-control-service-certificate',

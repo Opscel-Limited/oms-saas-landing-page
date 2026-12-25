@@ -2,6 +2,7 @@
 title: "Fire Alarm Servicing Under BS 5839-1:2025: What Changed"
 description: "How often a fire alarm should be serviced under BS 5839-1:2025, what every visit should now cover, and what the 2025 revision changed for service engineers."
 date: "2026-10-12"
+lastUpdated: "2026-12-25"
 author: "opscel"
 tags: ["fire safety", "BS 5839", "fire alarm", "compliance", "guides"]
 heroImage: "/images/blog/fire-alarm-servicing-bs-5839-1-2025.webp"
@@ -50,7 +51,15 @@ Some checks only need doing once a year, and the 2025 revision adds to that list
 
 - **Remote indicators** should be checked for correct operation, so they haven't been obstructed or painted over. The standard also clarifies that their visual indication should be red.
 - **Smoke detectors in ventilation ducts** now get a functional test.
-- **Zone identification** shown on the CIE should be verified: the zone reported is the zone that was tested, and it matches the zone plan.
+- **Zone identification** shown on the CIE should match the zone plan.
+
+These sit on top of the main yearly checks, which can be split across your visits:
+
+- Test every manual call point, every automatic detector, and every sounder and visual alarm.
+- Test the cause and effect with at least one cause for each type of device, and log which one.
+- Check there's a zone plan at every panel, and that all panels show matching information.
+- Check the standby batteries still have enough capacity.
+- On radio systems, check the signal strengths and record them.
 
 Checking every text descriptor on an addressable system is **not** a routine service task. Keeping them accurate is the premises management's responsibility, and they should tell you about changes. The FIA suggests it might be prudent to confirm them periodically, for example every five years.
 
@@ -60,12 +69,16 @@ The 2025 revision adds a new Annex F that sets out the calculation:
 
 **False alarm rate = 100 × (number of false alarms ÷ number of automatic fire detectors)**
 
-Count the false alarms over the previous 12 months. The trigger points haven't changed, but they are now expressed against this rate:
+Count the false alarms from automatic detectors over the previous 12 months. The standard's worked examples leave out false alarms from manual call points. Our free [false alarm rate calculator](/tools/fire-alarm-false-alarm-rate-calculator) does the sum and tells you what's needed.
 
-| Rate over the last 12 months | What's recommended |
+| What happened | What's recommended |
 |---|---|
-| More than **4** false alarms per 100 detectors | A preliminary investigation |
-| More than **5** false alarms per 100 detectors, on a system with more than 40 automatic detectors | An in-depth investigation |
+| Any false alarm | A review at the service visit |
+| A rate of more than **4** per 100 detectors | A preliminary investigation |
+| More than one false alarm from the same device since the last visit | A preliminary investigation |
+| More than ten false alarms since the last visit, a cause that keeps coming back, or more than two unwanted signals to the fire service in 12 months | A preliminary investigation |
+| On a system with **more than 40** automatic detectors: a rate of more than **5**, or more than two false alarms from one device in 12 months | An in-depth investigation |
+| On a system with **40 or fewer** automatic detectors: more than two false alarms in 12 months | An in-depth investigation |
 
 A worked example: a system with 150 automatic detectors had 7 false alarms in the last year. That is 100 × 7 ÷ 150 = **4.7 per 100 detectors**, so a preliminary investigation is due, but not yet an in-depth one.
 
@@ -75,14 +88,14 @@ The revision also says **every** false alarm should be investigated by the user,
 
 Two changes affect work you might previously have treated as routine:
 
-1. **Firmware updates are modifications.** The 2025 revision clarifies that updating the firmware of a CIE is a modification, and a certificate is required. The certificate itself is now an **extension or modification certificate**, in a new Section 7 of the standard.
+1. **Firmware updates are modifications.** The 2025 revision clarifies that updating the firmware of a CIE is a modification, and a certificate is required. Other parts of the system should then be tested at random on site, typically within one to seven days. The certificate itself is now an **extension or modification certificate**, in a new Section 7 of the standard.
 2. **Redundant devices go, or are labelled.** Where a modification leaves existing equipment out of use, the redundant devices should be removed where practicable, or clearly identified as no longer in use.
 
 The new section also accepts a reality of extension work: the new work should comply with the current standard, even if the overall system it joins does not.
 
 ## What changed for variations and the logbook?
 
-Under the 2017 edition, only "major" variations had to be recorded, and "major" was never defined. Now **all** agreed variations should be recorded in the system logbook, and all variations need justification, especially those proposed at installation or commissioning.
+Under the 2017 edition, only "major" variations had to be recorded, and "major" was never defined. Now **all** agreed variations should be listed on the certificate and recorded in the system logbook, and all variations need justification, especially those proposed at installation or commissioning.
 
 Some departures are no longer acceptable as variations at all:
 
@@ -93,9 +106,9 @@ If you inherit a system with either of these written down as an agreed variation
 
 ## Do existing systems need upgrading?
 
-Mostly, no. The headline design change is that **heat detectors are no longer permitted in rooms where people sleep** in Category L2 systems, and shouldn't be used there in L3 systems either. Sleeping rooms are now treated as high-risk rooms needing earlier warning. Stairway lobbies, previously excludable as low risk, now need automatic detection too.
+Mostly, no. The headline design change is about **rooms where people sleep**. The standard now prefers other types of detector there, such as smoke or multi-sensor, because a heat detector takes longer to react. Stairway lobbies, previously excludable as low risk, now need automatic detection too.
 
-These recommendations are **not retrospective**. An existing system doesn't need changing unless it undergoes new works, such as a system upgrade. That makes them a quoting matter rather than a servicing one: when you price an upgrade or extension, the sleeping-room and stairway-lobby recommendations apply to the new work.
+These recommendations are **not retrospective**. Heat detectors already in bedrooms can stay until the system is extended, or largely or completely replaced. That makes them a quoting matter rather than a servicing one: when you price an upgrade or extension, the sleeping-room and stairway-lobby recommendations apply to the new work.
 
 ## What changed for alarm transmission to the ARC?
 
@@ -121,9 +134,9 @@ Opscel's [fire alarm certificates](/fire-alarm-certificate-software) are built o
 | How often should a fire alarm be serviced? | Approximately every six months, by a competent person |
 | How late can a service be? | Any time between five and seven months after the previous one is acceptable |
 | What's new at every visit? | Check the panel clock, confirm each ARC signal, keep disablements minimal, calculate the false alarm rate |
-| What's the false alarm trigger? | Over 4 per 100 detectors a year: preliminary investigation. Over 5, on systems with more than 40 detectors: in-depth |
+| What's the false alarm trigger? | Over 4 per 100 detectors a year: preliminary investigation. In-depth: over 5 on systems with more than 40 detectors, or more than two false alarms a year on smaller ones |
 | Is a firmware update a modification? | Yes, and it needs an extension or modification certificate |
 | Which variations go in the logbook? | All of them, not just "major" ones |
-| Must existing systems lose heat detectors in bedrooms? | No, the change isn't retrospective. It applies when the system has new works |
+| Must existing systems lose heat detectors in bedrooms? | No, the change isn't retrospective. It applies when the system is extended or largely replaced |
 
-*This guide summarises the changes as set out in the Fire Industry Association's guide to BS 5839-1:2025. Always work to the standard itself.*
+*This guide summarises BS 5839-1:2025 and the [Fire Industry Association's guide to the changes](https://www.fia.uk.com/static/10e3c380-28c0-499b-887aafd51d12eff6/Guide-to-the-changes-in-BS-5839-1-2025.pdf). Checked against the standard in December 2026. Always work to the standard itself.*

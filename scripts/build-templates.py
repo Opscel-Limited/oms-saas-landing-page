@@ -213,31 +213,41 @@ d.row(['Extent of the system covered', 'Date of previous service'])
 d.row(['Automatic detectors on system', 'Devices tested this visit', 'ARC name and reference'])
 d.section('Checked at every visit')
 d.checks([
-    'Logbook examined and any outstanding actions dealt with',
-    'Site checked for changes in layout, use or decoration that affect the system',
-    'Detectors and call points tested, and the panel responded correctly',
-    'Sounders and visual alarm devices operate correctly',
+    'Logbook examined and any outstanding faults dealt with or reported',
+    'Site checked for changes in layout or use that affect call points, detectors or alarms',
+    'At least one detector or call point tested on each circuit, and recorded in the logbook',
     'Panel controls, indicators and fault indications operate correctly',
     'Panel clock checked and adjusted',
-    'Standby batteries and charger checked; system operates with the mains removed',
+    'Battery charge voltage in range, and batteries load tested with the mains off',
     'Every signal type sent to the ARC and confirmed as received',
-    'Interfaces and cause and effect operate as designed (where fitted)',
-    'Areas affected by any disablement reported to the premises, and disablements removed',
+    'Links to other systems, such as door releases and plant shutdown, tested (where fitted)',
+    'Printer, radio and other checks the manufacturer recommends (where fitted)',
+    'Disablements kept to a minimum, reported to the premises, and removed',
+    'Work done and faults found entered in the system logbook',
 ])
-d.section('Added at the 12-monthly visit')
+d.section('Yearly checks (these can be split across visits)')
 d.checks([
-    'Remote indicators operate and are not obstructed or painted over',
-    'Smoke detectors in ventilation ducts functionally tested',
-    'Zone shown on the panel matches the zone tested and the zone plan',
+    'Every manual call point tested',
+    'Every automatic detector looked at for damage or paint, and functionally tested',
+    'Every sounder and visual alarm operates; visual alarms are clean and can be seen',
+    'Detector and remote indicator lights work and can be seen',
+    'Smoke detectors in ventilation ducts tested to the manufacturer\'s instructions',
+    'Cause and effect tested with at least one cause for each type of device, and logged',
+    'All panels and repeaters show matching information',
+    'Standby battery capacity is still enough for the system',
+    'Zone plan at every panel, and its zones match those shown on the panel',
+    'Radio signal strengths in range and recorded (where fitted)',
+    'Cable fixings that can be reached are secure and undamaged',
 ])
-d.section('False alarms in the last 12 months', 110)
+d.section('False alarms in the last 12 months', 130)
 d.row(['Number of false alarms', 'Rate per 100 detectors', 'Investigation needed?'])
-d.text('Rate = 100 x false alarms / automatic detectors. Above 4: preliminary investigation. Above 5, on systems with more than 40 '
-       'automatic detectors: in-depth investigation.')
+d.text('Rate = 100 x false alarms from detectors / automatic detectors. Not applicable if there are no automatic detectors. Above 4: preliminary '
+       'investigation. In-depth investigation: above 5 with more than 40 detectors, or more than two false alarms with 40 or fewer. '
+       'Check the other triggers free at opscel.com/tools/fire-alarm-false-alarm-rate-calculator')
 d.section('Result')
 d.row(['Overall result', 'Next service due (about six months)'])
 d.row(['Faults found and action needed'], h=48, multi=True)
-d.row(['Variations from BS 5839-1:2025 (record all of them in the logbook)'], h=34, multi=True)
+d.row(['Variations from BS 5839-1:2025 (record them all in the logbook too)'], h=34, multi=True)
 d.sign('I confirm that the fire alarm system described above has been inspected and serviced in line with the recommendations of '
        'BS 5839-1:2025, except for any variations listed. My liability is limited to the system described above.')
 
