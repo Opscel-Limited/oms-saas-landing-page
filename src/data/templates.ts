@@ -356,6 +356,76 @@ export const templates: ITemplate[] = [
         updated: '2026-12-23',
     },
     {
+        slug: 'minor-works-certificate',
+        name: 'Minor Works certificate template',
+        metaTitle: 'Minor Works Certificate Template (Free PDF, BS 7671)',
+        metaDescription: 'Free fillable Minor Works certificate for BS 7671:2018+A4:2026, with AFDD and SPD checks, test results and notes for the customer. No email needed.',
+        intro: 'This is a free, fillable PDF for a Minor Electrical Installation Works Certificate (MEIWC) to BS 7671:2018+A4:2026. Use it when you add to or alter an existing circuit, such as an extra socket or light. Download it, fill it in on screen or print it. No email needed.',
+        file: '/templates/minor-works-certificate.pdf',
+        standard: 'BS 7671:2018+A4:2026',
+        parts: [
+            { title: 'The job', body: 'Who it was for, where, what you did and when you finished. Say if anything departs from BS 7671.' },
+            { title: 'The existing installation', body: 'Write down any defects you saw, even if they weren\'t part of your job.' },
+            { title: 'Earthing and bonding', body: 'The earthing system, the loop impedance at the board (Zdb), and whether the earthing and main bonding are adequate.' },
+            { title: 'The circuit', body: 'Board, circuit number, cable sizes, and the fuse or breaker. Add the RCD, AFDD and SPD if there are any.' },
+            { title: 'Test results', body: 'Continuity, insulation resistance, polarity, Zs and RCD time for the circuit you changed.' },
+            { title: 'Declaration and customer notes', body: 'Sign it, then give the customer the certificate with the notes on page 2.' },
+        ],
+        sections: [
+            {
+                title: 'When can you use a Minor Works certificate?',
+                paragraphs: ['When you add to or alter an existing circuit and don\'t install a new one. If you put in a new circuit or change the consumer unit, you need an Electrical Installation Certificate (EIC), however small the job.'],
+                table: {
+                    head: ['Job', 'Certificate'],
+                    rows: [
+                        ['Extra socket on an existing circuit', 'Minor Works'],
+                        ['Add a light, or move a light switch', 'Minor Works'],
+                        ['Replace a damaged socket or light fitting', 'Minor Works can be used'],
+                        ['New circuit for a shower or EV charger', 'EIC'],
+                        ['New consumer unit or distribution board', 'EIC'],
+                        ['Check an installation you haven\'t worked on', 'EICR'],
+                    ],
+                },
+            },
+            {
+                title: 'Do you need one for each circuit?',
+                paragraphs: ['Yes. If you add sockets to two circuits, that is two certificates. Each one has room for one circuit\'s details and test results.'],
+            },
+            {
+                title: 'What if the earthing or bonding isn\'t good enough?',
+                paragraphs: ['Sort it out before you add to the circuit. The certificate asks you to confirm that the earthing and main bonding are adequate, because your new work relies on them. If you see other defects that don\'t affect your work, write them in the comments and tell the customer.'],
+            },
+            {
+                title: 'Which edition should the form name?',
+                paragraphs: ['BS 7671:2018+A4:2026. The edition before it was withdrawn on 15 October 2026, so check your old forms. The current IET form is dated 15 April 2026 and lists TN-C-S (PNB) earthing, AFDDs and SPDs, and so does this one.'],
+            },
+        ],
+        product: {
+            title: 'Finish the certificate before you leave site',
+            body: 'In Opscel, electricians fill in the Minor Works certificate on their phone, with or without signal. The customer and address come from the job. It can\'t be issued with insulation resistance under 1 megohm, incorrect polarity or a missing signature, so you find out while you can still fix it.',
+            href: '/job-management-software-electrical-contractors',
+            label: 'See Opscel for electrical contractors',
+        },
+        related: [
+            { label: 'EIC, EICR or Minor Works: which one do you need?', href: '/blog/eic-vs-eicr-vs-minor-works-certificate' },
+            { label: 'BS 7671 Amendment 4: what changed', href: '/blog/bs-7671-amendment-4-2026-changes' },
+            { label: 'Free EICR template', href: '/templates/eicr' },
+        ],
+        faqs: [
+            { question: 'Is this the official IET model form?', answer: 'No. It is our own layout, covering what the IET\'s Amendment 4 form records. The IET publishes its own forms free of charge, and lets contractors copy them for their own work. Check this one against your copy of BS 7671 and your scheme\'s rules before you use it.' },
+            { question: 'Who can sign a Minor Works certificate?', answer: 'The person authorised by the company that did the work. One signature covers the design, installation, inspection and testing. If you belong to a scheme such as NICEIC or NAPIT, check whether it asks you to use its own forms.' },
+            { question: 'Do I still need to test if it is only one socket?', answer: 'Yes. The IET says appropriate inspection and testing should always be carried out, however small the work.' },
+            { question: 'Is a Minor Works certificate the same as Part P?', answer: 'No. The certificate records that the work meets BS 7671. Part P is part of the Building Regulations in England, and some work in homes must also be notified. Most changes to an existing circuit don\'t need notifying unless they are close to a bath or shower.' },
+            { question: 'Can I use it for repairs after an EICR?', answer: 'Yes, if the repair is an addition or alteration to an existing circuit. If it needs a new circuit or a new consumer unit, use an EIC. Don\'t reissue the EICR.' },
+        ],
+        sources: [
+            { label: 'IET: BS 7671:2018+A4:2026 model form for minor works, with notes (PDF)', href: 'https://electrical.theiet.org/media/f0hlqxq1/bs7671_meiwc_a4.pdf' },
+            { label: 'IET: Amendment 4 to BS 7671', href: 'https://electrical.theiet.org/guidance-and-codes-of-practice/publications-by-category/amendment-42026-to-bs-76712018-iet-wiring-regulations/' },
+            { label: 'GOV.UK: Approved Document P, electrical safety in dwellings', href: 'https://www.gov.uk/government/publications/electrical-safety-approved-document-p' },
+        ],
+        updated: '2026-12-26',
+    },
+    {
         slug: 'pat-testing-register',
         name: 'PAT testing register template',
         metaTitle: 'PAT Testing Register Template (Free PDF)',
