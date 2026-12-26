@@ -229,9 +229,9 @@ export const extinguisherPage: ISoftwarePage = {
 
 export const electricalPage: ISoftwarePage = {
     path: '/job-management-software-electrical-contractors',
-    metaTitle: 'Electrical Contractor Software UK: Jobs and Certs',
-    metaDescription: 'Jobs, EICRs, EICs, Minor Works, quotes and invoices in one system for UK electrical contractors. BS 7671 certificates filled in on site. Free 30-day trial.',
-    title: 'Job management software for UK electrical contractors',
+    metaTitle: 'Electrical Job Management Software for UK Electricians',
+    metaDescription: 'Job management software for UK electricians and electrical contractors: scheduling, EICRs, EICs, quotes and invoices in one place. Free 30-day trial.',
+    title: 'Job management software for UK electricians and electrical contractors',
     intro: 'Opscel runs the job from quote to paid: the visit, the BS 7671 certificate, the remedial work and the invoice. Electricians use their phones, and the office stops typing things in twice.',
     hero: {
         image: { src: '/images/blog/electrician-eicr-phone.webp', alt: 'An electrician filling in an EICR on a phone' },
@@ -268,6 +268,10 @@ export const electricalPage: ISoftwarePage = {
     template: { title: 'Only need a blank EICR?', body: 'Download our free fillable EICR for BS 7671 Amendment 4. No email needed.', href: '/templates/eicr', link: 'Get the template' },
     faqs: [
         { question: 'How much does it cost?', answer: 'Starter is £49 a month plus VAT for 1 user, Team is £99 for 3 and Business is £149 for 5. Each extra user is £29 a month. Every certificate type is on every plan.' },
+        { question: 'Can I schedule and dispatch electricians with it?', answer: 'Yes. Put the job on the planner and drag it onto the electrician\'s day. It appears on their phone, and you can send their jobs to Google Calendar or Outlook too.' },
+        { question: 'Does it suit a one-person electrical business?', answer: 'Yes. The Starter plan includes 1 user, with unlimited jobs and customers and every certificate type. You can add people or move up a plan later.' },
+        { question: 'Does it check my test results?', answer: 'It helps you check them. Enter a Zs reading and Opscel looks up the maximum for that breaker or RCBO in BS 7671 and shows whether you are within the limit. An EIC can\'t be issued with incorrect polarity, an unfinished schedule or a missing signature.' },
+        { question: 'Can I bring my customers and jobs from another system?', answer: 'Yes. You can import customers, sites, assets, products and past jobs from a spreadsheet or CSV file. Opscel matches the columns and flags duplicates before anything is saved.' },
         { question: 'Are the certificates up to date with Amendment 4?', answer: 'Yes. The EIC, EICR and Minor Works certificates follow BS 7671:2018+A4:2026.' },
         { question: 'Does it work without signal?', answer: 'Yes. Electricians can open jobs, fill in forms and take photos with no signal, and it sends when the phone is back online.' },
         { question: 'Does it work with Xero and QuickBooks?', answer: 'Yes, on the Team and Business plans. You post an invoice in one click and the payment status comes back.' },
