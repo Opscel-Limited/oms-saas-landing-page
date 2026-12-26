@@ -21,7 +21,7 @@ import BlogProductCard from '@/components/blog/BlogProductCard';
 import BlogTemplateCard from '@/components/blog/BlogTemplateCard';
 import EicrCodeLookup from '@/components/blog/EicrCodeLookup';
 import ActivityFeed from '@/components/ActivityFeed';
-import { tradeOf, TRADE_LABEL, TRADE_CHIP, pitchFor, ELECTRICAL_FEED } from '@/lib/blogTrade';
+import { tradeOf, TRADE_LABEL, TRADE_CHIP, pitchFor, ELECTRICAL_FEED, TRADE_PAGE } from '@/lib/blogTrade';
 import { templateForPost } from '@/lib/blogTemplates';
 
 // Tables in posts are GitHub-style Markdown, which MDX only draws with this plugin.
@@ -113,6 +113,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     const related = getRelatedPosts(meta.slug, meta.tags);
     const trade = tradeOf(meta);
     const pitch = pitchFor(trade, meta.cta?.href);
+    const tradePage = TRADE_PAGE[trade];
     const template = templateForPost(meta.slug);
     const [firstPart, restPart] = splitForCard(content);
     const formattedUpdated = meta.lastUpdated
@@ -247,6 +248,17 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                                     >
                                         Book a demo
                                     </BlogCtaLink>
+                                    {tradePage && (
+                                        <BlogCtaLink
+                                            href={tradePage.href}
+                                            post={meta.slug}
+                                            cta="feature"
+                                            placement="sidebar"
+                                            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-secondary hover:underline"
+                                        >
+                                            {tradePage.label}
+                                        </BlogCtaLink>
+                                    )}
                                 </div>
                             </div>
                         </aside>

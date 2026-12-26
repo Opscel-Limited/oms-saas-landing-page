@@ -46,6 +46,12 @@ const FRA_PITCH = { title: 'Writing fire risk assessments every week?', line: 'A
 export const pitchFor = (trade: BlogTrade, featureHref?: string) =>
     featureHref === '/features/fire-risk-assessments' && trade === 'fire' ? FRA_PITCH : TRADE_PITCH[trade];
 
+/** The software page for each trade, linked from the sidebar of its posts. */
+export const TRADE_PAGE: Partial<Record<BlogTrade, { href: string; label: string }>> = {
+    fire: { href: '/job-management-software-fire-safety-contractors', label: 'Fire safety job management software' },
+    electrical: { href: '/job-management-software-electrical-contractors', label: 'Electrical job management software' },
+};
+
 /** End-of-post activity feed for electrical posts (example data); others use the default fire job. */
 export const ELECTRICAL_FEED: IFeedEvent[] = [
     { title: 'Quote Q-2210 accepted online', meta: '14 Elm Road · consumer unit upgrade', time: '09:12', tone: 'green' },
