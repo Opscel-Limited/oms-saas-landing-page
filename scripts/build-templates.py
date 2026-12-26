@@ -443,6 +443,56 @@ d.table(['No.', 'Ring r1 ohms', 'Ring rn ohms', 'Ring r2 ohms', 'R1+R2 ohms', 'R
 d.row(['Test instruments used, with serial or asset numbers', 'Tested by', 'Signature', 'Date'])
 d.c.save()
 
+# Own layout and wording. The IET publishes its own model form, which contractors may copy for their own work only.
+d = Doc('minor-works-certificate', 'Minor Electrical Installation Works Certificate', 'Addition or alteration to one existing circuit, to BS 7671:2018+A4:2026')
+d.text('Use one certificate for each circuit you worked on. Do not use it for a new circuit or a consumer unit change: those need an '
+       'Electrical Installation Certificate (EIC).')
+d.section('The job')
+d.row(['Client', 'Certificate number', 'Date work finished'])
+d.row(['Address or location of the work'])
+d.row(['What you did'], h=44, multi=True)
+d.row(['Departures from BS 7671, or exceptions to the 30 mA RCD rule for sockets (write None if there are none)'], h=30, multi=True)
+d.row(['Risk assessment attached?', 'Its reference or title'], picks={'Risk assessment attached?': ['Yes', 'Not needed']})
+d.row(['Comments on the existing installation, including any defects you saw'], h=44, multi=True)
+d.section('Earthing and bonding')
+d.row(['Earthing system', 'Zdb at the board (ohms)', 'Earthing conductor adequate?', 'Main bonding adequate?'],
+      picks={'Earthing system': ['TN-S', 'TN-C-S (PME)', 'TN-C-S (PNB)', 'TN-C', 'TT', 'IT'], 'Earthing conductor adequate?': YN,
+             'Main bonding adequate?': YN})
+d.row(['Main bonding connected to (water, gas, oil, structural steel, other)'])
+d.section('The circuit')
+d.row(['Board reference', 'Board location and type', 'Circuit number', 'Circuit description'])
+d.row(['Reference method', 'Live conductor size (mm\u00b2)', 'CPC size (mm\u00b2)'])
+d.row(['Fuse or breaker: BS (EN)', 'Type', 'Rating (A)', 'Breaking capacity (kA)'])
+d.row(['RCD: BS (EN)', 'Type', 'Rating (A)', 'Residual current (mA)', 'Time delay (ms)'])
+d.row(['AFDD: BS (EN)', 'AFDD rating (A)', 'SPD: BS (EN)', 'SPD type'])
+d.turn(False)
+d.section('Test results')
+d.text('Test the whole circuit you changed, not only the new part. Write N/A for anything that does not apply.')
+d.row(['R1+R2 (ohms)', 'or R2 (ohms)', 'Ring r1 (ohms)', 'Ring rn (ohms)', 'Ring r2 (ohms)'])
+d.row(['Insulation test voltage (V)', 'Live to live (megohms)', 'Live to earth (megohms)', 'Polarity correct?'], picks={'Polarity correct?': YN})
+d.row(['Highest measured Zs (ohms)', 'Highest Zs allowed (ohms)', 'RCD time at rated current (ms)'])
+YNA = ['Yes', 'No', 'N/A']
+d.row(['RCD test button works?', 'AFDD test button works?', 'SPD shows it is working?'],
+      picks={k: YNA for k in ('RCD test button works?', 'AFDD test button works?', 'SPD shows it is working?')})
+d.row(['Test instruments used, with serial numbers'])
+d.section('Declaration', 190)
+d.text('I confirm that this work does not make the existing installation less safe. It was designed, installed, inspected and tested to '
+       'BS 7671:2018+A4:2026 and, as far as I know, met that standard when I inspected it, except for anything listed under The job.')
+d.row(['Name', 'Position', 'Company'])
+d.row(['Company address', 'Scheme and registration number (if any)'])
+d.row(['Signature', 'Date'], h=30)
+d.section('Notes for the customer', 170)
+for note in (
+    'Keep this certificate somewhere safe, and show it to anyone who works on the electrics later. If you do not own the property, pass a copy to the owner.',
+    'It covers only the work described on page 1. It is not a report on the rest of the electrics.',
+    'If you have an RCD, press its test button every six months. The power should go off. Then switch it back on. If the power stays on, call an electrician.',
+    'If you have an arc fault device (AFDD) with a test button, press it every six months too, unless its instructions say otherwise.',
+    'If you have a surge protector (SPD), look at its indicator now and then. If it shows a fault, call an electrician.',
+    'The whole installation still needs checking from time to time by someone competent.',
+):
+    d.text(note)
+d.c.save()
+
 # One visit per register. No pass limits are printed: they depend on the appliance, its lead and the test used.
 d = Doc('pat-testing-register', 'PAT Testing Register', 'Portable appliance inspection and test record. One register for each visit.')
 d.section('Site and visit')
