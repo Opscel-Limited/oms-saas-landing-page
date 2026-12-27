@@ -19,6 +19,7 @@ import ReadingProgress from '@/components/blog/ReadingProgress';
 import BlogToc from '@/components/blog/BlogToc';
 import BlogProductCard from '@/components/blog/BlogProductCard';
 import BlogTemplateCard from '@/components/blog/BlogTemplateCard';
+import CertificatePicker from '@/components/blog/CertificatePicker';
 import EicrCodeLookup from '@/components/blog/EicrCodeLookup';
 import ActivityFeed from '@/components/ActivityFeed';
 import { tradeOf, TRADE_LABEL, TRADE_CHIP, pitchFor, ELECTRICAL_FEED, TRADE_PAGE } from '@/lib/blogTrade';
@@ -122,6 +123,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
     // Links are tracked as blog CTAs; H2/H3 get the ids the "On this page" list links to.
     const mdxComponents = {
+        CertificatePicker,
         EicrCodeLookup,
         a: ({ href = '', children, ...rest }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
             <BlogCtaLink {...rest} href={href} post={meta.slug} cta="link" placement="inline">
