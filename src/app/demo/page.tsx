@@ -11,7 +11,7 @@ import { ctaLinks } from '@/data/cta';
 
 export const metadata: Metadata = {
     title: 'Book a demo | Opscel',
-    description: 'A 30-minute call with Opscel’s founder: see how fire safety and electrical contractors finish certificates on site, invoice the same day and stop doing paperwork at night.',
+    description: 'A 30-minute call with Opscel’s founder: see how fire safety and electrical contractors finish certificates on site and invoice the same day.',
     alternates: { canonical: '/demo' },
 };
 

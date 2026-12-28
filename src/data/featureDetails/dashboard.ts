@@ -5,6 +5,7 @@ export const dashboardDetail: IFeatureDetail = {
     title: 'Your Business at a Glance. Finally.',
     subtitle: 'Opscel Dashboard',
     heroDescription: 'See what needs attention, who\'s available, and what\'s converting—all before your first coffee gets cold. Every other system shows you numbers. Opscel shows you what to do next.',
+    metaDescription: 'See what needs attention, who\'s available and what\'s converting, all before your first coffee gets cold. Opscel shows you what to do next.',
     iconId: 'icon-activity-log',
     screenshotImage: '/images/ui/09-screen.png',
 

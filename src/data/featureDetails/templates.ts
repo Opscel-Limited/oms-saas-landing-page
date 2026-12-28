@@ -5,6 +5,7 @@ export const templatesDetail: IFeatureDetail = {
     title: 'Your Brand, Your Way. Every Time.',
     subtitle: 'Opscel Templates & Branding',
     heroDescription: 'Generic certificates with "Your Company Here" placeholders look unprofessional. Opscel lets you upload your logo, set brand colors, and customize a footer—so every certificate, quote, and invoice looks like it came from your business, not a template factory.',
+    metaDescription: 'Upload your logo, set brand colours and add a footer, so every certificate, quote and invoice from Opscel looks like it came from your business.',
     iconId: 'icon-compliance-shield',
 
     featureHighlights: [
