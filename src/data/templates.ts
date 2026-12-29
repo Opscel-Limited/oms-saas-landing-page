@@ -190,7 +190,7 @@ export const templates: ITemplate[] = [
         sections: [
             {
                 title: 'How often is emergency lighting tested?',
-                paragraphs: ['There are two routine tests. Record both, even when everything passes.'],
+                paragraphs: ['There are two routine tests. Record both, even when everything passes. The light levels should also be measured at least every five years.'],
                 table: {
                     head: ['Test', 'How often', 'What it proves'],
                     rows: [
@@ -224,26 +224,29 @@ export const templates: ITemplate[] = [
             { question: 'Is this the official BS 5266-1 certificate?', answer: 'No. It is our own layout for a routine test. Check it against your copy of the standard and your certification body\'s rules before you use it.' },
             { question: 'Can I use it for a new emergency lighting system?', answer: 'No. A new system needs its own completion certificate covering design, installation and verification. This one is for testing a system that is already in use.' },
             { question: 'Who can carry out the annual test?', answer: 'A competent person. It is usually a contractor, and it is often done on the same visit as a fire alarm service.' },
+            { question: 'What is the five-year check?', answer: 'The current standards also call for light levels to be measured with a light meter at least every five years. This form doesn\'t cover that, so record the readings separately.' },
             { question: 'Is BS 5266-1:2016 still current?', answer: 'No. BS 5266-1:2025 replaced it in October 2025. If your forms still say 2016, update them.' },
         ],
         sources: [
             { label: 'BSI: BS 5266-1:2025', href: 'https://knowledge.bsigroup.com/products/emergency-lighting-emergency-lighting-of-premises-code-of-practice' },
+            { label: 'ECA: changes to the emergency lighting standards, October 2025', href: 'https://www.eca.co.uk/news/2025/oct/significant-changes-to-emergency-lighting-standards-strengthen-building-safety' },
             { label: 'Regulatory Reform (Fire Safety) Order 2005, article 17', href: 'https://www.legislation.gov.uk/uksi/2005/1541/article/17' },
         ],
-        updated: '2026-12-23',
+        updated: '2026-12-29',
     },
     {
         slug: 'emergency-lighting-log-book',
         name: 'Emergency lighting log book template',
         metaTitle: 'Emergency Lighting Log Book Template (Free PDF)',
         metaDescription: 'Free fillable emergency lighting log book: 12 monthly tests, the annual three-hour test, faults and repairs. For BS 5266-1:2025. No email needed.',
-        intro: 'This is a free, fillable PDF log book for one year of emergency lighting tests. It has a row for each monthly test, a section for the annual full-duration test, and space for faults, repairs and changes. Download it, fill it in on screen or print it. No email needed.',
+        intro: 'This is a free, fillable PDF log book for one year of emergency lighting tests. It has a row for each monthly test, sections for the annual full-duration test and the five-year light level check, and space for faults, repairs and changes. Download it, fill it in on screen or print it. No email needed.',
         file: '/templates/emergency-lighting-log-book.pdf',
         standard: 'BS 5266-1:2025',
         parts: [
             { title: 'Premises and system', body: 'The building, who is responsible for it, how many fittings there are and where the test switches are.' },
             { title: 'Monthly tests', body: 'Twelve rows. Write the date, whether every fitting came on, whether they are charging again, and who did it.' },
             { title: 'Annual full-duration test', body: 'The start and finish time, any fittings that failed and the certificate number.' },
+            { title: 'Light level check', body: 'When the light levels were last measured, who did it and when the next check is due. It is needed at least every five years.' },
             { title: 'Faults and repairs', body: 'What failed, what was done and the date it was fixed.' },
             { title: 'Changes to the system', body: 'Fittings added, moved or replaced during the year.' },
         ],
@@ -278,13 +281,15 @@ export const templates: ITemplate[] = [
         faqs: [
             { question: 'Can building staff do the monthly test?', answer: 'Yes, if they have been shown how. The annual full-duration test is usually done by a contractor.' },
             { question: 'Do I need one log book for each building?', answer: 'It is simplest that way. Use one for each building and start a new one each year. Keep the old ones as your record.' },
+            { question: 'What is the five-year check?', answer: 'The current standards also call for light levels to be measured with a light meter at least every five years. There is a space in the log book for the date it was last done and when it is next due.' },
             { question: 'What if we have an automatic test system?', answer: 'It runs the tests for you, but someone still has to look at the results, deal with any faults and keep the record.' },
         ],
         sources: [
             { label: 'BSI: BS 5266-1:2025', href: 'https://knowledge.bsigroup.com/products/emergency-lighting-emergency-lighting-of-premises-code-of-practice' },
+            { label: 'ECA: changes to the emergency lighting standards, October 2025', href: 'https://www.eca.co.uk/news/2025/oct/significant-changes-to-emergency-lighting-standards-strengthen-building-safety' },
             { label: 'Regulatory Reform (Fire Safety) Order 2005, article 17', href: 'https://www.legislation.gov.uk/uksi/2005/1541/article/17' },
         ],
-        updated: '2026-12-23',
+        updated: '2026-12-29',
     },
     {
         slug: 'eicr',
