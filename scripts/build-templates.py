@@ -118,8 +118,8 @@ class Doc:
             self.y -= h
         self.y -= 10
 
-    def table(self, heads, widths, rows, h=19, head_h=24, picks={}, multi=()):
-        # Widths are shares of the page width; every cell is fillable.
+    def table(self, heads, widths, rows, h=19, head_h=24, picks={}, multi=(), numbered=False):
+        # Widths are shares of the page width; every cell is fillable, except a numbered first column.
         c, total = self.c, sum(widths)
         ws = [self.cw * w / total for w in widths]
 
@@ -141,8 +141,12 @@ class Doc:
             if self.page != page:
                 head()
             x = M
-            for label, w in zip(heads, ws):
-                if label in picks:
+            for i, (label, w) in enumerate(zip(heads, ws)):
+                if numbered and i == 0:
+                    c.setFont('Helvetica', 9)
+                    c.setFillColor(MUTED)
+                    c.drawString(x + 2, self.y - h / 2 - 3, str(r + 1))
+                elif label in picks:
                     self.choice(f'{label}, row {r + 1}', picks[label], x, self.y - h, w, h)
                 else:
                     self.field(f'{label}, row {r + 1}', x, self.y - h, w, h, label in multi)
@@ -307,6 +311,62 @@ d.section('Faults and repairs', 160)
 d.table(['Date', 'Fitting and location', 'Fault', 'Action taken', 'Fixed on'], [2, 3, 3, 3, 2], 12, h=21)
 d.section('Changes to the system', 150)
 d.table(['Date', 'What changed', 'Done by'], [2, 6, 3], 5, h=21)
+d.c.save()
+
+# Own layout: Annex H of BS 5839-1 prints a model logbook, which is BSI copyright. This holds what clause 48 lists.
+d = Doc('fire-alarm-log-book', 'Fire Alarm Log Book', 'One year of tests, alarms, faults and visits. BS 5839-1:2025')
+d.section('Premises')
+d.row(['Premises name', 'Log book covers (from and to)'])
+d.row(['Address and postcode', 'Person in charge of the fire alarm'])
+d.row(['Stand-in when they are away', 'Weekly test day and time'])
+d.section('System')
+d.row(['Panel (make, model, location)', 'System category (L1 to L5, M, P1, P2)'])
+d.row(['Number of call points', 'Number of automatic detectors', 'Date of handover'])
+d.section('Who to call')
+d.row(['Fire alarm company', 'Phone, day and night', 'Contract ends'])
+d.row(['Alarm receiving centre (ARC), if any', 'ARC phone', 'Account or site number'])
+d.section('Service visits this year', 130)
+d.text('Plan a service about every six months. Keep the certificates with this log book.')
+d.table(['Date', 'Engineer and company', 'Certificate number', 'Faults left open', 'Next visit due'], [2, 4, 2.5, 3.5, 2], 4, h=21)
+d.section('How to do the weekly test')
+for step in (
+    '1. Look at the panel. If it shows a fault, write it under Faults.',
+    '2. If the alarm goes to an ARC, tell them you are about to test.',
+    '3. Set off one call point, a different one each week. Let the alarm sound for at least 5 seconds, and normally no more than 60.',
+    '4. Silence and reset. Ask the ARC if they received the signal, and tell them you have finished.',
+    '5. Fill in the row. Write down anyone who said the alarm was hard to hear.',
+    'If some staff are never in at test time, run an extra test at least once a month when they are.',
+):
+    d.text(step)
+d.section('Weekly tests', 200)
+d.table(['Week', 'Date', 'Time', 'Call point number and location', 'Alarm sounded?', 'ARC got it?', 'Problems', 'Initials'],
+        [0.9, 1.7, 1.2, 4.2, 1.5, 1.4, 3.8, 1.3], 52, h=20,
+        picks={'Alarm sounded?': ['Yes', 'No'], 'ARC got it?': ['Yes', 'No', 'N/A']}, numbered=True)
+d.section('Extra tests, such as for night staff', 130)
+d.table(['Date', 'Time', 'What was tested', 'Result', 'Initials'], [1.7, 1.2, 5, 4, 1.3], 12, h=20)
+d.turn(True)
+d.section('False alarms')
+d.text('Write down every one, even if you know the cause. Unwanted: something like steam, dust or cooking. Equipment: a fault in the system. '
+       'Good intent: someone honestly thought there was a fire. Malicious: someone set it off on purpose.')
+d.table(['Date', 'Time', 'Device and location', 'Cause, or what was going on nearby', 'Type', 'Fire service?', 'What was done about it', 'Initials'],
+        [1.5, 1.1, 3.3, 4.2, 1.8, 1.8, 4, 1.2], 13, h=24,
+        picks={'Type': ['Unwanted', 'Equipment', 'Good intent', 'Malicious', 'Not known'], 'Fire service?': ['Not called', 'Called', 'Attended']})
+d.row(['False alarms this year', 'Of those, from automatic detectors', 'Rate per 100 detectors'])
+d.text('Rate = 100 x false alarms from automatic detectors / number of automatic detectors. See what your rate means at '
+       'opscel.com/tools/fire-alarm-false-alarm-rate-calculator')
+d.section('Fires, drills and pre-alarms', 160)
+d.table(['Date', 'Time', 'What it was', 'Device and location', 'What happened and what was done', 'Initials'],
+        [1.5, 1.1, 1.8, 4, 7, 1.2], 16, h=24, picks={'What it was': ['Fire', 'Drill', 'Pre-alarm']})
+d.section('Faults and anything switched off', 160)
+d.table(['Date', 'Time', 'Fault, or what was switched off and why', 'Reported to', 'What was done', 'Fixed or back on', 'Initials'],
+        [1.5, 1.1, 5, 2.4, 4, 1.8, 1.2], 16, h=24)
+d.section('Repairs and other work', 160)
+d.table(['Date', 'Why they came', 'Work done', 'Still to do', 'Engineer and company', 'Certificate number'],
+        [1.5, 3, 4.6, 3, 3, 2], 16, h=24)
+d.section('Agreed variations from BS 5839-1', 160)
+d.text('A variation is a place where the system does not follow the standard and everyone has agreed that is acceptable. List them all, '
+       'and copy in any from the certificates.')
+d.table(['What is different', 'Clause', 'Why it is acceptable', 'Agreed by', 'Date'], [5, 1.4, 5, 3, 1.6], 15, h=24)
 d.c.save()
 
 # The EICR follows what BS 7671:2018+A4:2026 asks a condition report to cover, in Opscel's own layout and
