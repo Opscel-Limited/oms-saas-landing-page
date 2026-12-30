@@ -76,6 +76,7 @@ export const templates: ITemplate[] = [
             label: 'See the fire alarm certificate software',
         },
         related: [
+            { label: 'Fire alarm log book template', href: '/templates/fire-alarm-log-book' },
             { label: 'False alarm rate calculator', href: '/tools/fire-alarm-false-alarm-rate-calculator' },
             { label: 'Fire alarm certificates explained: which one do you need?', href: '/blog/fire-alarm-certificates-bs-5839-1' },
             { label: 'What changed for servicing in BS 5839-1:2025', href: '/blog/fire-alarm-servicing-bs-5839-1-2025' },
@@ -93,6 +94,86 @@ export const templates: ITemplate[] = [
             { label: 'Regulatory Reform (Fire Safety) Order 2005, article 17', href: 'https://www.legislation.gov.uk/uksi/2005/1541/article/17' },
         ],
         updated: '2026-12-25',
+    },
+    {
+        slug: 'fire-alarm-log-book',
+        name: 'Fire alarm log book template',
+        metaTitle: 'Fire Alarm Log Book Template (Free PDF)',
+        metaDescription: 'Free fillable fire alarm log book for BS 5839-1:2025: 52 weekly tests, false alarms, faults, service visits and variations. No email needed.',
+        intro: 'This is a free, fillable PDF log book for one year of a fire alarm in a workplace or other non-domestic building. It has a row for each weekly test, and sections for false alarms, drills, faults, service visits and agreed variations. Download it, fill it in on screen or print it. No email needed.',
+        file: '/templates/fire-alarm-log-book.pdf',
+        standard: 'BS 5839-1:2025',
+        parts: [
+            { title: 'Premises, system and contacts', body: 'Who looks after the alarm, who stands in for them, and the numbers for the fire alarm company and the alarm receiving centre (ARC).' },
+            { title: 'Service visits', body: 'The date of each visit, the certificate number, any faults left open and when the next visit is due.' },
+            { title: 'Weekly tests', body: '52 numbered rows. Write which call point you used, whether the alarm sounded and whether the ARC got the signal. There is a short table for extra tests, such as for night staff.' },
+            { title: 'False alarms', body: 'What set it off, what was going on nearby, the type of false alarm, whether the fire service came and what was done. Work out the yearly rate at the bottom.' },
+            { title: 'Fires, drills and pre-alarms', body: 'Every other time the alarm went off, including drills.' },
+            { title: 'Faults and repairs', body: 'Faults, anything switched off, who was told and when it was fixed or switched back on.' },
+            { title: 'Agreed variations', body: 'Each place where the system does not follow the standard, why that is acceptable and who agreed it.' },
+        ],
+        sections: [
+            {
+                title: 'What should a fire alarm log book include?',
+                paragraphs: ['BS 5839-1:2025 lists what to record in clause 48. In short, write down every time the alarm goes off, whatever the reason, and everything done to the system.'],
+                table: {
+                    head: ['What to record', 'What to write'],
+                    rows: [
+                        ['Who is responsible', 'The person in charge of the fire alarm'],
+                        ['Maintenance', 'Who services the system, and the date and type of each visit'],
+                        ['Tests', 'Date, time and type'],
+                        ['Every alarm: test, drill, false alarm or fire', 'Date, time, and the device that set it off and where it is'],
+                        ['False alarms', 'The cause, what was happening at the time and the type'],
+                        ['Faults and defects', 'Date, time and type'],
+                        ['Variations', 'All that have been agreed'],
+                    ],
+                },
+            },
+            {
+                title: 'How do you do the weekly fire alarm test?',
+                paragraphs: [
+                    'Test at about the same time each week, in working hours. If the alarm goes to an ARC, call them just before and just after. Set off one call point and check that the alarm sounds. Let it sound for at least 5 seconds, and normally no more than 60. If it runs for longer, people should treat it as a real fire.',
+                    'Use a different call point each week, so that every one gets its turn. Write down which one you used. If some staff only work at other times, run an extra test at least once a month when they are in.',
+                ],
+            },
+            {
+                title: 'Who should fill it in?',
+                paragraphs: [
+                    'The person in charge of the fire alarm at the building does the weekly tests, alarms and faults. The service engineer adds their visits and checks the book each time they come.',
+                    'If you are a contractor taking on a site that has no log book, the standard expects you to provide one. You can print this one and leave it by the panel.',
+                ],
+            },
+            {
+                title: 'Is a fire alarm log book a legal requirement?',
+                paragraphs: ['The law asks for the alarm to be maintained. In England and Wales that is article 17 of the Regulatory Reform (Fire Safety) Order 2005. Scotland and Northern Ireland have their own fire safety laws. The log book is the recommended way to show it was done, and an enforcing officer may ask to see it.'],
+            },
+        ],
+        product: {
+            title: 'Servicing fire alarms for a living?',
+            body: 'In Opscel the engineer fills in the service certificate on their phone, with the site, panel and ARC details already there. If something is missing, such as the false alarm count or the log book check, it is flagged before the certificate is issued.',
+            href: '/fire-alarm-certificate-software',
+            label: 'See the fire alarm certificate software',
+        },
+        related: [
+            { label: 'Fire alarm service certificate template', href: '/templates/fire-alarm-service-certificate' },
+            { label: 'False alarm rate calculator', href: '/tools/fire-alarm-false-alarm-rate-calculator' },
+            { label: 'Emergency lighting log book template', href: '/templates/emergency-lighting-log-book' },
+            { label: 'What changed for servicing in BS 5839-1:2025', href: '/blog/fire-alarm-servicing-bs-5839-1-2025' },
+        ],
+        faqs: [
+            { question: 'Is this the official BS 5839-1 log book?', answer: 'No. The standard prints its own model log book, which is BSI copyright. This is our own layout covering the same records. Check it against your copy of the standard before you use it.' },
+            { question: 'Can a fire alarm log book be digital?', answer: 'Yes. BS 5839-1:2025 says it can be on paper or digital. Either way, the people who need it must be able to get to it, including the service engineer and an enforcing officer.' },
+            { question: 'What if we miss a weekly test?', answer: 'Do the next one as soon as you can. The standard accepts that a test is missed now and then, or done a few days late. It should not become a habit.' },
+            { question: 'Do false alarms have to go in the log book?', answer: 'Yes, all of them. The engineer uses them to work out the false alarm rate at each service, and that rate decides whether the cause needs investigating.' },
+            { question: 'Can I use it for alarms in a house or flat?', answer: 'It is not made for that. Alarms inside homes come under a different standard, BS 5839-6.' },
+        ],
+        sources: [
+            { label: 'BS 5839-1:2025, clauses 30, 42, 44, 47 and 48 (BSI, paid)', href: 'https://knowledge.bsigroup.com/products/fire-detection-and-fire-alarm-systems-for-buildings-code-of-practice-for-design-installation-commissioning-and-maintenance-of-systems-in-non-domestic-premises/standard' },
+            { label: 'FIA: Guide to the changes in BS 5839-1:2025', href: 'https://www.fia.uk.com/static/10e3c380-28c0-499b-887aafd51d12eff6/Guide-to-the-changes-in-BS-5839-1-2025.pdf' },
+            { label: 'Cambridgeshire Fire and Rescue Service: fire safety log book', href: 'https://cambsfire.gov.uk/media/4352/fire-safety-log-book-example-2025.pdf' },
+            { label: 'Regulatory Reform (Fire Safety) Order 2005, article 17', href: 'https://www.legislation.gov.uk/uksi/2005/1541/article/17' },
+        ],
+        updated: '2026-12-30',
     },
     {
         slug: 'aov-smoke-control-service-certificate',
@@ -276,6 +357,7 @@ export const templates: ITemplate[] = [
         related: [
             { label: 'Emergency lighting test certificate template', href: '/templates/emergency-lighting-test-certificate' },
             { label: 'Emergency lighting testing: monthly and annual', href: '/blog/emergency-lighting-testing-bs-5266' },
+            { label: 'Fire alarm log book template', href: '/templates/fire-alarm-log-book' },
             { label: 'Fire risk assessments explained', href: '/blog/fire-risk-assessment-uk' },
         ],
         faqs: [
