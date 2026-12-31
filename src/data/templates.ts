@@ -176,6 +176,90 @@ export const templates: ITemplate[] = [
         updated: '2026-12-30',
     },
     {
+        slug: 'fire-door-inspection-checklist',
+        name: 'Fire door inspection checklist',
+        metaTitle: 'Fire Door Inspection Checklist (Free PDF Template)',
+        metaDescription: 'Free fillable fire door inspection checklist: seven checks per door, up to 35 doors, faults, no access and gap readings. No email needed.',
+        intro: 'This is a free, fillable PDF for checking the fire doors in one building. Each door gets one row with seven checks, for up to 35 doors a visit. It also has pages for faults, flats you could not get into, and a closer look at one door with gap readings. Download it, fill it in on screen or print it. No email needed.',
+        file: '/templates/fire-door-inspection-checklist.pdf',
+        standard: 'GOV.UK fire door guidance',
+        parts: [
+            { title: 'Building', body: 'The address, the responsible person, the height to the top storey and when the next check is due.' },
+            { title: 'Door by door', body: 'One row for each door: where it is, what type it is, seven checks and the result.' },
+            { title: 'Faults and repairs', body: 'What is wrong, how soon it needs fixing, who will do it and the date it was done.' },
+            { title: 'No access', body: 'Each flat you could not get into, what you did to try, and when you will try again.' },
+            { title: 'Closer look at one door', body: 'Gap readings in millimetres, the door\'s rating and label, and a longer list of checks. Use a copy for each door that needs it.' },
+        ],
+        sections: [
+            {
+                title: 'How do you check a fire door?',
+                paragraphs: ['These are the routine checks. They are visual and need no special tools. A gap gauge card helps with number 4.'],
+                table: {
+                    head: ['Check', 'What you want to see'],
+                    rows: [
+                        ['1. Door and frame', 'No splits, holes, warping or damage. The same door as last time'],
+                        ['2. Glass and letterbox', 'Glass sound. Letterbox shut, not jammed open'],
+                        ['3. Hinges and locks', 'No loose or missing screws'],
+                        ['4. Gaps', 'No more than 4 mm at the sides and top. As small as practicable at the bottom'],
+                        ['5. Strips and seals, if fitted', 'Undamaged, unpainted and touching the door or frame'],
+                        ['6. Closer', 'The door shuts fully by itself from wide open, and from about 15 degrees'],
+                        ['7. Use', 'Not wedged or tied open. Signs in place where they are needed'],
+                    ],
+                },
+            },
+            {
+                title: 'How often should fire doors be checked?',
+                paragraphs: ['It depends on the building. Only one group has fixed intervals in law: blocks of flats in England where the top storey is more than 11 metres up. That is usually a building of more than four storeys.'],
+                table: {
+                    head: ['Building', 'How often'],
+                    rows: [
+                        ['Flats in England over 11 m: shared fire doors', 'At least every 3 months'],
+                        ['Flats in England over 11 m: flat entrance doors', 'Best endeavours to check at least every 12 months'],
+                        ['Lower blocks of flats in England', 'No fixed interval. Follow the fire risk assessment'],
+                        ['Workplaces, schools and other buildings', 'No fixed interval in the Fire Safety Order. The doors must be kept in good repair, so follow the fire risk assessment'],
+                    ],
+                },
+            },
+            {
+                title: 'What gap is allowed around a fire door?',
+                paragraphs: [
+                    'GOV.UK guidance says never more than 4 mm, except at the bottom. There, the gap should be as small as practicable without the door catching on the floor.',
+                    'If the door has its own certificate or data sheet, use the figures in that. Smoke control doors need more care at the bottom, where a seal may be needed.',
+                ],
+            },
+            {
+                title: 'What if you can\'t get into a flat?',
+                paragraphs: ['Write down each attempt: the date, what you did and the reply. In blocks covered by Regulation 10, the responsible person must keep a record of the steps taken to get access. The PDF has a page for it.'],
+            },
+        ],
+        product: {
+            title: 'Checking hundreds of doors?',
+            body: 'In Opscel every door is a pin on the floor plan. Engineers check each one on their phone, with photos, even without signal. The report shows each door on the plan, and doors that need work can go straight into a quote.',
+            href: '/features/fire-door-inspections',
+            label: 'See fire door inspections in Opscel',
+        },
+        related: [
+            { label: 'Fire door inspections in Opscel: doors, plans and the report', href: '/blog/fire-door-inspections' },
+            { label: 'Fire risk assessments explained', href: '/blog/fire-risk-assessment-uk' },
+            { label: 'From defect to remedial quote', href: '/blog/defect-to-remedial-quote-fire-alarm-contractors' },
+            { label: 'Fire alarm log book template', href: '/templates/fire-alarm-log-book' },
+        ],
+        faqs: [
+            { question: 'Who can do a fire door check?', answer: 'For the routine checks under Regulation 10, GOV.UK says you should not need a specialist. Caretakers, managing agents and maintenance staff can do them once they have been shown how. Repairs and replacements need a competent contractor.' },
+            { question: 'Is this a full fire door survey?', answer: 'No. It finds damage and wear on doors already judged suitable in the fire risk assessment. It does not prove that a door is a certified fire door. The last page helps with a closer look, but a specialist should judge anything in doubt.' },
+            { question: 'Does an old door without strips or seals fail?', answer: 'Not automatically. GOV.UK says an older door may still be acceptable without them, depending on the fire risk assessment. If strips or seals are fitted, they must be undamaged.' },
+            { question: 'Do these rules apply in Scotland, Wales and Northern Ireland?', answer: 'Regulation 10 applies to England only. The checks themselves are still useful elsewhere, but follow the fire safety law and guidance for that nation.' },
+            { question: 'Is BS 8214:2016 still current?', answer: 'No. BS 8214:2026 replaced it in March 2026. It is the code of practice for specifying, installing and maintaining fire doors, and it now covers metal and composite doors as well as timber.' },
+        ],
+        sources: [
+            { label: 'GOV.UK: fire door guidance for the Fire Safety (England) Regulations 2022', href: 'https://www.gov.uk/government/publications/fire-safety-england-regulations-2022-fire-door-guidance/fire-safety-england-regulations-2022-fire-door-guidance' },
+            { label: 'Fire Safety (England) Regulations 2022, regulation 10', href: 'https://www.legislation.gov.uk/uksi/2022/547/regulation/10' },
+            { label: 'Regulatory Reform (Fire Safety) Order 2005, article 17', href: 'https://www.legislation.gov.uk/uksi/2005/1541/article/17' },
+            { label: 'Fire Protection Association: BS 8214:2026 published', href: 'https://www.thefpa.co.uk/fire-and-risk-management-journal/news/major-revision-of-fire-door-standard-published' },
+        ],
+        updated: '2026-12-31',
+    },
+    {
         slug: 'aov-smoke-control-service-certificate',
         name: 'Smoke control (AOV) service certificate template',
         metaTitle: 'AOV Service Certificate Template, BS 7346-8 (Free PDF)',

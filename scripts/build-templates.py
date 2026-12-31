@@ -369,6 +369,72 @@ d.text('A variation is a place where the system does not follow the standard and
 d.table(['What is different', 'Clause', 'Why it is acceptable', 'Agreed by', 'Date'], [5, 1.4, 5, 3, 1.6], 15, h=24)
 d.c.save()
 
+# The routine checks follow GOV.UK's fire door guidance under article 50 of the Fire Safety Order (section 6.7),
+# in our own layout. No fixed bottom gap is printed: it depends on the door's own evidence.
+d = Doc('fire-door-inspection-checklist', 'Fire Door Inspection Checklist', 'Routine checks for existing fire doors, up to 35 doors a visit')
+d.section('Building')
+d.row(['Building name', 'Visit date'])
+d.row(['Address and postcode', 'Responsible person'])
+d.row(['Checked by (name and company)', 'Height to the top storey floor (m)', 'Next check due'])
+d.row(['Doors on the register', 'Doors checked', 'Doors with a fault', 'No access'])
+d.section('How often')
+for line in (
+    'Flats in England with the top storey over 11 m: shared fire doors at least every 3 months, and best endeavours to check flat entrance doors at least every 12 months (Regulation 10, Fire Safety (England) Regulations 2022).',
+    'Any other building: use the interval in the fire risk assessment. Check busy doors more often.',
+):
+    d.text(line)
+d.section('What to look at on each door')
+for line in (
+    '1. Door and frame. No splits, holes, warping or damage, in the door, the frame or the wall around it. No changes since last time, and the same door as before.',
+    '2. Glass and letterbox. Glass and its fixings sound. Letterbox closes and is not jammed open.',
+    '3. Hinges and locks. No loose or missing screws. Locks, handles and any air grille undamaged.',
+    '4. Gaps. No more than 4 mm at the sides and top. As small as practicable at the bottom without catching the floor. If the door has its own certificate or data sheet, use the gaps in that.',
+    '5. Strips and seals, if fitted. Undamaged, not painted over and touching the door or frame. An older door without them is not an automatic fault: check the fire risk assessment.',
+    '6. Closer. Open the door fully and let go. Then open it about 15 degrees and let go. It must shut fully into the frame both times. If a magnet holds the door open, use its test button.',
+    '7. Not wedged or tied open. Signs in place where they are needed. Double doors shut in the right order.',
+):
+    d.text(line)
+d.text('Doors to plant rooms, cupboards and risers can be kept locked shut instead of having a closer. Mark the closer N/A.')
+d.turn(True)
+d.section('Door by door')
+CHECK = ['OK', 'Fault', 'N/A']
+CHECKS = ['Door and frame', 'Glass, letterbox', 'Hinges and locks', 'Gaps', 'Strips and seals', 'Closer', 'Not wedged, signs']
+d.table(['Door number', 'Floor and location', 'Type', *CHECKS, 'Result'],
+        [1.7, 3.6, 1.8, 1.4, 1.5, 1.4, 1.4, 1.4, 1.4, 1.6, 1.8], 35, h=24,
+        picks={'Type': ['Shared', 'Flat', 'Riser, plant', 'Other'], **{k: CHECK for k in CHECKS}, 'Result': ['Pass', 'Repair', 'Replace', 'No access']})
+d.section('Faults and repairs', 160)
+d.table(['Door number', 'What is wrong', 'How soon', 'Repair needed', 'Who will do it', 'Done on'], [1.6, 5, 2, 4.4, 2.6, 1.6], 17, h=24,
+        picks={'How soon': ['Now', 'Within 1 month', 'Within 3 months', 'Advice only']})
+d.section('No access', 160)
+d.text('For flats covered by Regulation 10, keep a record of what you did to get in. Letters, cards and calls all count.')
+d.table(['Flat', 'Date tried', 'What was done to get access', 'Reply', 'Next try'], [1.4, 1.6, 6, 4, 1.6], 16, h=24)
+d.turn(False)
+d.section('Closer look at one door')
+d.text('For a door with a fault, or a full inspection. Save or print a copy of this page for each door.')
+d.row(['Door number', 'Location', 'Date'])
+d.row(['Fire rating (such as FD30S)', 'Label, plug or certificate number', 'Opens on to'])
+d.section('Gaps in millimetres')
+d.row(['Hinge side', 'Lock side', 'Top', 'Between double doors', 'Bottom'])
+d.row(['Gap allowed at the sides and top', 'Gap allowed at the bottom', 'Where that figure comes from'])
+d.section('Condition')
+d.checks([
+    'Door leaf: no splits, holes, warping or unapproved changes',
+    'Frame fixed firmly, with no gaps or loose filling between frame and wall',
+    'Glass, beading and any panels beside or above the door undamaged',
+    'Hinges secure, with every screw in place and no sign of wear',
+    'Lock, latch and handles work and leave no open holes',
+    'Letterbox or air grille, if fitted, undamaged and suitable for a fire door',
+    'Fire strips and smoke seals, if fitted, complete and unpainted',
+    'Closer shuts the door fully from wide open',
+    'Closer shuts the door fully from about 15 degrees',
+    'Hold-open device, if fitted, lets go when tested',
+], options=('OK', 'Fault', 'N/A'))
+d.section('Result', 150)
+d.row(['Result (pass, repair or replace)', 'How soon'])
+d.row(['What needs doing'], h=44, multi=True)
+d.row(['Checked by', 'Signature', 'Photos taken'], h=26)
+d.c.save()
+
 # The EICR follows what BS 7671:2018+A4:2026 asks a condition report to cover, in Opscel's own layout and
 # wording. The IET lets contractors copy its model form for their own business only, so don't reproduce it here.
 YN = ['Yes', 'No']
