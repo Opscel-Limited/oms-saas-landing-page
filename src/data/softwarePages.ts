@@ -137,7 +137,7 @@ export const fireSafetyPage: ISoftwarePage = {
         yes: ['You service, install or maintain fire safety systems in the UK', 'You want one system instead of a certificate app, a diary and a spreadsheet', 'You have anything from one engineer to a growing team'],
         no: ['You only need to fill in the odd certificate', 'You want gas or plumbing certificates'],
     },
-    template: { title: 'Free certificate templates', body: 'Fillable PDFs for fire alarms, emergency lighting and smoke control. No email needed.', href: '/templates', link: 'See the templates' },
+    template: { title: 'Free certificate templates', body: 'Fillable PDFs for fire alarms, emergency lighting, fire doors and smoke control. No email needed.', href: '/templates', link: 'See the templates' },
     faqs: [
         { question: 'How much does it cost?', answer: 'Starter is £49 a month plus VAT for 1 user, Team is £99 for 3 and Business is £149 for 5. Each extra user is £29 a month. Jobs and customers are unlimited on every plan.' },
         { question: 'Can we bring our data from another system?', answer: 'Yes. You can import customers, addresses and jobs from a spreadsheet. Importing assets is on the Business plan.' },
@@ -211,7 +211,7 @@ export const extinguisherPage: ISoftwarePage = {
         yes: ['You service extinguishers for commercial customers in the UK', 'You also do fire alarms, emergency lighting or fire doors', 'You want the certificate, parts and invoice in one place'],
         no: ['You only sell extinguishers and don\'t service them', 'You only look after the extinguishers in your own building'],
     },
-    template: { title: 'Free fire safety templates', body: 'Fillable PDFs for fire alarms, emergency lighting and smoke control. No email needed.', href: '/templates', link: 'See the templates' },
+    template: { title: 'Free fire safety templates', body: 'Fillable PDFs for fire alarms, emergency lighting, fire doors and smoke control. No email needed.', href: '/templates', link: 'See the templates' },
     faqs: [
         { question: 'How often do fire extinguishers need servicing?', answer: 'BAFE\'s guide to BS 5306-3 lists a basic service every 12 months for every type. Water-based and powder extinguishers also need an extended service every 5 years. CO2 extinguishers need an overhaul every 10 years.' },
         { question: 'How much does it cost?', answer: 'Starter is £49 a month plus VAT for 1 user, Team is £99 for 3 and Business is £149 for 5. Each extra user is £29 a month. There is no charge per extinguisher or per certificate.' },

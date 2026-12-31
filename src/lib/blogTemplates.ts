@@ -11,6 +11,7 @@ const TEMPLATE_FOR_POST: Record<string, string> = {
     'fire-alarm-servicing-bs-5839-1-2025': 'fire-alarm-service-certificate',
     'how-to-write-a-fire-alarm-service-report': 'fire-alarm-service-certificate',
     'emergency-lighting-testing-bs-5266': 'emergency-lighting-log-book',
+    'fire-door-inspections': 'fire-door-inspection-checklist',
 };
 
 export const templateForPost = (post: string): ITemplate | undefined =>
