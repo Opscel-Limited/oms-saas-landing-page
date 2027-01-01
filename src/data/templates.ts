@@ -21,6 +21,8 @@ export interface ITemplate {
     faqs: IFAQ[];
     sources: { label: string; href: string }[];
     updated: string;
+    /** An interactive tool shown above the PDF's contents. */
+    tool?: 'zone-plan';
 }
 
 export const templates: ITemplate[] = [
@@ -174,6 +176,92 @@ export const templates: ITemplate[] = [
             { label: 'Regulatory Reform (Fire Safety) Order 2005, article 17', href: 'https://www.legislation.gov.uk/uksi/2005/1541/article/17' },
         ],
         updated: '2026-12-30',
+    },
+    {
+        slug: 'fire-alarm-zone-plan',
+        name: 'Fire alarm zone plan template',
+        metaTitle: 'Fire Alarm Zone Plan Template and Free Maker',
+        metaDescription: 'Draw a fire alarm zone plan free in your browser and print it, or download a blank PDF. Covers what BS 5839-1:2025 says it must show. No sign-up.',
+        intro: 'Draw your zone plan here, then print it or save it as a PDF. Add the rooms, give each one a zone, and mark the panel, the ways in and the stairs. It is free with no sign-up, and the plan stays in your browser. If you would rather draw by hand, download the blank PDF.',
+        file: '/templates/fire-alarm-zone-plan.pdf',
+        standard: 'BS 5839-1:2025',
+        tool: 'zone-plan',
+        parts: [
+            { title: 'Building and floor', body: 'One sheet for each floor, and where the panel is.' },
+            { title: 'The plan', body: 'A grid to draw on. Show the ways in, the corridors and stairs, and a line around each zone.' },
+            { title: 'Zones', body: 'The number and name of each zone, the same as on the panel.' },
+            { title: 'Before you put it up', body: 'A short list of checks, with space for who drew it and when it was last checked.' },
+        ],
+        sections: [
+            {
+                title: 'What does a zone plan have to show?',
+                paragraphs: ['BS 5839-1:2025 asks for three things on the drawing. It also has to be the right way round for someone reading it at the panel.'],
+                table: {
+                    head: ['On the plan', 'Why'],
+                    rows: [
+                        ['The ways in to the building', 'So firefighters can find where they are'],
+                        ['Corridors, stairs and other main routes', 'So they can see how to get to the fire'],
+                        ['Each zone, with its number', 'So the number lit on the panel leads to one place'],
+                        ['The right way round', 'What is on your left as you face the panel is on the left of the plan'],
+                    ],
+                },
+            },
+            {
+                title: 'Which way up should it go?',
+                paragraphs: [
+                    'Stand facing the panel. The wall it is on should be at the top of the plan. Then a door to your left is on the left of the plan too.',
+                    'If there is a second panel on a different wall, its plan may need turning. In the maker above, press Turn and print another copy.',
+                ],
+            },
+            {
+                title: 'How big can a fire alarm zone be?',
+                paragraphs: ['These are the main limits in BS 5839-1:2025.'],
+                table: {
+                    head: ['Rule', 'Limit'],
+                    rows: [
+                        ['Floor area with automatic detectors', 'Up to 2,000 m² for each zone'],
+                        ['Floor area with call points only', 'Up to 2,000 m², or 10,000 m² if it is mostly one open space, such as a warehouse'],
+                        ['Floors', 'One floor for each zone if the whole building is over 300 m²'],
+                        ['Search distance, non-addressable system', 'Up to 60 m from the way in to the zone until you can see where the fire is'],
+                        ['Search distance, addressable system', 'No limit if the panel shows clearly where the first detector is, in words a stranger could follow'],
+                        ['Stairwells and lift shafts with detectors', 'A zone of their own'],
+                    ],
+                },
+            },
+            {
+                title: 'Do you need a zone plan?',
+                paragraphs: [
+                    'Yes, next to the panel. The standard does not accept leaving it out where any floor has more than one zone, above all where people sleep. It lists a missing plan as a major non-conformity.',
+                    'This matters. After the Rosepark care home fire in 2004, the inquiry found that a clear plan by the panel could have helped firefighters find the fire sooner.',
+                ],
+            },
+        ],
+        product: {
+            title: 'Servicing fire alarms for a living?',
+            body: 'In Opscel the engineer fills in the service certificate on their phone, with the site, panel and ARC details already there. If something is missing, such as the false alarm count or the log book check, it is flagged before the certificate is issued.',
+            href: '/fire-alarm-certificate-software',
+            label: 'See the fire alarm certificate software',
+        },
+        related: [
+            { label: 'Fire alarm log book template', href: '/templates/fire-alarm-log-book' },
+            { label: 'Fire alarm service certificate template', href: '/templates/fire-alarm-service-certificate' },
+            { label: 'False alarm rate calculator', href: '/tools/fire-alarm-false-alarm-rate-calculator' },
+            { label: 'What changed for servicing in BS 5839-1:2025', href: '/blog/fire-alarm-servicing-bs-5839-1-2025' },
+        ],
+        faqs: [
+            { question: 'Does it need a “you are here” marker?', answer: 'The standard does not ask for one, and the Fire Industry Association says so too. It is still good practice, so the maker adds one at the panel.' },
+            { question: 'Should I show detectors and call points?', answer: 'You don’t have to. The plan is there to lead people to the right area quickly, so leave off anything that makes it harder to read. Device positions belong on the as-fitted drawings.' },
+            { question: 'Do repeater panels need a zone plan?', answer: 'Yes, if they are used in a fire. If a repeater covers only part of the building, its plan can show just that part.' },
+            { question: 'Who should provide the zone plan?', answer: 'Agree it in writing before the system is ordered. The standard says this is often left unclear, and the job then ends with no plan. After that, the person in charge of the building keeps it up to date.' },
+            { question: 'Can I change the plan later?', answer: 'Yes. Press “Save to edit later” to keep a small file on your computer, then open it here when the building changes. We don’t keep a copy.' },
+            { question: 'Is a plan from this page compliant?', answer: 'That depends on what you draw. The maker points out some things that are missing, but it can’t see your building. Have someone competent check it against the building and the panel before it goes up.' },
+        ],
+        sources: [
+            { label: 'BS 5839-1:2025, clauses 5.7, 6.6, 12, 22.2.5 and 43.3 (BSI, paid)', href: 'https://knowledge.bsigroup.com/products/fire-detection-and-fire-alarm-systems-for-buildings-code-of-practice-for-design-installation-commissioning-and-maintenance-of-systems-in-non-domestic-premises/standard' },
+            { label: 'Fire Industry Association: guide to zone plans (PDF)', href: 'https://fia.uk.com/static/6433429b-5a89-4959-b94c4328cbaad21e/Technical-Bulletin-A-guide-to-fire-detection-and-fire-alarm-system-zone-plans.pdf' },
+            { label: 'Fire Industry Association: zone plans and BS 5839-1:2025', href: 'https://www.fia.uk.com/news/updated-fia-guidance-fire-detection-and-alarm-zone-plans-now-aligned-with-bs-5839-1-2025.html' },
+        ],
+        updated: '2027-01-01',
     },
     {
         slug: 'fire-door-inspection-checklist',
