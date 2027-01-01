@@ -11,6 +11,7 @@ import FAQAccordion from '@/components/FAQAccordion';
 import DataTable from '@/components/DataTable';
 import { CtaPair } from '@/components/CtaButtons';
 import { inkBand } from '@/components/features/FeatureHero';
+import ZonePlanMaker from '@/components/tools/ZonePlanMaker';
 import { getTemplate, previewOf, templates } from '@/data/templates';
 import { siteDetails } from '@/data/siteDetails';
 import { pageTitle } from '@/lib/pageTitle';
@@ -48,7 +49,7 @@ const TemplatePage: React.FC<Props> = ({ params }) => {
             data-cta="template_download"
             className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-secondary px-7 font-heading font-bold text-white transition-opacity hover:opacity-90"
         >
-            <FiDownload aria-hidden="true" /> Download the PDF
+            <FiDownload aria-hidden="true" /> {t.tool ? 'Download the blank PDF' : 'Download the PDF'}
         </a>
     );
 
@@ -74,8 +75,12 @@ const TemplatePage: React.FC<Props> = ({ params }) => {
                         {download}
                         <span className="text-sm text-foreground/70">Free · {t.standard} · Updated {updated}</span>
                     </div>
+                </div>
 
-                    <h2 className="mt-16 text-foreground">What to fill in</h2>
+                {t.tool === 'zone-plan' && <div className="mx-auto mt-10 max-w-6xl"><ZonePlanMaker /></div>}
+
+                <div className="mx-auto max-w-3xl">
+                    <h2 className="mt-16 text-foreground">{t.tool ? 'What’s in the blank PDF' : 'What to fill in'}</h2>
                     <div className="mt-6 grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
                     <a href={t.file} target="_blank" rel="noopener" data-cta="template_preview" className="group block w-60 max-w-full overflow-hidden rounded-xl border border-border shadow-md transition-shadow hover:shadow-lg md:order-last">
                         <Image src={previewOf(t)} alt={`Page 1 of the ${t.name.toLowerCase()}`} width={720} height={1018} sizes="240px" className="h-auto w-full" />

@@ -622,6 +622,40 @@ for note in (
     d.text(note)
 d.c.save()
 
+# The page to draw on, for people who don't use the zone plan maker on the site.
+d = Doc('fire-alarm-zone-plan', 'Fire Alarm Zone Plan', 'One sheet for each floor. Display it next to the panel.')
+d.row(['Building', 'Floor', 'Panel location'])
+d.section('Plan')
+d.text('Draw it as you see it when you face the panel, with the panel wall at the top. Show every way in, the corridors and stairs, and a line around each zone.')
+step, gw, gh = 14.6, 35, 25
+d.c.setStrokeColor(LINE)
+d.c.setLineWidth(0.4)
+for i in range(gw + 1):
+    d.c.line(M + i * step, d.y, M + i * step, d.y - gh * step)
+for i in range(gh + 1):
+    d.c.line(M, d.y - i * step, M + gw * step, d.y - i * step)
+d.y -= gh * step + 10
+d.section('Zones on this floor')
+d.table(['Zone', 'Name, the same as on the panel', 'Zone', 'Name, the same as on the panel'], [1, 5, 1, 5], 6, h=18, head_h=14)
+d.turn(False)
+d.section('Before you put it up')
+d.checks([
+    'Every way in to the building is shown',
+    'The main corridors and stairs are shown',
+    'Every part of the floor is inside a zone, with no gaps or overlaps',
+    'Zone numbers and names match the panel',
+    'If the building is over 300 square metres in total, each zone is on one floor only. Stairwells are the usual exception',
+    'The panel wall is at the top, and left and right match what you see facing the panel',
+    'It can be read at a glance, in the light you would have in a power cut',
+    'It is fixed to the wall next to the panel, and next to each repeater panel used in a fire',
+], options=('Yes', 'No', 'N/A'))
+d.section('Who drew it')
+d.row(['Drawn by', 'Company', 'Date'])
+d.section('Checked against the building', 120)
+d.text('Check it at each yearly service, and whenever rooms, walls or zones change.')
+d.table(['Date', 'Checked by', 'Still right?', 'What changed'], [1.5, 3, 1.3, 5], 12, h=22, head_h=14, picks={'Still right?': ['Yes', 'No']})
+d.c.save()
+
 # One visit per register. No pass limits are printed: they depend on the appliance, its lead and the test used.
 d = Doc('pat-testing-register', 'PAT Testing Register', 'Portable appliance inspection and test record. One register for each visit.')
 d.section('Site and visit')
