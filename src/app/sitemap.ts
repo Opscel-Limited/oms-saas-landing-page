@@ -89,6 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...docEntries,
     // Free tools
+    { url: `${baseUrl}/tools/fire-alarm-category-finder`, lastModified: new Date('2027-01-02'), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/tools/fire-alarm-false-alarm-rate-calculator`, lastModified: new Date('2026-12-25'), changeFrequency: 'monthly', priority: 0.7 },
     // Free templates
     { url: `${baseUrl}/templates`, lastModified: new Date('2026-12-23'), changeFrequency: 'monthly', priority: 0.7 },

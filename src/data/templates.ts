@@ -245,6 +245,7 @@ export const templates: ITemplate[] = [
         related: [
             { label: 'Fire alarm log book template', href: '/templates/fire-alarm-log-book' },
             { label: 'Fire alarm service certificate template', href: '/templates/fire-alarm-service-certificate' },
+            { label: 'Fire alarm category finder', href: '/tools/fire-alarm-category-finder' },
             { label: 'False alarm rate calculator', href: '/tools/fire-alarm-false-alarm-rate-calculator' },
             { label: 'What changed for servicing in BS 5839-1:2025', href: '/blog/fire-alarm-servicing-bs-5839-1-2025' },
         ],

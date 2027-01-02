@@ -98,6 +98,7 @@ const FalseAlarmRatePage: React.FC = () => (
                     {[
                         { label: 'Free fire alarm service certificate template', href: '/templates/fire-alarm-service-certificate' },
                         { label: 'Free fire alarm log book template', href: '/templates/fire-alarm-log-book' },
+                        { label: 'Fire alarm category finder: L1 to L5, M, P1 and P2', href: '/tools/fire-alarm-category-finder' },
                         { label: 'Fire alarm servicing under BS 5839-1:2025: what changed', href: '/blog/fire-alarm-servicing-bs-5839-1-2025' },
                         { label: 'Fire alarm certificates explained: which one do you need?', href: '/blog/fire-alarm-certificates-bs-5839-1' },
                     ].map((r) => (
