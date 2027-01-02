@@ -5,6 +5,7 @@ export const teamDetail: IFeatureDetail = {
     title: 'Give Your Team Access Without Giving Up Control',
     subtitle: 'Opscel Team Management',
     heroDescription: 'Your engineer doesn\'t need to see profit margins. Your office manager doesn\'t need to change subscription billing. Opscel\'s 8-role permission system ensures everyone sees what they need—and nothing they shouldn\'t.',
+    metaDescription: 'Your engineer doesn\'t need to see profit margins. Opscel\'s 8-role permissions give everyone what they need, and nothing they shouldn\'t see.',
     iconId: 'icon-user-roles',
 
     featureHighlights: [
