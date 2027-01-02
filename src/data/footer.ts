@@ -98,6 +98,10 @@ export const footerDetails: {
             url: "/templates"
         },
         {
+            text: "Fire Alarm Category Finder",
+            url: "/tools/fire-alarm-category-finder"
+        },
+        {
             text: "False Alarm Calculator",
             url: "/tools/fire-alarm-false-alarm-rate-calculator"
         },

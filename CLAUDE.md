@@ -250,6 +250,7 @@ Read `.claude/skills/support-videos.md` first. Videos are YouTube **Unlisted** (
 
 ### Free tools (`/tools/<slug>`)
 - `/tools/fire-alarm-false-alarm-rate-calculator`: the rules are in `src/lib/falseAlarmRate.ts` (BS 5839-1:2025 clause 31 and Annex F). Add new tools to `sitemap.ts` by hand.
+- `/tools/fire-alarm-category-finder`: the rules are in `src/lib/fireAlarmCategory.ts` (BS 5839-1:2025 clauses 4 and 7, Annex A). It gives the typical category and always says who confirms it; the page's own building table must match the rules.
 
 ### British Standards (this repo is public)
 - Never commit a British Standard, pages from one or passages copied from one, and never put one behind a public chat or search. BSI's licence is for one named user and internal use.
